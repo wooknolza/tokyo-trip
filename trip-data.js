@@ -1901,10 +1901,10 @@ const FOOD = [
   },
   {
     "n": "코메다커피",
-    "k": "코메다커피 · 긴자",
-    "j": "コメダ珈琲店",
+    "k": "코메다커피 · 신바시 가라스모리도리점",
+    "j": "コメダ珈琲店 新橋烏森通り店",
     "cat": "카페·디저트",
-    "area": "긴자",
+    "area": "신바시 가라스모리도리점",
     "price": "가격 추가 확인",
     "stores": 1020,
     "preferred": true,
@@ -1912,28 +1912,32 @@ const FOOD = [
       "우선 후보",
       "국내 약 1,020개"
     ],
-    "imgs": [],
-    "q": "コメダ珈琲店 銀座",
+    "imgs": [
+      "https://stat.ameba.jp/user_images/20230719/12/radio-reporter/f3/c7/j/o1052080215314222372.jpg"
+    ],
+    "q": "コメダ珈琲店 新橋烏森通り店",
     "pid": "",
     "g": [
       null,
       "미확인"
     ],
     "tb": [
-      null,
-      "미확인"
+      3.17,
+      "161"
     ],
-    "tl": "https://tabelog.com/rstLst/?sk=%E3%82%B3%E3%83%A1%E3%83%80%E7%8F%88%E7%90%B2%E5%BA%97%20%E9%8A%80%E5%BA%A7",
+    "tl": "https://tabelog.com/tokyo/A1301/A130103/13287422/",
     "w": "카페·디저트 전문 브랜드",
     "y": "여행 동선 주변 지점 비교용 후보",
     "d": [
       "모닝 세트·시로노와르"
     ],
     "tp": [
-      "지점·평점·영업시간 확인 필요",
-      "지도 및 타베로그 링크는 지점 검색용"
+      "평점·리뷰 수는 조회 자료 기준이며 변동 가능",
+      "해당 지점 방문 후기 음식 사진"
     ],
-    "provisional": true
+    "provisional": true,
+    "home": "https://www.komeda.co.jp/shop/detail.html?id=1087",
+    "photoNote": "해당 지점 방문 후기 음식 사진"
   },
   {
     "n": "마루가메제면",
@@ -1948,7 +1952,9 @@ const FOOD = [
       "대표 외식 브랜드",
       "국내 약 907개"
     ],
-    "imgs": [],
+    "imgs": [
+      "https://tblg.k-img.com/restaurant/images/Rvw/120496/640x640_rect_120496133.jpg"
+    ],
     "q": "丸亀製麺 新宿三井ビル",
     "pid": "",
     "g": [
@@ -1967,9 +1973,11 @@ const FOOD = [
     ],
     "tp": [
       "평점은 이전 조사 참고값이며 재확인 필요",
-      "동일 지점의 최신 리뷰 수 미확인"
+      "동일 지점의 최신 리뷰 수 미확인",
+      "신주쿠 미쓰이빌딩점 타베로그 사진"
     ],
-    "provisional": true
+    "provisional": true,
+    "photoNote": "신주쿠 미쓰이빌딩점 타베로그 사진"
   },
   {
     "n": "교자노오쇼",
@@ -2045,10 +2053,10 @@ const FOOD = [
   },
   {
     "n": "토리키조쿠",
-    "k": "토리키조쿠 · 키치조지",
-    "j": "鳥貴族",
+    "k": "토리키조쿠 · 키치조지 남쪽 출구점",
+    "j": "鳥貴族 吉祥寺南口店",
     "cat": "야키토리",
-    "area": "키치조지",
+    "area": "키치조지 남쪽 출구점",
     "price": "가격 추가 확인",
     "stores": 698,
     "preferred": true,
@@ -2056,28 +2064,32 @@ const FOOD = [
       "우선 후보",
       "국내 약 698개"
     ],
-    "imgs": [],
-    "q": "鳥貴族 吉祥寺",
+    "imgs": [
+      "https://stat.ameba.jp/user_images/20240106/23/estudioazucar/cc/6d/j/o1024102415386428680.jpg"
+    ],
+    "q": "鳥貴族 吉祥寺南口店",
     "pid": "",
     "g": [
-      null,
-      "미확인"
+      4,
+      "2"
     ],
     "tb": [
-      null,
-      "미확인"
+      3.04,
+      "28"
     ],
-    "tl": "https://tabelog.com/rstLst/?sk=%E9%B3%A5%E8%B2%B4%E6%97%8F%20%E5%90%89%E7%A5%A5%E5%AF%BA",
+    "tl": "https://tabelog.com/tokyo/A1320/A132001/13165019/",
     "w": "야키토리 전문 브랜드",
     "y": "여행 동선 주변 지점 비교용 후보",
     "d": [
       "모모키조쿠야키"
     ],
     "tp": [
-      "지점·평점·영업시간 확인 필요",
-      "지도 및 타베로그 링크는 지점 검색용"
+      "평점·리뷰 수는 조회 자료 기준이며 변동 가능",
+      "키치조지 브랜드 방문 후기 음식 사진 · 정확한 지점 미확인"
     ],
-    "provisional": true
+    "provisional": true,
+    "home": "https://map.torikizoku.co.jp/detail/366/",
+    "photoNote": "키치조지 브랜드 방문 후기 음식 사진 · 정확한 지점 미확인"
   },
   {
     "n": "하마스시",
@@ -2128,7 +2140,9 @@ const FOOD = [
       "대표 외식 브랜드",
       "국내 약 667개"
     ],
-    "imgs": [],
+    "imgs": [
+      "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/89/da/5e/caption.jpg?h=1100&s=1&w=1100"
+    ],
     "q": "スシロー 新宿東口店",
     "pid": "",
     "g": [
@@ -2147,9 +2161,11 @@ const FOOD = [
     ],
     "tp": [
       "평점은 이전 조사 참고값이며 재확인 필요",
-      "동일 지점의 최신 리뷰 수 미확인"
+      "동일 지점의 최신 리뷰 수 미확인",
+      "신주쿠 동쪽 출구점 방문 후기 사진"
     ],
-    "provisional": true
+    "provisional": true,
+    "photoNote": "신주쿠 동쪽 출구점 방문 후기 사진"
   },
   {
     "n": "쿠라스시",
@@ -2704,7 +2720,9 @@ const FOOD = [
       "대표 외식 브랜드",
       "국내 약 86개"
     ],
-    "imgs": [],
+    "imgs": [
+      "https://media.timeout.com/images/105610809/750/422/image.jpg"
+    ],
     "q": "一蘭 新宿中央東口店",
     "pid": "",
     "g": [
@@ -2723,9 +2741,11 @@ const FOOD = [
     ],
     "tp": [
       "평점은 이전 조사 참고값이며 재확인 필요",
-      "동일 지점의 최신 리뷰 수 미확인"
+      "동일 지점의 최신 리뷰 수 미확인",
+      "Time Out 신주쿠 중앙동쪽 출구점 소개 사진"
     ],
-    "provisional": true
+    "provisional": true,
+    "photoNote": "Time Out 신주쿠 중앙동쪽 출구점 소개 사진"
   },
   {
     "n": "마이센",
@@ -2740,7 +2760,9 @@ const FOOD = [
       "우선 후보",
       "국내 약 81개"
     ],
-    "imgs": [],
+    "imgs": [
+      "https://mai-sen.com/restaurant/65253e1263e7b3306ad32771962cdd30.jpg"
+    ],
     "q": "とんかつ まい泉 青山本店",
     "pid": "",
     "g": [
@@ -2759,9 +2781,11 @@ const FOOD = [
     ],
     "tp": [
       "평점은 이전 조사 참고값이며 재확인 필요",
-      "동일 지점의 최신 리뷰 수 미확인"
+      "동일 지점의 최신 리뷰 수 미확인",
+      "공식 아오야마 본점 메뉴 사진"
     ],
-    "provisional": true
+    "provisional": true,
+    "photoNote": "공식 아오야마 본점 메뉴 사진"
   },
   {
     "n": "야키니쿠 라이크",
@@ -2837,10 +2861,10 @@ const FOOD = [
   },
   {
     "n": "츠루톤탄",
-    "k": "츠루톤탄 · 긴자",
-    "j": "つるとんたん",
+    "k": "츠루톤탄 · 롯폰기점",
+    "j": "つるとんたん UDON NOODLE Brasserie 六本木",
     "cat": "우동",
-    "area": "긴자",
+    "area": "롯폰기점",
     "price": "가격 추가 확인",
     "stores": 13,
     "preferred": true,
@@ -2848,63 +2872,73 @@ const FOOD = [
       "우선 후보",
       "국내 약 13개"
     ],
-    "imgs": [],
-    "q": "つるとんたん 銀座",
+    "imgs": [
+      "https://www.tsurutontan.co.jp/content/uploads/2020/01/roppongi_3.jpg",
+      "https://www.tsurutontan.co.jp/content/uploads/2020/01/roppongi_2.jpg"
+    ],
+    "q": "つるとんたん UDON NOODLE Brasserie 六本木",
     "pid": "",
     "g": [
-      null,
-      "미확인"
+      4.1,
+      "4,074"
     ],
     "tb": [
-      null,
-      "미확인"
+      3.4,
+      "769"
     ],
-    "tl": "https://tabelog.com/rstLst/?sk=%E3%81%A4%E3%82%8B%E3%81%A8%E3%82%93%E3%81%9F%E3%82%93%20%E9%8A%80%E5%BA%A7",
+    "tl": "https://tabelog.com/tokyo/A1307/A130701/13299475/",
     "w": "우동 전문 브랜드",
     "y": "여행 동선 주변 지점 비교용 후보",
     "d": [
       "창작 우동"
     ],
     "tp": [
-      "지점·평점·영업시간 확인 필요",
-      "지도 및 타베로그 링크는 지점 검색용"
+      "평점·리뷰 수는 조회 자료 기준이며 변동 가능",
+      "공식 롯폰기점 인테리어 사진 · 2024년 9월 이전 개장"
     ],
-    "provisional": true
+    "provisional": true,
+    "home": "https://www.tsurutontan.co.jp/shop/roppongi/",
+    "photoNote": "공식 롯폰기점 인테리어 사진 · 2024년 9월 이전 개장"
   },
   {
     "n": "하브스",
-    "k": "하브스 · 긴자",
-    "j": "HARBS",
+    "k": "하브스 · 루미네 유라쿠초점",
+    "j": "ハーブス ルミネ有楽町店",
     "cat": "카페·디저트",
-    "area": "긴자",
+    "area": "루미네 유라쿠초점",
     "price": "가격 추가 확인",
     "stores": null,
     "preferred": true,
     "tags": [
       "우선 후보"
     ],
-    "imgs": [],
-    "q": "HARBS 銀座",
+    "imgs": [
+      "https://www.lumine.ne.jp/uploads/images/resized/656x656/lumine/000062/000062/99540fee.jpeg",
+      "https://tblg.k-img.com/restaurant/images/Rvw/275103/640x640_rect_c61dc62f8ce82fa6575aafd335bab573.jpg"
+    ],
+    "q": "ハーブス ルミネ有楽町店",
     "pid": "",
     "g": [
-      null,
-      "미확인"
+      4.1,
+      "91"
     ],
     "tb": [
-      null,
-      "미확인"
+      3.26,
+      "489"
     ],
-    "tl": "https://tabelog.com/rstLst/?sk=HARBS%20%E9%8A%80%E5%BA%A7",
+    "tl": "https://tabelog.com/tokyo/A1301/A130102/13132739/",
     "w": "카페·디저트 전문 브랜드",
     "y": "여행 동선 주변 지점 비교용 후보",
     "d": [
       "밀크레이프"
     ],
     "tp": [
-      "지점·평점·영업시간 확인 필요",
-      "지도 및 타베로그 링크는 지점 검색용"
+      "평점·리뷰 수는 조회 자료 기준이며 변동 가능",
+      "루미네 공식 메뉴 사진 및 해당 지점 타베로그 사진"
     ],
-    "provisional": true
+    "provisional": true,
+    "home": "https://www.lumine.ne.jp/yurakucho/floorguide/detail/?scd=000720",
+    "photoNote": "루미네 공식 메뉴 사진 및 해당 지점 타베로그 사진"
   },
   {
     "n": "츠키지 타마스시 사사시구레",
