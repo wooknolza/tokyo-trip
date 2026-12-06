@@ -259,7 +259,7 @@ footer{background:var(--card);color:var(--soft);font-size:14px;text-align:center
 .day2-food ul{padding:0;list-style:none}
 .day2-food li{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;border-top:1px solid var(--rule);padding:8px 0}
 .day2-timeline{padding:0;list-style:none}
-.day2-timeline li{display:grid;grid-template-columns:65px minmax(0,1fr) minmax(0,1fr);align-items:start;gap:12px;padding:15px 0;border-top:1px solid var(--rule)}
+.day2-timeline li{display:grid;grid-template-columns:108px minmax(0,1fr) minmax(0,1fr);align-items:start;gap:12px;padding:15px 0;border-top:1px solid var(--rule)}
 .day2-timeline span{display:block;font-size:13px;color:var(--soft)}
 .day2-timeline dl{display:grid;grid-template-columns:1fr 1.4fr;gap:9px;margin:0}
 .day2-timeline button,.day2-map-stops button{border:0;background:none;padding:0;text-align:left;text-decoration:underline;text-underline-offset:.2em;font-weight:700}
@@ -272,8 +272,8 @@ footer{background:var(--card);color:var(--soft);font-size:14px;text-align:center
   .day2-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
   .day2-summary div{border-block-end:1px solid var(--rule)}
   .day2-cards{grid-template-columns:minmax(0,1fr)}
-  .day2-timeline li{grid-template-columns:57px minmax(0,1fr);gap:6px}
-  .day2-timeline dl{grid-column:2}
+  .day2-timeline li{grid-template-columns:100px minmax(0,1fr);gap:6px}
+  .day2-timeline dl{grid-column:1/-1;grid-template-columns:65px minmax(0,1fr)}
   .asakusa-map iframe{height:clamp(340px,58vh,460px)}
   .day2-map-stops{columns:1}
 }

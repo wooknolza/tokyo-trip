@@ -109,6 +109,18 @@ function day2MapQuery(stop) {
   return DAY2_DETAILS[stop.t].query || stop.q;
 }
 
+function day2Range(stop) {
+  return stop.t+'–'+DAY2_DETAILS[stop.t].end;
+}
+
+function day2Duration(stop) {
+  const minutes = time => {
+    const [hours, mins] = time.split(':').map(Number);
+    return hours*60+mins;
+  };
+  return '약 '+(minutes(DAY2_DETAILS[stop.t].end)-minutes(stop.t))+'분';
+}
+
 function day2Status(stop) {
   return DAY2_DETAILS[stop.t].status || (stop.optional ? '선택 방문' : '방문 예정');
 }
@@ -126,7 +138,7 @@ function day2Photos(stop, detail) {
 
 function day2Card(stop, index) {
   const detail = DAY2_DETAILS[stop.t];
-  const fields = [['영업시간',detail.hours],['입장료',detail.fee],['예상 체류',detail.duration],['다음 이동',detail.walk]];
+  const fields = [['영업시간',detail.hours],['입장료',detail.fee],['예상 체류',day2Duration(stop)],['다음 이동',detail.transfer]];
   const query = day2MapQuery(stop);
   const links = [
     ...(detail.site ? [['공식 안내',detail.site]] : []),
@@ -136,7 +148,7 @@ function day2Card(stop, index) {
   ];
   return '<article class="dc2 day2-card'+(stop.featured?' day2-featured':'')+'" id="day2-stop-'+index+'" tabindex="-1">'+
     day2Photos(stop,detail)+
-    '<div class="day2-copy"><div class="day2-card-head"><time>'+esc(stop.t)+'</time><span class="tag">'+esc(day2Status(stop))+'</span></div>'+
+    '<div class="day2-copy"><div class="day2-card-head"><time>'+esc(day2Range(stop))+'</time><span class="tag">'+esc(day2Status(stop))+'</span></div>'+
     '<h3>'+esc(stop.n)+'</h3><p class="jp" lang="'+(stop.j?'ja':'ko')+'">'+esc(stop.j || '일본어 장소명 미확인')+'</p>'+
     '<p class="day2-why">'+esc(detail.why)+'</p><p>'+esc(stop.w)+'</p>'+
     '<dl class="day2-facts">'+fields.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+esc(value||'미확인')+'</dd></div>').join('')+'</dl>'+
@@ -150,8 +162,8 @@ function day2Card(stop, index) {
 
 function day2Timeline(stops) {
   return '<ol class="day2-timeline">'+stops.map((stop,i)=>{
-    const {duration,walk}=DAY2_DETAILS[stop.t];
-    return '<li><time>'+esc(stop.t)+'</time><div><button type="button" data-day2-card="'+i+'">'+esc(stop.n)+'</button><span>'+esc(day2Status(stop))+'</span></div><dl><div><dt>체류</dt><dd>'+esc(duration)+'</dd></div><div><dt>다음 이동</dt><dd>'+esc(walk)+'</dd></div></dl></li>';
+    const {transfer}=DAY2_DETAILS[stop.t];
+    return '<li><time>'+esc(day2Range(stop))+'</time><div><button type="button" data-day2-card="'+i+'">'+esc(stop.n)+'</button><span>'+esc(day2Status(stop))+'</span></div><dl><div><dt>체류</dt><dd>'+esc(day2Duration(stop))+'</dd></div><div><dt>다음 이동</dt><dd>'+esc(transfer)+'</dd></div></dl></li>';
   }).join('')+'</ol>';
 }
 
@@ -168,9 +180,9 @@ function day2Map(day) {
       return day2External(label,walkingURL(points));
     }).join('')+day2External('하루 주요 경유지',route(day))+'</div>'+
     '<label class="day2-map-label" for="day2-location">지도에 표시할 장소</label><select id="day2-location"><option value="">아사쿠사–스카이트리 전체 보기</option>'+
-    stops.filter(day2MapQuery).map(stop=>'<option value="'+esc(day2MapQuery(stop))+'">'+esc(stop.t+' · '+stop.n)+'</option>').join('')+'</select>'+
+    stops.filter(day2MapQuery).map(stop=>'<option value="'+esc(day2MapQuery(stop))+'">'+esc(day2Range(stop)+' · '+stop.n)+'</option>').join('')+'</select>'+
     '<iframe title="2일차 구글 지도" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://maps.google.com/maps?ll=35.7115,139.8032&amp;z=16&amp;output=embed"></iframe>'+
-    '<ol class="day2-map-stops">'+stops.filter(day2MapQuery).map(stop=>'<li><button type="button" data-day2-location="'+esc(day2MapQuery(stop))+'">'+esc(stop.t+' '+stop.n)+'</button></li>').join('')+'</ol></div>';
+    '<ol class="day2-map-stops">'+stops.filter(day2MapQuery).map(stop=>'<li><button type="button" data-day2-location="'+esc(day2MapQuery(stop))+'">'+esc(day2Range(stop)+' '+stop.n)+'</button></li>').join('')+'</ol></div>';
 }
 
 function day2HTML(day) {
@@ -179,9 +191,9 @@ function day2HTML(day) {
     '<div class="hcopy"><div class="wrap"><p class="en">DAY 02 / 2026.12.11 FRI</p><h1>아사쿠사 &amp; 스카이트리</h1>'+
     '<p class="d">전통 거리에서 시작해 장어덮밥과 맥주를 맛보고, 스카이트리에서 16:27 일몰과 야경을 맞이합니다.</p></div></div></div>'+
     '<div class="wrap day2-main"><p class="day2-credit">'+day2External('히어로 사진 · Kakidai (CC BY-SA 3.0)',DAY2_PHOTO.credit)+'</p>'+
-    '<div class="day2-summary"><div><b>09:20</b><span>문화관광센터와 센소지</span></div><div><b>11:30</b><span>마에카와 장어덮밥</span></div><div><b>13:20</b><span>아사히 스카이룸</span></div><div><b>16:27</b><span>스카이트리 일몰</span></div></div>'+
+    '<div class="day2-summary"><div><b>09:20–10:55</b><span>문화관광센터와 센소지</span></div><div><b>11:30–12:40</b><span>마에카와 장어덮밥</span></div><div><b>13:20–13:55</b><span>아사히 스카이룸</span></div><div><b>15:40–16:50</b><span>스카이트리 전망대 · 일몰 16:27</span></div></div>'+
     '<div class="day2-switch" role="group" aria-label="2일차 보기">'+[['curation','큐레이션'],['timeline','시간표'],['map','지도']].map(([id,label],i)=>'<button type="button" data-day2-mode="'+id+'" aria-controls="day2-'+id+'" aria-pressed="'+(i===0)+'">'+label+'</button>').join('')+'</div>'+
-    '<div id="day2-curation"><p class="day2-note">이동시간은 도보 계획 기준입니다. 원화는 1엔 = 8.2원으로 환산했습니다.</p>'+
+    '<div id="day2-curation"><p class="day2-note">종료 시각과 이동시간은 계획 기준입니다. 20:30은 복귀 또는 추가 관광 종료 목표입니다. 원화는 1엔 = 8.2원으로 환산했습니다.</p>'+
     DAY2_PHASES.map(([from,to,name])=>'<section class="day2-phase"><h2>'+name+'</h2><div class="day2-cards">'+day.s.slice(from,to).map((stop,i)=>day2Card(stop,from+i)).join('')+'</div></section>').join('')+'</div>'+
     '<section id="day2-timeline" hidden><h2>12월 11일 시간표</h2><p>장소를 누르면 상세 카드로 이동합니다. 체류와 이동시간은 계획 기준입니다.</p>'+day2Timeline(day.s)+'</section>'+
     '<section id="day2-map" hidden>'+day2Map(day)+'</section>'+
