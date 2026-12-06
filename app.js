@@ -221,9 +221,12 @@ function initDay2() {
     const detail=DAY2_DETAILS[stop.t];
     const query=day2MapQuery(stop);
     panelTitle.textContent=stop.n;
+    const photo=detail.panelPhoto;
     panelBody.innerHTML='<p class="day2-panel-meta">'+esc(day2Range(stop)+' · '+day2Status(stop))+'</p>'+
       (stop.j?'<p class="jp" lang="ja">'+esc(stop.j)+'</p>':'')+
+      (photo?'<figure class="day2-panel-photo"><img src="'+esc(photo.src)+'" alt="'+esc(photo.alt)+'"><figcaption>아사쿠사 문화관광센터 외관 · 오전 참고 사진<br>'+day2External(photo.credit,photo.source)+' · '+day2External('라이선스','https://creativecommons.org/licenses/by-sa/4.0/')+'</figcaption></figure>':'')+
       '<section><h3>어떤 곳인가요?</h3><p>'+esc(detail.about)+'</p></section>'+
+      (detail.architect?'<section><h3>구마 겐고는 누구인가요?</h3><p>'+esc(detail.architect)+'</p><div class="day2-links">'+detail.architectLinks.map(([label,url])=>day2External(label,url)).join('')+'</div></section>':'')+
       '<section><h3>가서 뭘 보면 좋나요?</h3><p>'+esc(detail.visit)+'</p></section>'+
       '<section><h3>방문 정보</h3><dl class="day2-facts">'+[
         ['영업시간',detail.hours],['입장료',detail.fee],['체류',day2Duration(stop)],['다음 이동',detail.transfer]

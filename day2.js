@@ -21,8 +21,25 @@ const DAY2_DETAILS = {
     ],
     "end": "09:35",
     "transfer": "문화관광센터 → 가미나리몬 · 길 건너 도보 약 2분",
-    "about": "구마 겐고가 설계한 구립 관광안내소입니다. 나무 지붕을 층층이 쌓은 외관과 8층 무료 전망 테라스가 특징입니다.",
-    "visit": "8층에서 가미나리몬 쪽을 내려다보며 나카미세에서 센소지로 이어지는 오늘 오전 동선을 먼저 보세요."
+    "about": "가미나리몬 맞은편에 있는 8층 관광안내소입니다. 길에서 올려다보면 경사진 지붕과 세로 목재 격자가 층마다 달라, 작은 집을 위로 쌓은 것처럼 보입니다. 8층에는 무료 전망 테라스가 있습니다.",
+    "visit": "8층에서 가미나리몬 쪽을 내려다보며 나카미세에서 센소지로 이어지는 오늘 오전 동선을 먼저 보세요.",
+    "architect": "구마 겐고(隈研吾)는 도쿄 올림픽 주경기장인 일본 국립경기장 설계에도 참여한 일본 건축가입니다. 나무 같은 자연 소재를 즐겨 쓰고, 큰 건물도 주변 거리에 어울리게 보이도록 설계합니다. 이곳에서는 아사쿠사의 낮은 지붕들이 겹쳐 보이는 모습을 8층 건물의 외관으로 표현했습니다.",
+    "architectLinks": [
+      [
+        "설계사무소의 건물 소개",
+        "https://kkaa.co.jp/project/asakusa-culture-tourist-information-center/?language=en"
+      ],
+      [
+        "MoMA의 구마 겐고 소개",
+        "https://www.moma.org/artists/44528-kengo-kuma"
+      ]
+    ],
+    "panelPhoto": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Asakusa_Culture_Tourist_Information_Center_dllu.jpg/960px-Asakusa_Culture_Tourist_Information_Center_dllu.jpg",
+      "alt": "경사진 지붕과 세로 목재 격자가 층층이 보이는 아사쿠사 문화관광센터 외관",
+      "credit": "Daniel L. Lu · CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Asakusa_Culture_Tourist_Information_Center_dllu.jpg"
+    }
   },
   "09:40": {
     "hours": "야외 관람 · 별도 시간 미확인",
