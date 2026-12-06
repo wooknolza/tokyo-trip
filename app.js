@@ -126,10 +126,7 @@ function day2Status(stop) {
 }
 
 function day2Photos(stop, detail) {
-  const photos = detail.photos || [
-    ...(stop.photo ? [[stop.photo, stop.n]] : []),
-    ...gal(stop).map(path => [path, stop.n])
-  ];
+  const photos = detail.photos || [...new Set(gal(stop))].map(path => [path, stop.n]);
   if (!photos.length) return '<p class="day2-photo-note">사진 미확인</p>';
   return '<div class="day2-photos">'+photos.map(([src,caption]) =>
     '<figure><img src="'+esc(src)+'" alt="'+esc(caption)+'" loading="lazy"><figcaption>'+esc(caption)+'</figcaption></figure>'

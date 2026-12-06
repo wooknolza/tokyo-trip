@@ -118,11 +118,22 @@ const DAY2_DETAILS = {
     "fee": "무료",
     "why": "다리에서 스카이트리와 아사히 본사를 함께 볼 수 있습니다.",
     "site": "https://www.asahibeer.co.jp/",
-    "photos": [],
+    "photos": [
+      [
+        "https://upload.wikimedia.org/wikipedia/commons/0/08/Tokyo_Sky_Tree_from_Azumabashi%2C_Sumida.jpg",
+        "아즈마바시 일대에서 본 스카이트리 · 주간 참고 사진"
+      ]
+    ],
     "end": "13:15",
     "transfer": "아즈마바시 → 스카이룸 · 도보 약 3–5분, 본사 22층 엘리베이터 대기 별도",
     "about": "아즈마바시는 아사쿠사와 스미다강 동쪽을 잇는 다리입니다. 건너편에는 금빛 아사히 본사와 불꽃 조형물이 보입니다.",
-    "visit": "다리를 건너기 전 강 서쪽에서 아사히 본사와 스카이트리를 한 프레임에 담아보세요."
+    "visit": "다리를 건너기 전 강 서쪽에서 아사히 본사와 스카이트리를 한 프레임에 담아보세요.",
+    "links": [
+      [
+        "사진 · そらみみ, CC BY-SA 3.0",
+        "https://commons.wikimedia.org/wiki/File:Tokyo_Sky_Tree_from_Azumabashi,_Sumida.jpg"
+      ]
+    ]
   },
   "13:20": {
     "hours": "10:00–22:00 (마감 주문 21:30)",
