@@ -29,7 +29,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 const PLANE='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>';
 const gm=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q)+(p.id?'&query_place_id='+p.id:'');
-const route=d=>{if(d.walkingRoute)return walkingURL(d.s.filter(p=>p.q&&p.ll&&!p.optional).filter((p,i,a)=>[0,3,4,6,a.length-1].includes(i)));const pts=d.s.filter(p=>p.ll).map(p=>p.ll.join(','));const w=pts.slice(1,-1).join('|');return 'https://www.google.com/maps/dir/?api=1&origin='+pts[0]+'&destination='+pts[pts.length-1]+(w?'&waypoints='+encodeURIComponent(w):'');};
+const route=d=>{if(d.walkingRoute)return walkingURL(d.s.filter(p=>p.q&&p.ll&&!p.optional).filter((p,i,a)=>[0,3,4,6,a.length-1].includes(i)));const pts=d.s.flatMap(p=>p.ll?[p.ll.join(',')]:p.routeQuery?[p.routeQuery]:[]);const w=pts.slice(1,-1).join('|');return 'https://www.google.com/maps/dir/?api=1&origin='+pts[0]+'&destination='+pts[pts.length-1]+(w?'&waypoints='+encodeURIComponent(w):'');};
 D.forEach(d=>{let k=0;d.s.forEach(p=>{if(p.ll&&!p.air&&!p.optional)p.k=++k;});});
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 function city(lm){
@@ -221,19 +221,21 @@ function initDay2() {
     const detail=DAY2_DETAILS[stop.t];
     const query=day2MapQuery(stop);
     panelTitle.textContent=stop.n;
-    const photo=detail.panelPhoto;
+    const reference=detail.photos?.[detail.photos.length-1] || gal(stop).slice(-1).map(path=>[path,stop.n])[0];
+    const photo=detail.panelPhoto || (reference && {src:reference[0],alt:reference[1]});
     panelBody.innerHTML='<p class="day2-panel-meta">'+esc(day2Range(stop)+' · '+day2Status(stop))+'</p>'+
       (stop.j?'<p class="jp" lang="ja">'+esc(stop.j)+'</p>':'')+
-      (photo?'<figure class="day2-panel-photo"><img src="'+esc(photo.src)+'" alt="'+esc(photo.alt)+'"><figcaption>아사쿠사 문화관광센터 외관 · 오전 참고 사진<br>'+day2External(photo.credit,photo.source)+' · '+day2External('라이선스','https://creativecommons.org/licenses/by-sa/4.0/')+'</figcaption></figure>':'')+
+      (photo?'<figure class="day2-panel-photo"><img src="'+esc(photo.src)+'" alt="'+esc(photo.alt)+'"><figcaption>'+esc(detail.panelPhoto?'아사쿠사 문화관광센터 외관 · 오전 참고 사진':photo.alt)+(photo.credit?'<br>'+day2External(photo.credit,photo.source)+' · '+day2External('라이선스','https://creativecommons.org/licenses/by-sa/4.0/'):'')+'</figcaption></figure>':'')+
       '<section><h3>어떤 곳인가요?</h3><p>'+esc(detail.about)+'</p></section>'+
       (detail.architect?'<section><h3>구마 겐고는 누구인가요?</h3><p>'+esc(detail.architect)+'</p><div class="day2-links">'+detail.architectLinks.map(([label,url])=>day2External(label,url)).join('')+'</div></section>':'')+
+      (detail.context?'<section><h3>'+esc(detail.context.title)+'</h3><p>'+esc(detail.context.text)+'</p></section>':'')+
       '<section><h3>가서 뭘 보면 좋나요?</h3><p>'+esc(detail.visit)+'</p></section>'+
       '<section><h3>방문 정보</h3><dl class="day2-facts">'+[
         ['영업시간',detail.hours],['입장료',detail.fee],['체류',day2Duration(stop)],['다음 이동',detail.transfer]
       ].map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+esc(value||'미확인')+'</dd></div>').join('')+'</dl></section>'+
       '<div class="day2-links">'+(detail.site?day2External('공식 안내',detail.site):'')+
       (query?day2External('구글 지도',gm({...stop,q:query})):'')+
-      (stop.sources||[]).map(([label,url])=>day2External(label,url)).join('')+'</div>';
+      [...(stop.sources||[]),...(detail.links||[])].map(([label,url])=>day2External(label,url)).join('')+'</div>';
     trigger.focus({preventScroll:true});
     panel.showModal();
     panelBody.scrollTop=0;
@@ -354,7 +356,7 @@ const moreHTML=p=>p.more?'<ul class="more">'+p.more.map(m=>'<li>'+esc(m).replace
 const gal=p=>{const a=[];if(has(p.img))a.push('img/'+p.img+'.jpg');if(p.photo)a.push(p.photo);(GAL[p.g]||[]).forEach(f=>{if(a.length<4)a.push('img/g/'+f+'.jpg');});return a;};
 const L=a=>a&&a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
 function detHTML(i,j){const d=D[i],p=d.s[j],g=gal(p);const secs=[];if(p.w)secs.push(['뭐하는 곳','<p>'+esc(p.w)+'</p>']);if(p.y)secs.push(['왜 추천했나','<p>'+esc(p.y)+'</p>']);if(p.d&&p.d.length)secs.push(['가서 할 일 · 살 것',L(p.d)]);if(p.tp&&p.tp.length)secs.push(['알아 둘 것',L(p.tp)]);if(p.sources)secs.push(['공식 안내·메뉴·사진','<ul>'+p.sources.map(([label,url])=>'<li><a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a></li>').join('')+'</ul>']);if(!secs.length&&p.note)secs.push(['메모','<p>'+esc(p.note)+'</p>']);
-return '<article class="dc2">'+(g.length?'<div class="gal n'+g.length+'">'+g.map((s,x)=>'<img src="'+imgURL(s)+'" alt="'+esc(p.n)+' 사진 '+(x+1)+'" loading="lazy">').join('')+'</div>':'')+'<div class="dhd"><div><p class="dt">'+(i+1)+'일차 · '+esc(p.t)+(p.k?' · '+p.k+'번째 장소':'')+'</p><h3>'+esc(p.n)+'</h3>'+(p.j?'<span class="jp" lang="ja">'+esc(p.j)+'</span>':'')+(p.tags?'<div class="tags">'+p.tags.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div>':'')+'</div>'+((p.id||(d.walkingRoute&&p.q))?'<div class="dbt"><a class="btn" href="'+gm(p)+'" target="_blank" rel="noopener">'+PIN+' 구글 지도로 길찾기</a><a class="btn ghost" href="'+gm(p)+'" target="_blank" rel="noopener">구글맵에서 사진 더 보기</a></div>':'')+'</div><div class="secs">'+secs.map(s=>'<section class="sec"><h4>'+s[0]+'</h4>'+s[1]+'</section>').join('')+'</div></article>';}
+return '<article class="dc2">'+(g.length?'<div class="gal n'+g.length+'">'+g.map((s,x)=>'<img src="'+imgURL(s)+'" alt="'+esc(p.n)+' 사진 '+(x+1)+'" loading="lazy">').join('')+'</div>':'')+'<div class="dhd"><div><p class="dt">'+(i+1)+'일차 · '+esc(p.t)+(p.k?' · '+p.k+'번째 장소':'')+'</p><h3>'+esc(p.n)+'</h3>'+(p.j?'<span class="jp" lang="ja">'+esc(p.j)+'</span>':'')+(p.tags?'<div class="tags">'+p.tags.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div>':'')+'</div>'+((p.id||p.routeQuery||(d.walkingRoute&&p.q))?'<div class="dbt"><a class="btn" href="'+gm(p)+'" target="_blank" rel="noopener">'+PIN+' 구글 지도로 길찾기</a><a class="btn ghost" href="'+gm(p)+'" target="_blank" rel="noopener">구글맵에서 사진 더 보기</a></div>':'')+'</div><div class="secs">'+secs.map(s=>'<section class="sec"><h4>'+s[0]+'</h4>'+s[1]+'</section>').join('')+'</div></article>';}
 const sel={};
 function pick(i,j,scroll){j=Math.max(0,Math.min(D[i].s.length-1,j));sel[i]=j;document.getElementById('det'+i).innerHTML=detHTML(i,j);const items=[...document.querySelectorAll('#v-day'+(i+1)+' .chip')];items.forEach(b=>b.setAttribute('aria-current',+b.dataset.s===j?'true':'false'));const c=items[j];if(c&&c.parentNode){const st=c.parentNode;st.scrollTo({left:c.offsetLeft-st.clientWidth/2+c.clientWidth/2,behavior:scroll?'smooth':'auto'});}}
 document.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){pick(+b.dataset.d,+b.dataset.s,true);return;}const a=e.target.closest('.ab');if(a){const i=+a.dataset.d;pick(i,(sel[i]||0)+(+a.dataset.dir),true);}});
