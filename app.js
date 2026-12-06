@@ -146,11 +146,12 @@ function day2Card(stop, index) {
     ...(stop.sources || []),
     ...(detail.links || [])
   ];
-  return '<article class="dc2 day2-card'+(stop.featured?' day2-featured':'')+'" id="day2-stop-'+index+'" tabindex="-1">'+
+  return '<article class="dc2 day2-card'+(stop.featured?' day2-featured':'')+'" id="day2-stop-'+index+'" data-day2-stop="'+index+'" tabindex="-1">'+
     day2Photos(stop,detail)+
     '<div class="day2-copy"><div class="day2-card-head"><time>'+esc(day2Range(stop))+'</time><span class="tag">'+esc(day2Status(stop))+'</span></div>'+
     '<h3>'+esc(stop.n)+'</h3><p class="jp" lang="'+(stop.j?'ja':'ko')+'">'+esc(stop.j || '일본어 장소명 미확인')+'</p>'+
     '<p class="day2-why">'+esc(detail.why)+'</p><p>'+esc(stop.w)+'</p>'+
+    '<button type="button" class="day2-open-detail" data-day2-detail="'+index+'" aria-haspopup="dialog" aria-label="'+esc(stop.n)+' 상세 보기">상세 보기 <span aria-hidden="true">→</span></button>'+
     '<dl class="day2-facts">'+fields.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+esc(value||'미확인')+'</dd></div>').join('')+'</dl>'+
     (detail.food ? '<div class="day2-food"><p>구글맵 평점 미확인 · '+(detail.tabelog?day2External('타베로그 '+detail.tabelog[0].toFixed(2),detail.tabelog[1]):'타베로그 평점 미확인')+'</p>'+
       (detail.menu?'<ul>'+detail.menu.map(([label,yen])=>'<li><span>'+esc(label)+'</span><b>¥'+yen.toLocaleString('ko-KR')+' / '+Math.round(yen*8.2).toLocaleString('ko-KR')+'원</b></li>').join('')+'</ul>':'<p>메뉴 및 가격 미확인</p>')+'</div>' : '')+
@@ -204,12 +205,39 @@ function day2HTML(day) {
     DAY2_PHASES.map(([from,to,name])=>'<section class="day2-phase"><h2>'+name+'</h2><div class="day2-cards">'+day.s.slice(from,to).map((stop,i)=>day2Card(stop,from+i)).join('')+'</div></section>').join('')+'</div>'+
     '<section id="day2-timeline" hidden><h2>12월 11일 시간표</h2><p>장소를 누르면 상세 카드로 이동합니다. 체류와 이동시간은 계획 기준입니다.</p>'+day2Timeline(day.s)+'</section>'+
     '<section id="day2-map" hidden>'+day2Map(day)+'</section>'+
+    '<dialog class="day2-detail-panel" aria-labelledby="day2-panel-title"><div class="day2-panel-shell">'+
+    '<header class="day2-panel-header"><h2 id="day2-panel-title"></h2><button type="button" class="day2-panel-close" aria-label="상세 닫기" autofocus>×</button></header>'+
+    '<div class="day2-panel-content"></div></div></dialog>'+
     '<div class="pn"><a href="#day1"><small>← 이전</small><b>1일차 '+esc(D[0].area)+'</b></a><a class="nx" href="#day3"><small>다음 →</small><b>3일차 '+esc(D[2].area)+'</b></a></div></div></section>';
 }
 
 function initDay2() {
   const section=document.getElementById('v-day2');
   const modes=[...section.querySelectorAll('[data-day2-mode]')];
+  const panel=section.querySelector('.day2-detail-panel');
+  const panelTitle=panel.querySelector('h2');
+  const panelBody=panel.querySelector('.day2-panel-content');
+  panel.querySelector('.day2-panel-close').addEventListener('click',()=>panel.close());
+  panel.addEventListener('click',event=>{if(event.target===panel)panel.close();});
+  function openDetail(index,trigger) {
+    const stop=D[1].s[index];
+    const detail=DAY2_DETAILS[stop.t];
+    const query=day2MapQuery(stop);
+    panelTitle.textContent=stop.n;
+    panelBody.innerHTML='<p class="day2-panel-meta">'+esc(day2Range(stop)+' · '+day2Status(stop))+'</p>'+
+      (stop.j?'<p class="jp" lang="ja">'+esc(stop.j)+'</p>':'')+
+      '<section><h3>어떤 곳인가요?</h3><p>'+esc(detail.about)+'</p></section>'+
+      '<section><h3>가서 뭘 보면 좋나요?</h3><p>'+esc(detail.visit)+'</p></section>'+
+      '<section><h3>방문 정보</h3><dl class="day2-facts">'+[
+        ['영업시간',detail.hours],['입장료',detail.fee],['체류',day2Duration(stop)],['다음 이동',detail.transfer]
+      ].map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+esc(value||'미확인')+'</dd></div>').join('')+'</dl></section>'+
+      '<div class="day2-links">'+(detail.site?day2External('공식 안내',detail.site):'')+
+      (query?day2External('구글 지도',gm({...stop,q:query})):'')+
+      (stop.sources||[]).map(([label,url])=>day2External(label,url)).join('')+'</div>';
+    trigger.focus({preventScroll:true});
+    panel.showModal();
+    panelBody.scrollTop=0;
+  }
   const locationSelect=section.querySelector('#day2-location');
   const routeMap=section.querySelector('#day2-route-map');
   const selection=section.querySelector('#day2-map-selection');
@@ -296,6 +324,15 @@ function initDay2() {
   locationSelect.addEventListener('change',()=>showLocation(locationSelect.value));
   section.addEventListener('click',event=>{
     const button=event.target.closest('button');
+    const card=event.target.closest('[data-day2-stop]');
+    if (button?.dataset.day2Detail !== undefined) {
+      openDetail(Number(button.dataset.day2Detail),button);
+      return;
+    }
+    if (card&&!event.target.closest('a,button')&&!window.getSelection()?.toString()) {
+      openDetail(Number(card.dataset.day2Stop),card.querySelector('[data-day2-detail]'));
+      return;
+    }
     if (!button) return;
     const {day2Mode,day2Card,day2Location}=button.dataset;
     if (day2Mode) showMode(day2Mode);

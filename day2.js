@@ -4,7 +4,9 @@ const DAY2_DETAILS = {
     "status": "장소 미정",
     "food": true,
     "end": "08:50",
-    "transfer": "아침 식사 장소 → 아사쿠사 문화관광센터 · 지하철 + 도보 예상. 식당과 출발역 미정으로 소요시간 미확인 (계획상 30분 확보)"
+    "transfer": "아침 식사 장소 → 아사쿠사 문화관광센터 · 지하철 + 도보 예상. 식당과 출발역 미정으로 소요시간 미확인 (계획상 30분 확보)",
+    "about": "아침 식사 장소는 아직 미정입니다. 숙소 근처에서 따뜻한 음료와 간단한 식사를 하는 시간입니다.",
+    "visit": "식사를 마치면 아사쿠사로 이동합니다. 가게가 정해지면 출발역과 이동시간을 확정할 수 있습니다."
   },
   "09:20": {
     "hours": "8층 전망 테라스 09:00–22:00",
@@ -18,7 +20,9 @@ const DAY2_DETAILS = {
       ]
     ],
     "end": "09:35",
-    "transfer": "문화관광센터 → 가미나리몬 · 길 건너 도보 약 2분"
+    "transfer": "문화관광센터 → 가미나리몬 · 길 건너 도보 약 2분",
+    "about": "구마 겐고가 설계한 구립 관광안내소입니다. 나무 지붕을 층층이 쌓은 외관과 8층 무료 전망 테라스가 특징입니다.",
+    "visit": "8층에서 가미나리몬 쪽을 내려다보며 나카미세에서 센소지로 이어지는 오늘 오전 동선을 먼저 보세요."
   },
   "09:40": {
     "hours": "야외 관람 · 별도 시간 미확인",
@@ -27,12 +31,20 @@ const DAY2_DETAILS = {
     "site": "https://www.senso-ji.jp/english/",
     "photos": [
       [
-        "img/nakamise.jpg",
-        "가미나리몬에서 이어지는 나카미세 일대"
+        "https://upload.wikimedia.org/wikipedia/commons/f/f2/Kaminarimon_%28outer_gate%29%2C_Sensoji_Temple%2C_Akakusa%2C_Tokyo.jpg",
+        "가미나리몬 · 주간 참고 사진"
       ]
     ],
     "end": "09:47",
-    "transfer": "가미나리몬 → 나카미세 입구 · 도보 약 1분"
+    "transfer": "가미나리몬 → 나카미세 입구 · 도보 약 1분",
+    "about": "센소지로 들어가는 바깥문입니다. 문 중앙에 큰 붉은 제등이 걸려 있고 양쪽에는 풍신과 뇌신상이 있습니다.",
+    "visit": "제등 아래에서 사진을 찍고 문을 지나면 바로 나카미세 상점가가 시작됩니다.",
+    "links": [
+      [
+        "사진 · Daderot, 퍼블릭 도메인",
+        "https://commons.wikimedia.org/wiki/File:Kaminarimon_(outer_gate),_Sensoji_Temple,_Akakusa,_Tokyo.jpg"
+      ]
+    ]
   },
   "09:50": {
     "hours": "점포별 상이",
@@ -40,7 +52,9 @@ const DAY2_DETAILS = {
     "why": "점심 전 간식 하나와 기념품을 고르기 좋은 구간입니다.",
     "site": "https://www.asakusa-nakamise.jp/",
     "end": "10:15",
-    "transfer": "나카미세 → 센소지 본당 · 도보 약 3분"
+    "transfer": "나카미세 → 센소지 본당 · 도보 약 3분",
+    "about": "가미나리몬과 센소지 안쪽 문 사이에 이어지는 전통 상점가입니다. 과자 가게와 기념품 가게가 양쪽에 늘어서 있습니다.",
+    "visit": "팥을 넣은 닌교야키나 센베이를 살펴보세요. 아직 문을 열지 않은 가게가 있으면 사찰을 먼저 보고 돌아올 수 있습니다."
   },
   "10:20": {
     "hours": "센소지 본당 06:30–17:00 · 신사 접수시간 미확인",
@@ -48,7 +62,9 @@ const DAY2_DETAILS = {
     "why": "사찰 본당과 바로 옆 신사를 한 번에 둘러볼 수 있습니다.",
     "site": "https://www.senso-ji.jp/english/",
     "end": "10:55",
-    "transfer": "아사쿠사 신사 → 신나카미세 · 도보 약 5분"
+    "transfer": "아사쿠사 신사 → 신나카미세 · 도보 약 5분",
+    "about": "센소지는 관음보살을 모시는 불교 사찰이고, 옆의 아사쿠사 신사는 일본 신토 신사입니다. 같은 구역에서 두 종교 시설을 걸어서 볼 수 있습니다.",
+    "visit": "센소지 본당과 오층탑을 보고, 본당 오른쪽 길로 아사쿠사 신사에 들어가면 됩니다."
   },
   "11:00": {
     "hours": "점포별 상이",
@@ -56,7 +72,9 @@ const DAY2_DETAILS = {
     "why": "지붕이 있는 구간이라 바람이 강해도 잠시 쉬어가기 좋습니다.",
     "site": "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/",
     "end": "11:20",
-    "transfer": "신나카미세 → 마에카와 · 도보 약 8–10분"
+    "transfer": "신나카미세 → 마에카와 · 도보 약 8–10분",
+    "about": "나카미세와 교차하는 지붕 있는 상점가입니다. 식당과 생활 상점이 섞여 있어 센소지 앞 상점가와 분위기가 다릅니다.",
+    "visit": "상점가를 짧게 둘러본 뒤 고마가타 방향으로 걸어 점심시간에 맞춰 이동합니다."
   },
   "11:30": {
     "hours": "11:30–21:00 (마감 주문 20:30) · 평일 점심 14:00까지",
@@ -91,31 +109,20 @@ const DAY2_DETAILS = {
     ],
     "notes": "다이코쿠야 텐푸라는 예비 점심입니다. 창가 좌석은 매장 문의가 필요합니다.",
     "end": "12:40",
-    "transfer": "마에카와 → 아즈마바시 · 스미다강변 방향 도보 약 8–12분"
+    "transfer": "마에카와 → 아즈마바시 · 스미다강변 방향 도보 약 8–12분",
+    "about": "에도시대부터 이어져 온 장어 전문점입니다. 아사쿠사 본점의 스미다강 쪽 좌석에서는 강과 스카이트리를 볼 수 있습니다.",
+    "visit": "평일 점심 우나동을 2인 주문할 계획입니다. 1인 ¥4,200이며 창가 좌석은 매장에 별도로 문의해야 합니다."
   },
   "13:00": {
     "hours": "야외 관람",
     "fee": "무료",
     "why": "다리에서 스카이트리와 아사히 본사를 함께 볼 수 있습니다.",
     "site": "https://www.asahibeer.co.jp/",
-    "photos": [
-      [
-        "https://upload.wikimedia.org/wikipedia/commons/b/b1/Skytree_%26_Asahi_Breweries_Building%2C_from_Azumabashi%2C_Asakusa_2012_%E2%85%A2.JPG",
-        "아즈마바시에서 바라본 스카이트리와 아사히 본사"
-      ]
-    ],
-    "links": [
-      [
-        "사진 · Kakidai, CC BY-SA 3.0",
-        "https://commons.wikimedia.org/wiki/File:Skytree_%26_Asahi_Breweries_Building,_from_Azumabashi,_Asakusa_2012_%E2%85%A2.JPG"
-      ],
-      [
-        "사진 이용허락",
-        "https://creativecommons.org/licenses/by-sa/3.0/"
-      ]
-    ],
+    "photos": [],
     "end": "13:15",
-    "transfer": "아즈마바시 → 스카이룸 · 도보 약 3–5분, 본사 22층 엘리베이터 대기 별도"
+    "transfer": "아즈마바시 → 스카이룸 · 도보 약 3–5분, 본사 22층 엘리베이터 대기 별도",
+    "about": "아즈마바시는 아사쿠사와 스미다강 동쪽을 잇는 다리입니다. 건너편에는 금빛 아사히 본사와 불꽃 조형물이 보입니다.",
+    "visit": "다리를 건너기 전 강 서쪽에서 아사히 본사와 스카이트리를 한 프레임에 담아보세요."
   },
   "13:20": {
     "hours": "10:00–22:00 (마감 주문 21:30)",
@@ -138,7 +145,9 @@ const DAY2_DETAILS = {
       ]
     ],
     "end": "13:55",
-    "transfer": "스카이룸 → 비어 다이너 · 본사에서 아넥스까지 도보 약 2–3분, 엘리베이터 대기 별도. 다이너 생략 시 미즈마치까지 도보 약 7–10분"
+    "transfer": "스카이룸 → 비어 다이너 · 본사에서 아넥스까지 도보 약 2–3분, 엘리베이터 대기 별도. 다이너 생략 시 미즈마치까지 도보 약 7–10분",
+    "about": "아사히 본사 22층의 전망 라운지입니다. 창가에서 스미다강과 아사쿠사 쪽을 내려다볼 수 있습니다.",
+    "visit": "생맥주 한 잔이나 커피·무알코올 음료를 마시며 앉아서 쉬는 구간입니다."
   },
   "14:00": {
     "hours": "11:30–22:00 (음식 21:30 / 음료 21:45 마감 주문)",
@@ -171,7 +180,9 @@ const DAY2_DETAILS = {
       ]
     ],
     "end": "14:20",
-    "transfer": "비어 다이너 → 미즈마치 · 도보 약 7–10분"
+    "transfer": "비어 다이너 → 미즈마치 · 도보 약 7–10분",
+    "about": "아사히 본사 옆 별관 1층의 맥주 바입니다. 슈퍼드라이와 버거를 판매하는 STAND & BURGER 매장입니다.",
+    "visit": "스카이룸과 다른 맥주를 한 잔 비교하고 싶을 때 들릅니다. 휴식이 충분했다면 미즈마치로 바로 이동해도 됩니다."
   },
   "14:30": {
     "hours": "수변 산책로 · 점포별 영업시간 상이",
@@ -179,7 +190,21 @@ const DAY2_DETAILS = {
     "why": "기타짓켄강을 따라 평탄한 구간을 걷고, 필요하면 카페에서 쉬기 좋습니다.",
     "site": "https://www.tokyo-mizumachi.jp/",
     "end": "15:00",
-    "transfer": "미즈마치 → 스카이트리 4층 입구 · 도보 약 12–18분"
+    "transfer": "미즈마치 → 스카이트리 4층 입구 · 도보 약 12–18분",
+    "about": "도부 철도 고가 아래와 기타짓켄강 사이에 조성된 수변 상업시설입니다. 강변 보도를 따라 카페와 작은 상점이 이어집니다.",
+    "visit": "물가 쪽 길로 걸어가며 쉬어갈 곳을 보고, 스카이트리 입장 시간을 고려해 카페 체류를 조절하세요.",
+    "photos": [
+      [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/View_from_Genmori_Bridge.jpg/960px-View_from_Genmori_Bridge.jpg",
+        "겐모리바시에서 본 미즈마치 · 주간"
+      ]
+    ],
+    "links": [
+      [
+        "사진 · Fred Cherrygarden, CC BY-SA 4.0",
+        "https://commons.wikimedia.org/wiki/File:View_from_Genmori_Bridge.jpg"
+      ]
+    ]
   },
   "15:20": {
     "hours": "전망대 10:00–22:00",
@@ -188,7 +213,9 @@ const DAY2_DETAILS = {
     "site": "https://www.tokyo-skytree.jp/open-hours/20261211/",
     "query": "Tokyo Skytree 4F Entrance",
     "end": "15:40",
-    "transfer": "4층 입구 → 전망대 · 엘리베이터. 승차 대기 포함 20분 확보, 실제 소요시간 미확인"
+    "transfer": "4층 입구 → 전망대 · 엘리베이터. 승차 대기 포함 20분 확보, 실제 소요시간 미확인",
+    "about": "스카이트리 4층 입장 구역에서 티켓을 확인하고 엘리베이터를 기다리는 시간입니다.",
+    "visit": "전망대 입장은 15:40 목표입니다. 대기 줄이 있으면 4층에 도착한 뒤 바로 입장 절차를 확인하세요."
   },
   "15:40": {
     "hours": "10:00–22:00 · 최종 입장 21:00",
@@ -197,22 +224,24 @@ const DAY2_DETAILS = {
     "site": "https://www.tokyo-skytree.jp/open-hours/20261211/",
     "photos": [
       [
-        "https://upload.wikimedia.org/wikipedia/commons/b/b1/Skytree_%26_Asahi_Breweries_Building%2C_from_Azumabashi%2C_Asakusa_2012_%E2%85%A2.JPG",
-        "아즈마바시에서 바라본 도쿄 스카이트리"
+        "https://upload.wikimedia.org/wikipedia/commons/d/dc/View_from_Tokyo_Skytree_in_dusk.jpg",
+        "스카이트리 전망대에서 본 해질녘 · 참고 사진"
       ]
     ],
     "links": [
       [
-        "공식 입장권 가격",
-        "https://www.tokyo-skytree.jp/ticket/"
+        "사진 · そらみみ, CC BY-SA 3.0",
+        "https://commons.wikimedia.org/wiki/File:View_from_Tokyo_Skytree_in_dusk.jpg"
       ],
       [
-        "사진 · Kakidai, CC BY-SA 3.0",
-        "https://commons.wikimedia.org/wiki/File:Skytree_%26_Asahi_Breweries_Building,_from_Azumabashi,_Asakusa_2012_%E2%85%A2.JPG"
+        "공식 입장권 가격",
+        "https://www.tokyo-skytree.jp/ticket/"
       ]
     ],
     "end": "16:50",
-    "transfer": "전망대 → 소라마치 크리스마스 마켓 · 엘리베이터 + 도보 약 5–10분"
+    "transfer": "전망대 → 소라마치 크리스마스 마켓 · 엘리베이터 + 도보 약 5–10분",
+    "about": "도쿄 스카이트리의 유료 전망대입니다. 일반 덴보데크는 지상 약 350m, 덴보회랑은 약 450m에 있습니다.",
+    "visit": "16:27 일몰 전에는 서쪽 하늘을, 해가 진 뒤에는 도심 불빛을 보세요. 사진은 전망대에서 본 해질녘 참고 사진입니다."
   },
   "17:00": {
     "hours": "4층 크리스마스 마켓 11:00–22:00 (마감 주문 21:00)",
@@ -220,20 +249,38 @@ const DAY2_DETAILS = {
     "why": "같은 단지에서 조명과 크리스마스 마켓을 함께 보고 실내에서 몸을 녹일 수 있습니다.",
     "site": "https://www.tokyo-solamachi.jp/event/20261105_dreamxmas/",
     "end": "18:20",
-    "transfer": "크리스마스 마켓 → 저녁 식당 · 소라마치 내 도보 약 5–10분 예상, 식당 미정"
+    "transfer": "크리스마스 마켓 → 저녁 식당 · 소라마치 내 도보 약 5–10분 예상, 식당 미정",
+    "about": "소라마치는 스카이트리 아래의 쇼핑·식당 단지입니다. 크리스마스 시즌에는 스카이아레나에서 마켓과 조명을 함께 볼 수 있습니다.",
+    "visit": "먼저 4층 야외 조명을 보고, 추우면 실내 쇼핑 구역으로 들어가 저녁 식당을 살펴보세요.",
+    "photos": [
+      [
+        "https://www.tokyo-solamachi.jp/xmas/img/top/img_top_illumi.jpg",
+        "소라마치 드림 크리스마스 · 공식 야간 조명 참고 사진"
+      ]
+    ],
+    "links": [
+      [
+        "사진 · 소라마치 공식 조명 안내",
+        "https://www.tokyo-solamachi.jp/xmas/"
+      ]
+    ]
   },
   "18:30": {
     "why": "소라마치 일대를 우선 검토해 이동을 줄입니다.",
     "status": "장소 미정",
     "food": true,
     "end": "19:30",
-    "transfer": "저녁 식당 → 숙소 또는 야경 장소 · 복귀 시 지하철 + 도보 예상, 출발지와 목적지 미정으로 소요시간 미확인"
+    "transfer": "저녁 식당 → 숙소 또는 야경 장소 · 복귀 시 지하철 + 도보 예상, 출발지와 목적지 미정으로 소요시간 미확인",
+    "about": "저녁 식당은 아직 미정입니다. 이동을 줄이기 위해 소라마치 단지 안의 식당을 우선 봅니다.",
+    "visit": "당일 대기시간과 메뉴를 비교해 식당을 고릅니다."
   },
   "19:30": {
     "why": "동행자의 체력과 날씨에 따라 복귀하거나 조명을 조금 더 봅니다.",
     "status": "선택 일정",
     "end": "20:30",
-    "transfer": "숙소 복귀 또는 추가 야경 · 최종 목적지에 따라 이동수단·소요시간 미확인"
+    "transfer": "숙소 복귀 또는 추가 야경 · 최종 목적지에 따라 이동수단·소요시간 미확인",
+    "about": "일정을 마무리하는 선택 시간입니다. 체력이 남으면 조명을 더 보고, 피곤하면 숙소로 돌아갑니다.",
+    "visit": "숙소로 이동하는 경우에만 선택한 출발지에서 교통편을 확인하면 됩니다."
   }
 };
 const DAY2_PHOTO = {"src":"https://upload.wikimedia.org/wikipedia/commons/b/b1/Skytree_%26_Asahi_Breweries_Building%2C_from_Azumabashi%2C_Asakusa_2012_%E2%85%A2.JPG","credit":"https://commons.wikimedia.org/wiki/File:Skytree_%26_Asahi_Breweries_Building,_from_Azumabashi,_Asakusa_2012_%E2%85%A2.JPG"};
