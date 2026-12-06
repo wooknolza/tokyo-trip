@@ -174,7 +174,7 @@ function day2Map(day) {
     ['점심 후 강 건너기',['11:00','11:30','13:00','13:20']],
     ['스카이트리까지',['13:20','14:30','15:40','17:00']]
   ];
-  return '<div class="asakusa-map"><h2>아사쿠사 도보 동선</h2><p>빨간 선은 기본 도보 경로입니다. 지도 위 번호를 누르면 장소와 방문 시간이 열립니다.</p>'+
+  return '<div class="asakusa-map"><h2>아사쿠사 도보 동선</h2><p>빨간 선 옆에 구간별 예상 도보 시간을 표시했습니다. 번호를 누르면 장소와 방문 시간이 열립니다.</p>'+
     '<div class="day2-links day2-routes">'+legs.map(([label,times])=>{
       const points=times.map(time=>stops.find(stop=>stop.t===time));
       return day2External(label,walkingURL(points));
@@ -182,7 +182,7 @@ function day2Map(day) {
     '<label class="day2-map-label" for="day2-location">지도에 표시할 장소</label><select id="day2-location"><option value="">아사쿠사–스카이트리 전체 보기</option>'+
     stops.filter(day2MapQuery).map(stop=>'<option value="'+esc(day2MapQuery(stop))+'">'+esc(day2Range(stop)+' · '+stop.n)+'</option>').join('')+'</select>'+
     '<div id="day2-route-map" aria-label="방문 순서와 도보 경로 지도"></div>'+
-    '<p class="day2-map-caption">주요 경유지 1–9번 기준 약 3.4km · 도보 약 45분입니다. 관람, 식사, 선택 방문과 대기 시간은 별도입니다. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">지도 수정</a></p>'+
+    '<p class="day2-map-caption">주요 경유지 1–9번 기준 약 3.4km · 도보 약 45분입니다. 지도 위 시간은 번호 사이의 도보 경로 계산값입니다. 세부 일정의 예상 시간은 아래 목록에서 확인할 수 있습니다. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">지도 수정</a></p>'+
     '<p id="day2-map-selection" aria-live="polite"></p>'+
     '<h3>구간별 이동수단과 소요시간</h3><ol class="day2-map-stops">'+stops.map(stop=>{
       const query=day2MapQuery(stop);
@@ -243,6 +243,27 @@ function initDay2() {
       marker.bindPopup('<strong>'+esc(stop.n)+'</strong><br>'+esc(day2Range(stop))+'<p>'+esc(DAY2_DETAILS[stop.t].transfer)+'</p>'+day2External('구글 지도',gm(stop)));
       marker.on('click',()=>{locationSelect.value=day2MapQuery(stop);});
       markers.set(day2MapQuery(stop),marker);
+    });
+    // Route-engine times between the numbered pins, excluding stops and queues.
+    const legLabels=[
+      [[35.71095,139.79639],1,[79,6]],
+      [[35.71145,139.79640],1,[10,21]],
+      [[35.71319,139.79658],5,[74,9]],
+      [[35.71259,139.79652],11,[-8,12]],
+      [[35.70987,139.79779],6,[68,-9]],
+      [[35.71025,139.79912],4,[22,27]],
+      [[35.71092,139.80202],8,[23,-13]],
+      [[35.71149,139.80628],10,[23,26]]
+    ];
+    legLabels.forEach(([point,minutes,anchor],index)=>{
+      const description=(index+1)+'번 → '+(index+2)+'번 도보 약 '+minutes+'분';
+      const icon=leaflet.divIcon({
+        className:'day2-route-duration',
+        html:'<span>'+minutes+'분</span>',
+        iconSize:[45,22],
+        iconAnchor:anchor
+      });
+      leaflet.marker(point,{icon,title:description,alt:description,interactive:false,keyboard:false}).addTo(map);
     });
     fitRoute();
   }

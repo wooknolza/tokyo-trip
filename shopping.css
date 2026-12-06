@@ -10,3 +10,5 @@
 .day2-map-stops li{break-inside:avoid;margin-bottom:12px}
 .day2-map-stops p{margin:3px 0 0;color:var(--soft);font-size:14px;line-height:1.5}
 @media(max-width:760px){#v-shopping .shopping-grid{grid-template-columns:minmax(0,1fr);gap:14px}}
+
+.day2-route-duration{display:grid;place-items:center;border:1px solid #a70024;border-radius:12px;background:#fff;color:#82001c;box-shadow:0 1px 3px #0003;font-size:12px;font-weight:900;line-height:1;white-space:nowrap}
