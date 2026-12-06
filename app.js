@@ -174,15 +174,17 @@ function day2Map(day) {
     ['점심 후 강 건너기',['11:00','11:30','13:00','13:20']],
     ['스카이트리까지',['13:20','14:30','15:40','17:00']]
   ];
-  return '<div class="asakusa-map"><h2>구글 지도와 도보 동선</h2><p>구간별 길찾기를 열거나 장소를 선택해 지도에서 위치를 확인하세요.</p>'+
+  return '<div class="asakusa-map"><h2>아사쿠사 도보 동선</h2><p>빨간 선은 기본 도보 경로입니다. 지도 위 번호를 누르면 장소와 방문 시간이 열립니다.</p>'+
     '<div class="day2-links day2-routes">'+legs.map(([label,times])=>{
       const points=times.map(time=>stops.find(stop=>stop.t===time));
       return day2External(label,walkingURL(points));
     }).join('')+day2External('하루 주요 경유지',route(day))+'</div>'+
     '<label class="day2-map-label" for="day2-location">지도에 표시할 장소</label><select id="day2-location"><option value="">아사쿠사–스카이트리 전체 보기</option>'+
     stops.filter(day2MapQuery).map(stop=>'<option value="'+esc(day2MapQuery(stop))+'">'+esc(day2Range(stop)+' · '+stop.n)+'</option>').join('')+'</select>'+
-    '<iframe title="2일차 구글 지도" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://maps.google.com/maps?ll=35.7115,139.8032&amp;z=16&amp;output=embed"></iframe>'+
-    '<ol class="day2-map-stops">'+stops.filter(day2MapQuery).map(stop=>'<li><button type="button" data-day2-location="'+esc(day2MapQuery(stop))+'">'+esc(day2Range(stop)+' '+stop.n)+'</button></li>').join('')+'</ol></div>';
+    '<div id="day2-route-map" aria-label="방문 순서와 도보 경로 지도"></div>'+
+    '<p class="day2-map-caption">번호는 주요 경유지의 방문 순서입니다. 나머지 장소는 목록에서 구글 지도로 열 수 있습니다. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">지도 수정</a></p>'+
+    '<p id="day2-map-selection" aria-live="polite"></p>'+
+    '<ol class="day2-map-stops">'+stops.filter(day2MapQuery).map(stop=>'<li><button type="button" data-day2-location="'+esc(day2MapQuery(stop))+'">'+esc((stop.k?stop.k+' · ':'')+day2Range(stop)+' '+stop.n)+'</button></li>').join('')+'</ol></div>';
 }
 
 function day2HTML(day) {
@@ -204,18 +206,65 @@ function initDay2() {
   const section=document.getElementById('v-day2');
   const modes=[...section.querySelectorAll('[data-day2-mode]')];
   const locationSelect=section.querySelector('#day2-location');
-  const mapFrame=section.querySelector('iframe');
-  const overview=mapFrame.src;
+  const routeMap=section.querySelector('#day2-route-map');
+  const selection=section.querySelector('#day2-map-selection');
+  const stops=D[1].s.filter(day2MapQuery);
+  const markers=new Map();
+  let map;
+  let routeLine;
+  function fitRoute() {
+    map.invalidateSize();
+    map.fitBounds(routeLine.getBounds(),{padding:[30,30],maxZoom:16});
+  }
+  function showRoute() {
+    if (!window.L) {
+      routeMap.textContent='경로 지도를 불러오지 못했습니다. 위 구글 지도 길찾기 링크를 이용할 수 있습니다.';
+      return;
+    }
+    if (map) {
+      map.invalidateSize();
+      return;
+    }
+    map=L.map(routeMap,{scrollWheelZoom:false});
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://routing.openstreetmap.de/about.html">FOSSGIS routing</a>'
+    }).addTo(map);
+    L.polyline(DAY2_WALK_LINE,{color:'#fff',weight:9,interactive:false}).addTo(map);
+    routeLine=L.polyline(DAY2_WALK_LINE,{color:'#bb102c',weight:5,interactive:false,className:'day2-walk-line'}).addTo(map);
+    stops.filter(stop=>stop.k).forEach(stop=>{
+      const icon=L.divIcon({className:'day2-route-pin',html:String(stop.k),iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-13]});
+      const marker=L.marker(stop.ll,{icon,title:stop.k+'. '+stop.n,alt:stop.n}).addTo(map);
+      marker.bindPopup('<strong>'+esc(stop.n)+'</strong><br>'+esc(day2Range(stop))+'<br>'+day2External('구글 지도',gm(stop)));
+      marker.on('click',()=>{locationSelect.value=day2MapQuery(stop);});
+      markers.set(day2MapQuery(stop),marker);
+    });
+    fitRoute();
+  }
   function showMode(mode) {
     modes.forEach(button=>{
       const selected=button.dataset.day2Mode===mode;
       button.setAttribute('aria-pressed',String(selected));
       document.getElementById(button.getAttribute('aria-controls')).hidden=!selected;
     });
+    if (mode==='map') showRoute();
   }
   function showLocation(query) {
     locationSelect.value=query;
-    mapFrame.src=query?'https://maps.google.com/maps?q='+encodeURIComponent(query)+'&z=17&output=embed':overview;
+    const stop=stops.find(item=>day2MapQuery(item)===query);
+    selection.innerHTML=stop?day2External(stop.n+' 구글 지도',gm({...stop,q:query})):'';
+    if (!map) return;
+    if (!query) {
+      map.closePopup();
+      fitRoute();
+      return;
+    }
+    const marker=markers.get(query);
+    if (marker) {
+      map.setView(marker.getLatLng(),17);
+      marker.openPopup();
+    } else {
+      map.closePopup();
+    }
   }
   locationSelect.addEventListener('change',()=>showLocation(locationSelect.value));
   section.addEventListener('click',event=>{

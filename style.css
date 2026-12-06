@@ -277,3 +277,9 @@ footer{background:var(--card);color:var(--soft);font-size:14px;text-align:center
   .asakusa-map iframe{height:clamp(340px,58vh,460px)}
   .day2-map-stops{columns:1}
 }
+
+#day2-route-map{width:100%;height:clamp(420px,56vh,600px);border:1px solid var(--rule);border-radius:12px;margin-top:10px;isolation:isolate;background:#f3f4f5}
+.day2-route-pin{display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:#a70024;color:#fff;font-weight:800;font-size:13px;box-shadow:0 1px 4px #0005}
+.day2-map-caption{font-size:13px;color:var(--soft)}
+#day2-map-selection:empty{display:none}
+@media(max-width:650px){#day2-route-map{height:clamp(340px,58vh,460px)}}
