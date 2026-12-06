@@ -220,13 +220,60 @@ footer{background:var(--card);color:var(--soft);font-size:14px;text-align:center
 @media(max-width:560px){.cards,.tt{grid-template-columns:minmax(0,1fr)}.tl>li{grid-template-columns:3.9em 30px minmax(0,1fr);column-gap:10px}ol.tl::before{left:calc(3.9em + 12px)}.nb{width:30px;height:30px;font-size:14px}.tl>li.m .nb{margin:8px 6px 0}.tm{font-size:18px}.pn{grid-template-columns:minmax(0,1fr)}.pn .nx{grid-column:1}}
 @media(prefers-reduced-motion:no-preference){.hcopy{animation:rise .9s ease-out both}@keyframes rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}}
 
-/* Day 2 itinerary and Google Maps */
-.asakusa-overview{display:grid;gap:28px;margin-bottom:32px}
-.asakusa-overview h2{font-size:clamp(20px,2.5vw,28px);margin:0 0 14px}
-.asakusa-highlights{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
-.asakusa-highlights li{display:grid;gap:4px;padding:13px 0;border-top:1px solid var(--rule)}
-.asakusa-highlights span{color:var(--soft);line-height:1.55}
-.asakusa-map iframe{display:block;width:100%;height:clamp(420px,56vh,600px);border:1px solid var(--rule);border-radius:12px}
-.asakusa-map .gbtns{margin-top:12px;gap:8px}
-.asakusa-map .btn{font-size:13px;padding:8px 12px}
-@media(max-width:760px){.asakusa-highlights{grid-template-columns:1fr}.asakusa-map iframe{height:clamp(340px,58vh,460px)}}
+
+/* Day 02 curation, timetable and map */
+#v-day2 [hidden]{display:none!important}
+.day2-hero .ph{object-position:50% 46%}
+.day2-main{padding-bottom:48px}
+.day2-credit{margin:8px 0 22px;text-align:right;font-size:12px;color:var(--soft)}
+.day2-credit a,.day2-links a,.day2-food a{color:inherit;text-underline-offset:.2em}
+.day2-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);border-radius:14px;background:var(--card);overflow:hidden}
+.day2-summary div{display:grid;gap:5px;padding:16px;border-inline-end:1px solid var(--rule)}
+.day2-summary b,.day2-card time,.day2-timeline time{color:#a7000d;font-weight:900;font-variant-numeric:tabular-nums}
+.day2-summary span{font-weight:700}
+.day2-switch{display:flex;gap:6px;flex-wrap:wrap;margin:28px 0 22px;padding:5px;background:var(--card);border-radius:12px;width:fit-content}
+.day2-switch button,.day2-map-stops button,.day2-timeline button{font:inherit;cursor:pointer;color:var(--ink)}
+.day2-switch button{padding:9px 16px;border:0;border-radius:8px;background:transparent;font-weight:700}
+.day2-switch button[aria-pressed=true]{background:#a7000d;color:white}
+.day2-note,.day2-photo-note{font-size:14px;color:var(--soft)}
+.day2-photo-note{padding:0 18px;margin:12px 0 0}
+.day2-phase{margin:30px 0 42px}
+.day2-phase h2,#day2-timeline h2,.asakusa-map h2{margin:0 0 14px;font-size:clamp(24px,3vw,36px);letter-spacing:-.04em}
+.day2-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.day2-card{overflow:hidden;scroll-margin-top:110px}
+.day2-featured{grid-column:1/-1;border-color:#d9858c}
+.day2-photos{display:flex;gap:3px;background:var(--card);overflow:auto;scroll-snap-type:x mandatory}
+.day2-photos figure{flex:1 0 44%;margin:0;scroll-snap-align:start}
+.day2-photos img{display:block;width:100%;height:clamp(160px,23vw,280px);object-fit:cover}
+.day2-photos figcaption{padding:4px 8px;font-size:12px;color:var(--soft)}
+.day2-copy{padding:18px}
+.day2-copy h3{font-size:clamp(20px,2.6vw,28px);margin:6px 0 0;line-height:1.3}
+.day2-copy .jp{margin:3px 0 12px;color:var(--soft)}
+.day2-copy p{line-height:1.65}
+.day2-card-head,.day2-links{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}
+.day2-why{font-weight:700}
+.day2-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--card);padding:12px;border-radius:9px}
+.day2-facts dt,.day2-timeline dt{font-size:12px;color:var(--soft);font-weight:700}
+.day2-facts dd,.day2-timeline dd{margin:0}
+.day2-links{font-size:13px;margin-top:14px}
+.day2-food ul{padding:0;list-style:none}
+.day2-food li{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;border-top:1px solid var(--rule);padding:8px 0}
+.day2-timeline{padding:0;list-style:none}
+.day2-timeline li{display:grid;grid-template-columns:65px minmax(0,1fr) minmax(0,1fr);align-items:start;gap:12px;padding:15px 0;border-top:1px solid var(--rule)}
+.day2-timeline span{display:block;font-size:13px;color:var(--soft)}
+.day2-timeline dl{display:grid;grid-template-columns:1fr 1.4fr;gap:9px;margin:0}
+.day2-timeline button,.day2-map-stops button{border:0;background:none;padding:0;text-align:left;text-decoration:underline;text-underline-offset:.2em;font-weight:700}
+.day2-map-label{display:block;font-weight:700;margin:14px 0 4px}
+.asakusa-map select{font:inherit;max-width:100%;border:1px solid var(--rule);padding:8px;background:white;border-radius:8px}
+.asakusa-map iframe{display:block;width:100%;height:clamp(420px,56vh,600px);border:1px solid var(--rule);border-radius:12px;margin-top:10px}
+.day2-routes a{padding:7px 12px;border:1px solid #b8bdc5;border-radius:8px;text-decoration:none;font-weight:700}
+.day2-map-stops{columns:2;line-height:1.8;padding-left:24px}
+@media(max-width:650px){
+  .day2-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .day2-summary div{border-block-end:1px solid var(--rule)}
+  .day2-cards{grid-template-columns:minmax(0,1fr)}
+  .day2-timeline li{grid-template-columns:57px minmax(0,1fr);gap:6px}
+  .day2-timeline dl{grid-column:2}
+  .asakusa-map iframe{height:clamp(340px,58vh,460px)}
+  .day2-map-stops{columns:1}
+}

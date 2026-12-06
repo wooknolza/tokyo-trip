@@ -94,32 +94,8 @@ function walkingURL(stops) {
   if (names.length > 2) params.set('waypoints', names.slice(1,-1).join('|'));
   return 'https://www.google.com/maps/dir/?'+params;
 }
-function asakusaOverview(day) {
-  const [center,gate,street,temple,lunch,bridge,sky,mizu,tower] = day.s.filter(p=>p.ll);
-  const legs = [
-    ['오전 산책', [center,gate,street,temple]],
-    ['점심부터 강 건너기', [temple,lunch,bridge,sky]],
-    ['스카이트리까지', [sky,mizu,tower]]
-  ];
-  return `<section class="asakusa-overview" aria-label="아사쿠사 일정 한눈에">
-    <div class="asakusa-plan">
-      <h2>12월 11일 금요일</h2>
-      <ol class="asakusa-highlights">
-        <li><b>09:20–11:00 · 아사쿠사 골목</b><span>무료 전망대, 가미나리몬, 나카미세, 센소지와 아사쿠사 신사</span></li>
-        <li><b>11:30 · 고마가타 마에카와</b><span>평일 한정 우나동 2인 ¥8,400 · 약 68,880원 · 예약 미완료</span></li>
-        <li><b>13:00–14:30 · 스미다강 동쪽</b><span>아즈마바시, 아사히 스카이룸, 비어 다이너(선택), 미즈마치</span></li>
-        <li><b>15:40–19:30 · 스카이트리와 소라마치</b><span>16:27 일몰, 크리스마스 조명, 18:30 저녁</span></li>
-      </ol>
-    </div>
-    <div class="asakusa-map">
-      <h2>구글 지도와 도보 동선</h2>
-      <iframe title="아사쿠사에서 스카이트리까지 구글 지도" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://maps.google.com/maps?ll=35.7115,139.8032&amp;z=16&amp;output=embed"></iframe>
-      <div class="gbtns">${legs.map(([label,stops])=>`<a class="btn ghost" href="${esc(walkingURL(stops))}" target="_blank" rel="noopener">${label} ↗</a>`).join('')}</div>
-    </div>
-  </section>`;
-}
-const dayHTML=(d,i)=>{const col='var('+d.c+')';return '<section class="view" id="v-day'+(i+1)+'" style="--c:'+col+'"><div class="hero sub'+(has(d.img)?' photo':'')+'">'+(has(d.img)?'<img class="ph" src="'+imgURL('img/'+d.img+'.jpg')+'" alt="'+esc(d.area)+' 풍경">':city(d.lm))+'<div class="hcopy"><div class="wrap"><p class="en">'+esc(d.en)+'</p><span class="dayb">'+(i+1)+'일차 · '+esc(d.area)+'</span><h1>'+esc(d.title)+'</h1><p class="d">'+esc(d.sum)+'</p></div></div></div>'
- +'<section class="band daybody"><div class="wrap">'+(d.walkingRoute?asakusaOverview(d):'')+'<div class="sbar"><a class="btn" href="'+route(d)+'" target="_blank" rel="noopener">'+PIN+' 하루 동선 구글 지도</a><div class="arw"><button type="button" class="ab" data-d="'+i+'" data-dir="-1" aria-label="이전 장소">‹</button><button type="button" class="ab" data-d="'+i+'" data-dir="1" aria-label="다음 장소">›</button></div></div><div class="strip" role="list">'+d.s.map((p,j)=>'<button type="button" role="listitem" class="chip'+(p.m?' m':'')+'" data-d="'+i+'" data-s="'+j+'"><span class="ct"><b class="tm">'+esc(p.t)+'</b><span class="nb">'+(p.air?PLANE:(p.k||''))+'</span></span><span class="tn">'+esc(p.n)+'</span></button>').join('')+'</div><div class="det" id="det'+i+'" aria-live="polite"></div>'
+const dayHTML=(d,i)=>{if(i===1)return day2HTML(d);const col='var('+d.c+')';return '<section class="view" id="v-day'+(i+1)+'" style="--c:'+col+'"><div class="hero sub'+(has(d.img)?' photo':'')+'">'+(has(d.img)?'<img class="ph" src="'+imgURL('img/'+d.img+'.jpg')+'" alt="'+esc(d.area)+' 풍경">':city(d.lm))+'<div class="hcopy"><div class="wrap"><p class="en">'+esc(d.en)+'</p><span class="dayb">'+(i+1)+'일차 · '+esc(d.area)+'</span><h1>'+esc(d.title)+'</h1><p class="d">'+esc(d.sum)+'</p></div></div></div>'
+ +'<section class="band daybody"><div class="wrap"><div class="sbar"><a class="btn" href="'+route(d)+'" target="_blank" rel="noopener">'+PIN+' 하루 동선 구글 지도</a><div class="arw"><button type="button" class="ab" data-d="'+i+'" data-dir="-1" aria-label="이전 장소">‹</button><button type="button" class="ab" data-d="'+i+'" data-dir="1" aria-label="다음 장소">›</button></div></div><div class="strip" role="list">'+d.s.map((p,j)=>'<button type="button" role="listitem" class="chip'+(p.m?' m':'')+'" data-d="'+i+'" data-s="'+j+'"><span class="ct"><b class="tm">'+esc(p.t)+'</b><span class="nb">'+(p.air?PLANE:(p.k||''))+'</span></span><span class="tn">'+esc(p.n)+'</span></button>').join('')+'</div><div class="det" id="det'+i+'" aria-live="polite"></div>'
  +'<div class="pn">'+(i>0?'<a href="#day'+i+'"><small>← 이전</small><b>'+i+'일차 '+esc(D[i-1].area)+'</b></a>':'<a href="#home"><small>← 처음으로</small><b>홈</b></a>')+(i<3?'<a class="nx" href="#day'+(i+2)+'"><small>다음 →</small><b>'+(i+2)+'일차 '+esc(D[i+1].area)+'</b></a>':'<a class="nx" href="#home"><small>처음으로 →</small><b>홈</b></a>')+'</div></div></section></section>';};
 const moreHTML=p=>p.more?'<ul class="more">'+p.more.map(m=>'<li>'+esc(m).replace(/&lt;b&gt;(.*?)&lt;\/b&gt;/,'<b>$1</b>')+'</li>').join('')+'</ul>':'';
 const gal=p=>{const a=[];if(has(p.img))a.push('img/'+p.img+'.jpg');if(p.photo)a.push(p.photo);(GAL[p.g]||[]).forEach(f=>{if(a.length<4)a.push('img/g/'+f+'.jpg');});return a;};
@@ -129,7 +105,7 @@ return '<article class="dc2">'+(g.length?'<div class="gal n'+g.length+'">'+g.map
 const sel={};
 function pick(i,j,scroll){j=Math.max(0,Math.min(D[i].s.length-1,j));sel[i]=j;document.getElementById('det'+i).innerHTML=detHTML(i,j);const items=[...document.querySelectorAll('#v-day'+(i+1)+' .chip')];items.forEach(b=>b.setAttribute('aria-current',+b.dataset.s===j?'true':'false'));const c=items[j];if(c&&c.parentNode){const st=c.parentNode;st.scrollTo({left:c.offsetLeft-st.clientWidth/2+c.clientWidth/2,behavior:scroll?'smooth':'auto'});}}
 document.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){pick(+b.dataset.d,+b.dataset.s,true);return;}const a=e.target.closest('.ab');if(a){const i=+a.dataset.d;pick(i,(sel[i]||0)+(+a.dataset.dir),true);}});
-document.addEventListener('keydown',e=>{if(!/^day/.test(cur)||!['ArrowLeft','ArrowRight'].includes(e.key)||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const i=+cur.slice(3)-1;pick(i,(sel[i]||0)+(e.key==='ArrowRight'?1:-1),true);});
+document.addEventListener('keydown',e=>{if(cur==='day2'||!/^day/.test(cur)||!['ArrowLeft','ArrowRight'].includes(e.key)||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const i=+cur.slice(3)-1;pick(i,(sel[i]||0)+(e.key==='ArrowRight'?1:-1),true);});
 const gq=(q,id)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+(id?'&query_place_id='+id:'');
 function foodCard(f){const secs=[['뭐하는 곳','<p>'+esc(f.w)+'</p>'],['왜 골랐나','<p>'+esc(f.y)+'</p>'],['먹어 볼 것',L(f.d)],['알아 둘 것',L(f.tp)]];return '<article class="dc2">'+(f.imgs.length?'<div class="gal n'+f.imgs.length+'">'+f.imgs.map((x,i)=>'<img loading="lazy" src="'+imgURL(x)+'" alt="'+esc(f.k)+' 사진 '+(i+1)+'">').join('')+'</div>':'')+'<div class="dhd"><div><p class="dt">'+esc(f.area)+' · '+esc(f.price)+'</p><h3>'+esc(f.k)+'</h3><span class="jp" lang="ja">'+esc(f.j)+'</span><div class="tags">'+(f.preferred?['우선 후보',...f.tags.filter(t=>t!=='우선 후보')]:f.tags).map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div><div class="rt"><a class="rtg" href="'+gq(f.q,f.pid)+'" target="_blank" rel="noopener"><small>구글맵</small><b>★ '+(typeof f.g[0]==='number'?f.g[0].toFixed(1):'미확인')+'</b><span>리뷰 '+f.g[1]+'</span></a><a class="rtt" href="'+f.tl+'" target="_blank" rel="noopener"><small>타베로그</small><b>'+(typeof f.tb[0]==='number'?f.tb[0].toFixed(2):'미확인')+'</b><span>리뷰 '+f.tb[1]+'</span></a></div></div><div class="dbt">'+(f.home?'<a class="btn" style="--c:#1a73e8" href="'+f.home+'" target="_blank" rel="noopener">공식 홈페이지</a>':'')+(f.rsv?'<a class="btn" style="--c:#e8590c" href="'+f.rsv+'" target="_blank" rel="noopener">예약하기</a>':'')+'<a class="btn" style="--c:#b8001f" href="'+f.tl+'" target="_blank" rel="noopener">타베로그</a><a class="btn ghost" href="'+gq(f.q,f.pid)+'" target="_blank" rel="noopener">'+PIN+' 구글 지도</a></div></div><div class="secs">'+secs.map(x=>'<section class="sec"><h4>'+x[0]+'</h4>'+x[1]+'</section>').join('')+'</div></article>';}
 
@@ -188,7 +164,8 @@ document.getElementById('candidate-dialog').addEventListener('click',e=>{if(e.ta
 document.getElementById('stay-compare').addEventListener('click',compareStays);
 document.addEventListener('click',e=>{const detail=e.target.closest('[data-detail]'),save=e.target.closest('[data-save]'),layout=e.target.closest('[data-layout]'),reset=e.target.closest('[data-reset]');if(detail){const [t,i]=detail.dataset.detail.split(':');const item=candidateData[t][+i];showCandidate(t==='food'?item.k:item.name,t==='food'?foodCard(item):stayDetail(item));}else if(save){const [t,i]=save.dataset.save.split(':');const item=candidateData[t][+i],k=candidateKey(t,item);if(savedCandidates[k])delete savedCandidates[k];else savedCandidates[k]=true;try{localStorage.setItem('tokyo-candidates-v2',JSON.stringify(savedCandidates))}catch(err){};(t==='food'?renderFood:renderStay)();}else if(layout){const [t,v]=layout.dataset.layout.split(':');document.getElementById(t+'-results').classList.toggle('cat-list',v==='list');layout.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===layout)));}else if(reset){const t=reset.dataset.reset;document.getElementById(t+'-controls').querySelectorAll('input,select').forEach(x=>{if(x.type==='checkbox')x.checked=false;else if(x.tagName==='SELECT')x.selectedIndex=0;else x.value=''});(t==='food'?renderFood:renderStay)();}});
 
-D.forEach((d,i)=>pick(i,Math.max(0,d.s.findIndex(p=>p.featured||(!d.walkingRoute&&p.k===1))),false));
+initDay2();
+D.forEach((d,i)=>{if(i!==1)pick(i,Math.max(0,d.s.findIndex(p=>p.k===1)),false);});
 const cs=getComputedStyle(document.documentElement);
 const colOf=d=>cs.getPropertyValue(d.c).trim();
 const R=d=>d.s.filter(p=>p.ll&&!p.air);
