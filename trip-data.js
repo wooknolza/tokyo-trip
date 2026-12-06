@@ -576,7 +576,7 @@ const D = [
     "title": "시장 아침 먹고 집으로",
     "en": "DAY 4 · TSUKIJI & NARITA",
     "img": "d4",
-    "sum": "츠키지에서 아침을 먹고 호텔 체크아웃 후 나리타공항으로 이동. 파라타항공 WE0502 13:25 출발 확정.",
+    "sum": "츠키지에서 아침을 먹고 호텔 체크아웃 후 나리타공항으로 이동. 파라타항공 WE0504 15:05 출발 확정.",
     "lm": "station",
     "s": [
       {
@@ -593,20 +593,20 @@ const D = [
         "note": "아침 식사. 일요일 휴무 매장 확인."
       },
       {
-        "t": "08:30",
+        "t": "10:00",
         "n": "호텔 체크아웃",
         "m": 1,
         "note": "짐과 여권, 처방 서류를 챙기고 공항으로 이동."
       },
       {
-        "t": "09:00",
+        "t": "10:30",
         "n": "나리타공항으로 이동",
         "m": 1,
         "note": "도쿄역 나리타 익스프레스 또는 닛포리 스카이라이너 이용 검토. 열차 시간은 미확정."
       },
       {
-        "t": "10:25",
-        "n": "나리타공항 출국",
+        "t": "12:05",
+        "n": "나리타공항 도착 · 출국 준비",
         "j": "成田国際空港",
         "q": "Narita International Airport",
         "ll": [
@@ -616,20 +616,20 @@ const D = [
         "air": 1,
         "note": "출발 3시간 전 도착 목표. 터미널은 예약 내역에서 확인.",
         "tags": [
-          "WE0502 확정"
+          "WE0504 확정"
         ]
       },
       {
-        "t": "13:25",
-        "n": "파라타항공 WE0502 출발",
+        "t": "15:05",
+        "n": "파라타항공 WE0504 출발",
         "m": 1,
-        "note": "나리타 NRT → 인천 ICN, A330, 2시간 50분."
+        "note": "나리타 NRT → 인천 ICN 직항 · A330 · 2시간 55분."
       },
       {
-        "t": "16:15",
+        "t": "18:00",
         "n": "인천국제공항 도착",
         "m": 1,
-        "note": "귀국 확정 항공편 도착 예정 시간."
+        "note": "파라타항공 WE0504 인천 도착 예정."
       }
     ]
   }
@@ -1084,9 +1084,9 @@ const EX = {
       "주말엔 오픈 전부터 줄이 생겨요."
     ]
   },
-  "나리타공항 출국": {
+  "나리타공항 도착 · 출국 준비": {
     "w": "귀국 비행기를 타는 날이에요.",
-    "y": "13:25 출발에 맞춰 10:25 공항 도착을 목표로 잡았어요.",
+    "y": "15:05 출발에 맞춰 12:05 공항 도착을 목표로 잡았어요.",
     "d": [
       "면세 환급: 짐 맡기기 전에 공항 일반 구역 세관 키오스크에서 여권 찍고 확인 받기",
       "남은 스이카 잔액은 편의점에서 다 쓰기",
@@ -4092,4 +4092,4 @@ const TIPS = [
     "장소 아래 \"구글 지도\" 버튼을 누르면 휴대폰 구글맵 앱에서 바로 길찾기가 돼요."
   ]
 ];
-const FLIGHT_HTML = "<section class=\"band\" style=\"padding-top:0\"><div class=\"wrap\"><h2>확정 항공편</h2><p class=\"lead\">12월 10일(목) 출발 · 12월 13일(일) 귀국. 가는 편 아시아나 마일리지 비즈니스석 · 돌아오는 편 파라타항공 예약 확정.</p><div class=\"fcf\"><div class=\"fcl\"><span class=\"fbd\">가는 편 · 확약</span><p class=\"fdt\">2026.12.10 (목)</p><div class=\"frt\"><div><b>09:00</b><span>서울 인천 ICN</span></div><div class=\"farr\"><i></i><small>직항 · 2시간 20분</small></div><div><b>11:20</b><span>도쿄 나리타 NRT</span></div></div></div><dl class=\"fdl2\"><div><dt>항공편</dt><dd>아시아나 OZ102</dd></div><div><dt>기종</dt><dd>A380</dd></div><div><dt>좌석</dt><dd>비즈니스 (마일리지)</dd></div><div><dt>도착 후</dt><dd>입국·짐 찾기 후 12시쯤 공항 출발 → 스카이라이너·나리타 익스프레스로 시내까지 약 1시간</dd></div></dl></div></div><div class=\"fcf\"><div class=\"fcl\"><span class=\"fbd\">돌아오는 편 · 확정</span><p class=\"fdt\">2026.12.13 (일)</p><div class=\"frt\"><div><b>13:25</b><span>도쿄 나리타 NRT</span></div><div class=\"farr\"><i></i><small>직항 · 2시간 50분</small></div><div><b>16:15</b><span>서울 인천 ICN</span></div></div></div><dl class=\"fdl2\"><div><dt>항공편</dt><dd>파라타항공 WE0502</dd></div><div><dt>기종</dt><dd>A330 · 2-4-2</dd></div><div><dt>좌석 간격</dt><dd>84cm</dd></div><div><dt>기내식</dt><dd>유료</dd></div><div><dt>공항 도착 목표</dt><dd>10:25 · 터미널 미확인</dd></div></dl></div></section>";
+const FLIGHT_HTML = "<section class=\"band\" style=\"padding-top:0\"><div class=\"wrap\"><h2>확정 항공편</h2><p class=\"lead\">12월 10일(목) 출발 · 12월 13일(일) 귀국. 가는 편 아시아나 마일리지 비즈니스석 · 돌아오는 편 파라타항공 WE0504.</p><div class=\"fcf\"><div class=\"fcl\"><span class=\"fbd\">가는 편 · 확약</span><p class=\"fdt\">2026.12.10 (목)</p><div class=\"frt\"><div><b>09:00</b><span>서울 인천 ICN</span></div><div class=\"farr\"><i></i><small>직항 · 2시간 20분</small></div><div><b>11:20</b><span>도쿄 나리타 NRT</span></div></div></div><dl class=\"fdl2\"><div><dt>항공편</dt><dd>아시아나 OZ102</dd></div><div><dt>기종</dt><dd>A380</dd></div><div><dt>좌석</dt><dd>비즈니스 (마일리지)</dd></div><div><dt>도착 후</dt><dd>입국·짐 찾기 후 12시쯤 공항 출발 → 스카이라이너·나리타 익스프레스로 시내까지 약 1시간</dd></div></dl></div></div><div class=\"fcf\"><div class=\"fcl\"><span class=\"fbd\">돌아오는 편 · 확정</span><p class=\"fdt\">2026.12.13 (일)</p><div class=\"frt\"><div><b>15:05</b><span>도쿄 나리타 NRT</span></div><div class=\"farr\"><i></i><small>직항 · 2시간 55분</small></div><div><b>18:00</b><span>서울 인천 ICN</span></div></div></div><dl class=\"fdl2\"><div><dt>항공편</dt><dd>파라타항공 WE0504</dd></div><div><dt>기종</dt><dd>A330</dd></div><div><dt>공항 도착 목표</dt><dd>12:05 · 터미널 미확인</dd></div></dl></div></section>";

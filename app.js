@@ -113,7 +113,7 @@ function asakusaOverview(day) {
     </div>
     <div class="asakusa-map">
       <h2>구글 지도와 도보 동선</h2>
-      <iframe title="아사쿠사에서 스카이트리까지 구글 지도" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://maps.google.com/maps?ll=35.7115,139.8032&amp;z=15&amp;output=embed"></iframe>
+      <iframe title="아사쿠사에서 스카이트리까지 구글 지도" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://maps.google.com/maps?ll=35.7115,139.8032&amp;z=16&amp;output=embed"></iframe>
       <div class="gbtns">${legs.map(([label,stops])=>`<a class="btn ghost" href="${esc(walkingURL(stops))}" target="_blank" rel="noopener">${label} ↗</a>`).join('')}</div>
     </div>
   </section>`;
