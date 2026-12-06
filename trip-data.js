@@ -137,161 +137,267 @@ const D = [
   },
   {
     "c": "--d2",
-    "area": "아사쿠사·이케부쿠로·시부야",
-    "title": "옛 도쿄, 캐릭터 천국, 시부야 야경",
-    "en": "DAY 2 · ASAKUSA, IKEBUKURO & SHIBUYA",
+    "area": "아사쿠사·스카이트리",
+    "walkingRoute": true,
+    "title": "아사쿠사 골목에서 스카이트리 일몰까지",
+    "en": "DAY 2 · ASAKUSA & TOKYO SKYTREE",
     "img": "d2",
-    "sum": "아침엔 센소지, 낮엔 반다이남코·가샤폰·포켓몬이 모인 선샤인시티, 오후엔 다이칸야마의 나나미카에 들렀다가 해 질 녘 시부야 스카이와 닌텐도.",
+    "sum": "12월 11일 금요일. 센소지와 전통 상점가를 걷고, 마에카와에서 장어덮밥을 먹은 뒤 스미다강을 건너 스카이트리에서 16:27 일몰을 봅니다.",
     "lm": "skytree",
     "s": [
       {
         "t": "08:30",
-        "n": "센소지",
-        "j": "浅草寺",
-        "q": "Senso-ji",
-        "id": "ChIJ8T1GpMGOGGARDYGSgpooDWw",
-        "ll": [
-          35.7147651,
-          139.7966553
-        ],
-        "img": "d2",
-        "note": "도쿄에서 가장 오래된 절. 사람이 몰리기 전인 아침이 좋아요. 긴자선으로 약 20분."
+        "n": "아침 식사",
+        "m": 1,
+        "w": "숙소 주변에서 가볍게 먹고 아사쿠사로 이동합니다. 장어덮밥 점심을 위해 양은 가볍게 잡아요."
       },
       {
-        "t": "10:00",
+        "t": "09:20",
+        "n": "아사쿠사 문화관광센터",
+        "j": "浅草文化観光センター",
+        "q": "Asakusa Culture Tourist Information Center",
+        "w": "구마 겐고가 설계한 관광안내소. 8층 무료 전망대에서 나카미세와 센소지 지붕, 스카이트리를 먼저 내려다봅니다.",
+        "ll": [
+          35.71071,
+          139.79655
+        ],
+        "id": "ChIJr2cNBsGOGGARSX3xfkspQHc",
+        "photo": "img/g/a_asakusa.jpg",
+        "sources": [
+          [
+            "도쿄 관광 안내",
+            "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/"
+          ]
+        ]
+      },
+      {
+        "t": "09:40",
+        "n": "가미나리몬",
+        "j": "雷門",
+        "q": "Kaminarimon Gate Asakusa",
+        "w": "커다란 붉은 제등을 배경으로 기념사진을 찍고 문을 통과해 나카미세로 들어갑니다.",
+        "ll": [
+          35.7111,
+          139.7964
+        ],
+        "sources": [
+          [
+            "아사쿠사 관광 안내",
+            "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/"
+          ]
+        ]
+      },
+      {
+        "t": "09:50",
         "n": "나카미세 거리",
         "j": "仲見世通り",
         "q": "Nakamise Shopping Street",
-        "id": "ChIJPd37MMGOGGARvJ2hfxoiNVE",
+        "w": "닌교야키·센베이·멜론빵 중 하나를 간식으로 골라 보세요. 10시 전후 문을 여는 가게가 있어 천천히 둘러봅니다.",
         "ll": [
           35.7118413,
           139.7964542
         ],
         "img": "nakamise",
-        "note": "상점이 10시에 열어요. 닌교야키(팥 든 작은 카스텔라)와 멜론빵."
+        "g": "nakamise",
+        "id": "ChIJPd37MMGOGGARvJ2hfxoiNVE"
+      },
+      {
+        "t": "10:20",
+        "n": "센소지·아사쿠사 신사",
+        "j": "浅草寺・浅草神社",
+        "q": "Senso-ji Temple Asakusa",
+        "w": "호조몬을 지나 본당과 오층탑을 보고, 본당 오른쪽의 아사쿠사 신사까지 둘러봅니다. 약 40분을 잡습니다.",
+        "ll": [
+          35.7147651,
+          139.7966553
+        ],
+        "img": "d2",
+        "g": "sensoji",
+        "id": "ChIJ8T1GpMGOGGARDYGSgpooDWw",
+        "sources": [
+          [
+            "센소지 공식 안내",
+            "https://www.senso-ji.jp/"
+          ],
+          [
+            "아사쿠사 신사",
+            "https://www.asakusajinja.jp/"
+          ]
+        ]
       },
       {
         "t": "11:00",
-        "n": "이케부쿠로로 이동 · 점심",
-        "m": 1,
-        "note": "지하철로 약 40분. 선샤인시티 식당가에서 점심."
+        "n": "신나카미세 · 전통 상점",
+        "j": "新仲見世商店街",
+        "q": "Asakusa Shin-Nakamise Shopping Street",
+        "w": "지붕 있는 상점가에서 기념품을 보거나 잠깐 쉬고, 고마가타 쪽으로 내려갑니다."
       },
       {
-        "t": "12:15",
-        "n": "반다이남코 크로스스토어 도쿄",
-        "j": "バンダイナムコ Cross Store 東京（サンシャインシティ ワールドインポートマートビル3階）",
-        "q": "Bandai Namco Cross Store Tokyo",
-        "id": "ChIJj1N12LGNGGARGJ2BzuC9HI4",
+        "t": "11:30",
+        "n": "고마가타 마에카와 아사쿠사 본점",
+        "j": "駒形前川 浅草本店",
+        "q": "Komagata Maekawa Asakusa Main Branch",
+        "w": "스미다강이 내려다보이는 장어 전문점. 평일 14:00까지 제공하는 우나동(うな丼) 2인 주문 예정입니다.",
         "ll": [
-          35.7288716,
-          139.7196438
+          35.7085,
+          139.7971
         ],
-        "img": "sunshine",
-        "note": "건담, 드래곤볼, 원피스 같은 반다이남코 캐릭터 상품이 한곳에 모여 있어요."
+        "featured": true,
+        "tags": [
+          "점심 확정",
+          "예약 미완료",
+          "세금 포함"
+        ],
+        "d": [
+          "우나동 1인 ¥4,200 (약 34,440원)",
+          "2인 합계 ¥8,400 (약 68,880원) · ¥1=8.2원 계획 환율"
+        ],
+        "tp": [
+          "창가 자리를 원하면 매장에 문의하세요.",
+          "예비 점심은 다이코쿠야 텐푸라 본점입니다."
+        ],
+        "sources": [
+          [
+            "타베로그 평일 점심 메뉴",
+            "https://tabelog.com/kr/tokyo/A1311/A131102/13003666/dtlmenu/lunch/"
+          ],
+          [
+            "본점 공식 안내·사진",
+            "https://www.unagi-maekawa.com/shop/"
+          ],
+          [
+            "우나동 방문 사진",
+            "https://tabelog.com/tokyo/A1311/A131102/13003666/dtlrvwlst/B535864158/"
+          ],
+          [
+            "예비 점심 · 다이코쿠야",
+            "https://www.tempura.co.jp/"
+          ]
+        ]
       },
       {
         "t": "13:00",
-        "n": "가샤폰 백화점 이케부쿠로 총본점",
-        "j": "ガシャポンのデパート池袋総本店",
-        "q": "Gashapon Department Store Ikebukuro",
-        "id": "ChIJAX6RgpONGGAR5hVdlYCQINI",
+        "n": "아즈마바시·아사히 본사",
+        "j": "吾妻橋・アサヒグループ本社",
+        "q": "Azumabashi Bridge Asakusa",
+        "w": "아즈마바시를 걸어서 건너며 스카이트리와 아사히 빌딩을 한 프레임에 담습니다. 강변 바람이 강하면 건물 쪽으로 바로 이동합니다.",
         "ll": [
-          35.7284994,
-          139.7197969
-        ],
-        "note": "반다이남코와 같은 3층. 캡슐 뽑기 기계가 끝없이 늘어서 있어요.",
-        "tags": [
-          "100엔 동전"
+          35.71075,
+          139.7985
         ]
       },
       {
-        "t": "13:45",
-        "n": "포켓몬센터 메가도쿄",
-        "img": "pokemon",
-        "j": "ポケモンセンターメガトウキョー（サンシャインシティ アルパ2F）",
-        "q": "Pokemon Center Mega Tokyo",
-        "id": "ChIJJWdNBG-NGGARVcT12Z5mXFw",
+        "t": "13:20",
+        "n": "아사히 스카이룸",
+        "j": "アサヒスカイルーム",
+        "q": "Asahi Sky Room Asakusa",
+        "w": "아사히 본사 22층 전망 라운지. 생맥주나 음료를 마시며 약 40분 쉬어 가는 시간입니다.",
         "ll": [
-          35.7289056,
-          139.7193245
+          35.7099,
+          139.8
         ],
-        "note": "같은 선샤인시티의 알파 2층. 피카츄 카페에서 잠깐 쉬어 가기 좋아요."
+        "photo": "https://www.beerthirty.jp/wp-content/uploads/2025/01/%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%AB%E3%83%BC%E3%83%A0.jpg",
+        "sources": [
+          [
+            "운영사 매장 안내",
+            "https://www.colowide.co.jp/gs/store_detail.php?id=83851"
+          ],
+          [
+            "타베로그 음료 메뉴",
+            "https://tabelog.com/kr/tokyo/A1311/A131102/13022744/dtlmenu/drink/"
+          ]
+        ]
+      },
+      {
+        "t": "14:00",
+        "n": "비어 다이너 · 선택 방문",
+        "j": "BEER DINER SUPER DRY TOKYO",
+        "q": "BEER DINER SUPER DRY TOKYO STAND BURGER Asakusa",
+        "w": "아사히 아넥스 1층 STAND & BURGER에 들러 생맥주나 매장 분위기를 즐기는 선택 코스. 피곤하면 미즈마치로 바로 이동합니다.",
+        "optional": true,
+        "photo": "https://www.beerthirty.jp/wp-content/uploads/2025/01/%E9%9A%85%E7%94%B0%E5%B7%9D%E3%83%95%E3%82%99%E3%83%AB%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%AF%E3%82%99BURGERBEER.jpg",
+        "tags": [
+          "선택 방문"
+        ],
+        "sources": [
+          [
+            "아사히 공식 매장 소개",
+            "https://www.asahibeer.co.jp/news/2026/0225_3.html"
+          ]
+        ]
       },
       {
         "t": "14:30",
-        "n": "다이칸야마로 이동",
-        "m": 1,
-        "note": "이케부쿠로역에서 후쿠토신선을 타면 갈아타지 않고 다이칸야마까지 약 25분."
-      },
-      {
-        "t": "15:00",
-        "n": "나나미카 다이칸야마",
-        "j": "nanamica 代官山",
-        "q": "nanamica Daikanyama",
-        "id": "ChIJvUpSgU-LGGARkFEppSO7_nc",
+        "n": "도쿄 미즈마치",
+        "j": "東京ミズマチ",
+        "q": "Tokyo Mizumachi",
+        "w": "기타짓켄강을 따라 철길 아래 카페와 상점이 이어집니다. 카페에서 쉬거나 수변 산책 후 스카이트리로 이동합니다.",
         "ll": [
-          35.6486989,
-          139.7010538
+          35.7117,
+          139.8043
         ],
-        "img": "daikanyama",
-        "note": "일본 아웃도어 브랜드 나나미카의 본점. 직원 응대가 친절하기로 유명해요. 다이칸야마 골목은 산책하기도 좋아요."
-      },
-      {
-        "t": "16:00",
-        "n": "시부야 스카이",
-        "img": "shibuyasky",
-        "j": "SHIBUYA SKY（渋谷スクランブルスクエア）",
-        "q": "Shibuya Sky",
-        "id": "ChIJ4Rr2JWiLGGARcyRSHuZ-9G8",
-        "ll": [
-          35.6586719,
-          139.7019848
-        ],
-        "note": "다이칸야마에서 한 정거장. 12월은 오후 4시 반쯤 해가 져서 노을과 야경을 한 번에 봐요. 16:00~16:15 입장으로 예약.",
-        "tags": [
-          "시간 예약"
+        "sources": [
+          [
+            "미즈마치 공식 안내",
+            "https://www.tokyo-mizumachi.jp/"
+          ]
         ]
       },
       {
-        "t": "17:15",
-        "n": "닌텐도 도쿄",
-        "img": "nintendo",
-        "j": "Nintendo TOKYO（渋谷PARCO 6F）",
-        "q": "Nintendo TOKYO Shibuya PARCO",
-        "id": "ChIJ7Su1FK6NGGARAr7UK5NjmMo",
+        "t": "15:20",
+        "n": "스카이트리 도착 · 입장 준비",
+        "m": 1,
+        "w": "4층 입구로 이동해 티켓과 입장 줄을 확인합니다."
+      },
+      {
+        "t": "15:40",
+        "n": "도쿄 스카이트리 전망대",
+        "j": "東京スカイツリー",
+        "q": "Tokyo Skytree",
+        "w": "15:40 입장 목표. 16:27 일몰 전후로 낮 풍경과 야경을 모두 볼 수 있게 약 80분을 잡습니다.",
         "ll": [
-          35.6621161,
-          139.6986385
+          35.71006,
+          139.8107
         ],
-        "note": "시부야 파르코 6층. 밤 9시까지 열어요. 같은 층에 포켓몬센터 시부야도 있어요."
+        "tags": [
+          "일몰 16:27",
+          "최종 입장 21:00"
+        ],
+        "sources": [
+          [
+            "12월 11일 운영시간",
+            "https://www.tokyo-skytree.jp/open-hours/20261211/"
+          ],
+          [
+            "공식 입장권",
+            "https://official-ticket.tokyo-skytree.jp/"
+          ]
+        ]
+      },
+      {
+        "t": "17:00",
+        "n": "소라마치·드림 크리스마스",
+        "j": "東京ソラマチ",
+        "q": "Tokyo Solamachi",
+        "w": "전망대에서 내려와 스카이트리 타운의 크리스마스 조명과 소라마치 상점을 봅니다. 드림 크리스마스는 12월 25일까지 열립니다.",
+        "sources": [
+          [
+            "당일 공식 행사 안내",
+            "https://www.tokyo-skytree.jp/open-hours/20261211/"
+          ]
+        ]
       },
       {
         "t": "18:30",
-        "n": "시부야에서 저녁",
-        "m": 1,
-        "note": "그날 기분대로 골라요."
+        "n": "소라마치에서 저녁",
+        "q": "Tokyo Solamachi Restaurant Floor",
+        "w": "이동을 줄이기 위해 같은 단지에서 저녁을 먹습니다. 붐비면 상층 식당가도 둘러보세요."
       },
       {
-        "t": "19:45",
-        "n": "MEGA 돈키호테 시부야",
-        "j": "MEGAドン・キホーテ渋谷本店",
-        "q": "MEGA Don Quijote Shibuya",
-        "id": "ChIJr4J6pKmMGGARdQLOgrzToH4",
-        "ll": [
-          35.6603873,
-          139.6978172
-        ],
-        "note": "24시간 여는 초대형 할인 잡화점. 귀국 선물을 몰아서 사요.",
-        "tags": [
-          "24시간",
-          "여권 지참"
-        ]
-      },
-      {
-        "t": "21:00",
-        "n": "호텔 복귀",
+        "t": "19:30",
+        "n": "숙소 복귀 또는 야경 산책",
         "m": 1,
-        "note": "시부야역에서 긴자선 한 번이면 긴자까지 와요."
+        "w": "체력과 날씨에 맞춰 숙소로 돌아가거나 조명을 조금 더 보고 이동합니다."
       }
     ]
   },
