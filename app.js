@@ -383,10 +383,273 @@ const foodAreas=[...new Set(FOOD.map(f=>f.area).filter(Boolean))].sort((a,b)=>a.
 const foodHTML='<section class="view cat-view" id="v-food"><div class="wrap cat-shell"><header class="cat-heading"><div><p class="cat-kicker">WHERE TO EAT</p><h1>식당 후보</h1><p>맛집 · 쇼핑몰 입점 식당 · 일본 대표 외식 브랜드</p></div><div class="cat-trip">12.10 – 12.13 · 3박 4일</div></header><div id="food-controls" class="cat-toolbar"><div class="cat-searchrow"><input id="food-search" type="search" placeholder="식당명, 지역, 메뉴 검색" aria-label="식당 검색">'+catLayout('food')+'</div><div class="cat-filters">'+catFilter('food-category',foodCats,'음식 종류')+catFilter('food-area',foodAreas,'지역')+catFilter('food-facility',foodFacilities,'쇼핑몰')+'<select id="food-tier" aria-label="맛집 기준"><option value="">전체 등급</option><option value="good">타베로그 3.3 이상</option><option value="best">타베로그 3.5 이상</option><option value="low">3.3 미만</option><option value="unknown">평점 미확인</option><option value="closed">폐점·대체 필요</option><option value="excluded">이번 여행 제외</option></select><select id="food-sort" aria-label="정렬"><option value="priority">추천순</option><option value="tabelog">타베로그 높은 순</option><option value="google">구글맵 높은 순</option><option value="price">가격 낮은 순</option><option value="stores">일본 매장 수 순</option><option value="category">음식 종류별</option></select><label class="cat-check"><input type="checkbox" id="food-priority"> 우선 후보</label><label class="cat-check"><input type="checkbox" id="food-saved"> 관심 후보</label><button type="button" class="cat-reset" data-reset="food">초기화</button></div></div><div class="cat-result-head"><strong id="food-count"></strong><span>평점·가격은 조사 참고값 · 미확인 정보는 —</span></div><div id="food-results" class="cat-grid"></div></div></section>';
 function renderFood(){const q=document.getElementById('food-search').value.trim().toLowerCase(),cat=document.getElementById('food-category').value,area=document.getElementById('food-area').value,facility=document.getElementById('food-facility').value,sort=document.getElementById('food-sort').value,tier=document.getElementById('food-tier').value,priority=document.getElementById('food-priority').checked,saved=document.getElementById('food-saved').checked;const tierOK=f=>(tier==='excluded'&&f.excludedFromTrip)||!tier||(tier==='good'&&f.tb[0]!=null&&f.tb[0]>=3.3&&!f.unavailable)||(tier==='best'&&f.tb[0]!=null&&f.tb[0]>=3.5&&!f.unavailable)||(tier==='low'&&f.tb[0]!=null&&f.tb[0]<3.3&&!f.unavailable)||(tier==='unknown'&&f.tb[0]==null&&!f.unavailable)||(tier==='closed'&&f.unavailable);const items=FOOD.filter(f=>(!f.excludedFromTrip||tier==='excluded')&&(!cat||f.cat===cat)&&(!area||f.area===area)&&(!facility||f.facility===facility)&&(!priority||f.preferred)&&(!saved||isSaved('food',f))&&tierOK(f)&&(!q||[f.k,f.j,f.area,f.cat,f.facility,...f.d].join(' ').toLowerCase().includes(q)));const score=f=>sort==='stores'?(f.stores??-1):sort==='google'?(f.g[0]??-1):sort==='tabelog'?(f.tb[0]??-1):(f.unavailable?-1000:(f.tb[0]??-1)+Number(!!f.preferred)*10);items.sort((a,b)=>sort==='category'?a.cat.localeCompare(b.cat,'ko'):sort==='price'?catPrice(a)-catPrice(b):score(b)-score(a));document.getElementById('food-count').textContent=items.length+' / '+FOOD.length+'개 식당';document.getElementById('food-results').innerHTML=items.map(foodTile).join('')||'<p class="cat-empty">조건에 맞는 후보가 없어요. 필터를 초기화해 보세요.</p>';}
 
-const walkRoute=L=>{const p=L.map(x=>x.ll.join(','));return 'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin='+p[0]+'&destination='+p[p.length-1]+(p.length>2?'&waypoints='+encodeURIComponent(p.slice(1,-1).join('|')):'');};
-let _ar=null;WALK.forEach(x=>{if(x.ar)_ar=x.ar;else x.ar=_ar;});
-const WG=[...new Set(WALK.map(x=>x.ar))];
-const walkHTML='<section class="view" id="v-walk"><div class="hero home photo"><img class="ph" src="'+imgURL('img/g/w_hermes.jpg')+'" alt="메종 에르메스 긴자"><div class="hcopy"><p class="en">TOKYO ARCHITECTURE TOUR</p><h1>도쿄 건축 투어</h1><p class="d">긴자 명품 거리부터 안도 다다오·구마 겐고·SANAA의 대표작까지. 이미 짜 둔 동선 위에 있는 곳들만 모았어요.</p><div class="chips">'+WG.map(g=>'<span>'+esc(g)+'</span>').join('')+'</div></div></div><section class="band"><div class="wrap fdl">'+WG.map(g=>{const L=WALK.filter(x=>x.ar===g);return '<div><h2 class="fcat">'+esc(g)+'<small>'+esc(L[0].dy)+'</small></h2>'+(L.length>1?'<div class="gbtns" style="margin:22px 0 18px"><a class="btn" style="--c:#1a73e8" href="'+walkRoute(L)+'" target="_blank" rel="noopener">'+PIN+' 구글 지도로 걷는 순서 보기</a></div>':'<div style="height:18px"></div>')+'<div class="wk'+(L.length===4?' c4':'')+'">'+L.map(x=>'<article class="wkc"><img class="wki" src="'+imgURL(x.img)+'" alt="'+esc(x.n)+'"><div class="wkb"><div class="wkn">'+(WALK.indexOf(x)+1)+'</div><div><h3>'+esc(x.n)+'</h3><p class="wkj" lang="ja">'+esc(x.j)+'</p><p class="wka">설계 · '+esc(x.a)+'</p><p>'+esc(x.w)+'</p><p class="wkt">TIP · '+esc(x.tp)+'</p><a class="wkg" href="'+gq(x.j,x.id)+'" target="_blank" rel="noopener">'+PIN+' 구글 지도</a></div></div></article>').join('')+'</div></div>';}).join('')+'<p class="fln">일요일엔 긴자 큰길(주오도리)이 차 없는 거리가 돼 걷기 더 좋아요.</p></div></section></section>';
+const walkVideos = {
+  sherlock: {channel:'셜록현준', title:'도쿄에서 가장 많은 건축을 볼 수 있는 거리', id:'4Q4Pifj0t9E'},
+  omote: {channel:'풀어봤어X', title:'오모테산도는 여전히 오모테산도고 도쿄는 여전히 건축이야', id:'IFBCdK4-FUc'},
+  shibuya: {channel:'풀어봤어X', title:'안도 다다오가 북치고 장구치는 곳, 도쿄 시부야', id:'Kk_zEgXrXeY'},
+  ginza: {channel:'풀어봤어X', title:'도쿄 올드머니의 상징 긴자', id:'zHiMkbqTHJU'},
+  asakusa: {channel:'풀어봤어X', title:'누가 아사쿠사를 묻거든, 고개를 들어 지붕을 보게 하라', id:'STp0ugXlXfY'},
+  azabu: {channel:'풀어봤어X', title:'아자부다이 힐스가 도쿄 최고의 부촌인 이유', id:'xX4IXlV5i8M'},
+  midtown: {channel:'풀어봤어X', title:'아카사카와 롯폰기, 도쿄 미드타운', id:'LXqF08KvKdw', chapter:true},
+  design: {channel:'풀어봤어X', title:'일본 최고의 디자이너가 미술관 대신 만든 곳, 21_21 DESIGN SIGHT', id:'g3MTFHH8bWc', chapter:true},
+  nact: {channel:'풀어봤어X', title:'도쿄 최고의 미술관에는 소장품이 단 하나도 없다?', id:'9Y38r0HGjCs', chapter:true},
+  ueno: {channel:'풀어봤어X', title:'일본은 어떻게 세계 건축 강국이 되었을까?', id:'4xBYEVitri4', chapter:true}
+};
+
+const walkPlaces = {
+  omokado: {
+    n:'도큐 플라자 오모카도', j:'東急プラザ表参道 オモカド', q:'Tokyu Plaza Omotesando Omokado',
+    a:'나카무라 히로시 / NAP (2012)', img:'img/omokado.jpg',
+    why:'기존 점심 동선에서 거울 터널과 옥상 정원을 한 번에 볼 수 있습니다. 풀어봤어X는 거리의 보행자를 3층 공용 진입부로 끌어올리고, 옥상의 나무까지 길의 녹음을 잇는 방식을 짚었습니다.',
+    see:'길에서 거울 입구를 올려다본 뒤 6층 옥상에 올라가 보세요. 정원이 사거리 쪽보다 안쪽을 향해 열리는 점도 하라카도와 비교할 만합니다.',
+    visit:'15–20분 · 3일차 오모카도 일정에 붙이기',
+    videos:[['omote','1:13'],['sherlock','32:07']],
+    official:'https://tokyu-plaza.com/omokado/'
+  },
+  harakado: {
+    n:'도큐 플라자 하라카도', j:'東急プラザ原宿 ハラカド', q:'Tokyu Plaza Harajuku Harakado',
+    a:'2024년 개장',
+    why:'같은 사거리에서 두 리뷰가 엇갈린 곳입니다. 셜록현준은 계단식 옥상 녹지가 교차로의 빈 공간까지 시야에 끌어들이는 점을 높이 봤습니다. 풀어봤어X는 옥상의 개방감은 좋았지만 저층부의 좁은 진입 동선과 촘촘한 배치가 피곤했다고 평가했습니다.',
+    see:'6층 옥상 테라스에서 교차로와 오모카도를 보고, 저층부를 내려오면서 두 채널의 관점을 직접 비교해 보세요.',
+    visit:'15–25분 · 3일차 점심 전후 · 한 곳만 오른다면 거리 전망은 하라카도',
+    videos:[['omote','3:54'],['omote','4:32'],['sherlock','33:38']],
+    official:'https://www.gotokyo.org/en/spot/1877/index.html'
+  },
+  hills: {
+    base:'오모테산도 힐즈',
+    why:'안도 다다오가 느티나무 가로수의 높이에 맞춰 건물 높이를 낮추고 실내 매장을 지하로 확장했습니다. 셜록현준이 설명한 대로, 거리의 경사가 실내 경사로에서 반복됩니다.',
+    see:'중앙 아트리움에서 램프 한 구간을 걸어 보고, 바깥 동쪽 끝에서 옛 도준카이 아파트의 모습을 재현한 동도 확인하세요.',
+    visit:'15–20분 · 3일차 점심 후 아오야마로 이동하며',
+    videos:[['sherlock','28:24']], official:'https://www.omotesandohills.com/information/about/architect.html'
+  },
+  dior: {
+    base:'디올 오모테산도',
+    why:'셜록현준이 주목한 것은 겉의 평평한 유리와 안쪽의 물결 패널이 겹쳐 보이는 깊이감입니다. 오모테산도 힐즈 바로 근처라 짧게 비교하기 좋습니다.',
+    see:'정면과 비스듬한 각도에서 각각 보면 안쪽 패널이 천처럼 달라 보입니다.',
+    visit:'5분 · 외관',
+    videos:[['sherlock','30:10']]
+  },
+  tods: {
+    base:'토즈 오모테산도 빌딩', n:'보테가 베네타 오모테산도 · 옛 토즈 빌딩',
+    j:'ボッテガ・ヴェネタ 表参道', q:'Bottega Veneta Omotesando',
+    why:'두 채널 모두 이토 도요가 느티나무 가지를 콘크리트 외벽의 구조로 풀었다는 점을 짚었습니다. 오모테산도의 가로수가 건물의 형태와 구조를 함께 바꾼 사례입니다.',
+    see:'길 건너편에서 실제 가지와 X자 외벽을 겹쳐 보고, 옆 BOSS의 잘록한 원통형 외벽이 보테가의 측면을 얼마나 드러내는지 확인하세요.',
+    visit:'5–10분 · 외관 · BOSS와 한 번에',
+    videos:[['sherlock','25:34'],['omote','6:40']],
+    official:'https://www.kering.com/en/news/kering-opens-new-japan-headquarters-in-omotesando-tokyo/'
+  },
+  one: {
+    n:'원 오모테산도', j:'ONE表参道', q:'One Omotesando Tokyo', a:'구마 겐고 (2003)',
+    why:'풀어봤어X가 소개한 건물은 가로수의 재료를 입면으로 가져옵니다. 옛 토즈의 콘크리트 가지를 보고 나면 세로 목재 루버와의 대비가 뚜렷합니다.',
+    see:'교차로에서 볼 때와 바로 아래에서 볼 때 목재가 얼마나 두껍고 깊게 느껴지는지 비교하세요.',
+    visit:'5분 · 외관',
+    videos:[['omote','8:19']], official:'https://kkaa.co.jp/en/project/one-omotesando/'
+  },
+  prada: {
+    base:'프라다 아오야마', n:'프라다 아오야마 · 맞은편 미우미우',
+    why:'두 매장 모두 헤르조그 & 드 뫼롱 설계인데, 프라다는 오목·볼록·평면 유리가 섞인 격자이고 미우미우는 살짝 열린 금속 상자처럼 보입니다. 같은 설계자가 브랜드마다 거리에서 보이는 정도를 다르게 조절한 사례입니다.',
+    see:'프라다는 모서리에서 유리에 비치는 풍경을 보고, 미우미우는 비스듬히 서서 들어 올린 듯한 금속 외벽 아래의 입구를 보세요.',
+    visit:'10–15분 · 두 곳 모두 외관 관람 가능',
+    videos:[['sherlock','19:28'],['sherlock','20:17']]
+  },
+  nezu: {
+    base:'네즈 미술관',
+    why:'셜록현준이 좋아한 것은 대나무와 깊은 처마를 따라 도시 밖으로 빠져나가는 듯한 진입 동선과, 건물 뒤로 내려가는 정원입니다. 매장 외관 위주인 이날 코스에서 내부 공간까지 경험할 수 있는 곳입니다.',
+    see:'길에서 바로 입구로 자르지 말고 대나무 길을 끝까지 걸은 뒤, 정원으로 내려가며 처마와 지형이 어떻게 연결되는지 보세요.',
+    visit:'35–50분 · 12/12 10:00–17:00, 입장 16:30까지 · 성인 온라인 ¥1,400 / 당일 ¥1,600',
+    videos:[['sherlock','1:07']], official:'https://www.nezu-muse.or.jp/en/exhibitions/current/'
+  },
+  miyashita: {
+    n:'미야시타 파크', j:'渋谷区立宮下公園', q:'Miyashita Park Shibuya', a:'닛켄설계 · 다케나카공무점 (2020)',
+    why:'풀어봤어X는 선로 옆 고가 공원의 성격을 유지하면서 아래에 상업시설을 쌓고 여러 입구로 옥상까지 자연스럽게 보내는 방식을 봤습니다. 시부야 저녁 전에 짧게 도시 재개발을 체험할 수 있습니다.',
+    see:'길에서 한쪽 입구로 올라간 뒤 옥상 보행로를 따라 아치와 철길을 함께 보세요.',
+    visit:'15–25분 · 3일차 시부야 저녁 전, 시간이 남을 때 · 공원 08:00–23:00',
+    videos:[['shibuya','1:26']], official:'https://www.seibu-la.co.jp/park/miyashita-park/about/'
+  },
+  station: {
+    n:'시부야역 후쿠토신선·도요코선 구역', j:'渋谷駅（副都心線・東横線）', q:'Shibuya Station Fukutoshin Line',
+    a:'안도 다다오 (후쿠토신선 역 공간)',
+    why:'쇼핑몰에서 본 안도의 설계를 매일 쓰는 교통 공간과 비교할 수 있습니다. 풀어봤어X는 삭막해지기 쉬운 통근 공간에 개방감을 주려는 의도에 주목했습니다.',
+    see:'해당 노선을 이용할 때 개찰과 승강장을 오가는 구간에서 층을 가로지르는 천장과 타원형 공간을 올려다보세요.',
+    visit:'5–10분 · 해당 노선을 이용할 때만',
+    videos:[['shibuya','9:40']]
+  },
+  keyaki: {
+    base:'롯폰기 힐즈 모리 타워', n:'롯폰기 힐즈 · 게야키자카', j:'六本木けやき坂通り', q:'Roppongi Keyakizaka Street',
+    why:'3일차 19:15에 잡힌 동선입니다. 경사진 가로수길과 도쿄타워 축을 통해 단지의 건물 사이로 거리의 원경이 열리는 방식을 보기 좋습니다.',
+    see:'상단 보도에서 가로수 사이로 타워가 보이는 방향을 보고, 이동하면서 원경이 열리고 닫히는 모습을 비교하세요.',
+    visit:'15–20분 · 12/12 저녁 · 기간 및 장소는 모리빌딩 공식 안내',
+    official:'https://www.mori.co.jp/press/release/260930_1/'
+  },
+  azabu: {
+    base:'아자부다이 힐즈', n:'아자부다이 힐즈 · 가든 플라자와 중앙광장', q:'Azabudai Hills Garden Plaza',
+    a:'저층부·공공 공간 헤더윅 스튜디오 / 모리 JP 타워 펠리 클라크 앤 파트너스',
+    why:'풀어봤어X는 초고층 아래 상업시설의 지붕과 외벽을 조경에 연결해 다시 거리처럼 걸을 수 있게 한 점에 주목했습니다. 3일차 야경 동선에서 타워와 낮은 보행 공간의 대비가 가장 뚜렷한 곳입니다.',
+    see:'중앙광장에서 가든 플라자 쪽으로 걷고, 곡선 격자 사이에 식재가 스며드는 모습을 가까이서 보세요. 낮에 갈 수 있다면 가든 플라자 B의 낮은 레벨에서도 격자를 올려다볼 만합니다.',
+    visit:'20–30분 · 3일차 20:00 기준 야외 위주 · 일찍 가면 재료와 식재가 잘 보임',
+    videos:[['azabu','4:55'],['azabu','5:57']],
+    official:'https://heatherwick.com/project/azabudai-hills/'
+  },
+  design: {
+    base:'21_21 디자인 사이트',
+    why:'이세이 미야케의 한 장의 천이라는 발상에서 안도 다다오가 접힌 철판 지붕을 구상했습니다. 오모테산도 힐즈와 함께 보면 같은 건축가가 서로 다른 이유로 건물을 낮춘 방식을 비교할 수 있습니다.',
+    see:'미드타운 정원에서 지붕선만 보이는 위치에 서 본 뒤, 안으로 들어가 지하층 채광을 보세요.',
+    visit:'25–45분 · 3일차 낮 일정과 교체할 때 · 통상 10:00–19:00, 입장 18:30까지. 전시 일정 확인',
+    videos:[['design','7:35'],['midtown','8:00']], official:'https://2121designsight.jp/en/information/'
+  },
+  nact: {
+    base:'국립신미술관',
+    why:'상설 소장품 대신 전시를 위한 큰 공간을 마련한 미술관입니다. 유리 곡면과 큰 아트리움 자체를 보기 좋아 전시를 길게 볼 시간이 없어도 들를 만합니다.',
+    see:'로비에서 유리 외벽과 역원뿔형 카페 구조가 만나는 풍경을 보고, 바깥으로 나와 곡선의 깊이를 비교하세요.',
+    visit:'20–30분 · 3일차 낮에 여유가 생길 때 · 공용부 시간과 전시별 연장 운영은 공식 안내 확인',
+    videos:[['nact','0:00']], official:'https://nact.jp/english/information/inquiry/'
+  },
+  asakusa: {
+    base:'아사쿠사 문화관광센터',
+    why:'풀어봤어X는 구마 겐고가 전통 단층집의 경사진 지붕을 여러 층에 쌓아 옛 동네의 낮은 스케일을 현대 건물에 남긴 점을 짚었습니다.',
+    see:'카미나리몬 앞에서 경사진 지붕과 수직 목재 루버를 보고, 8층에서 카미나리몬→나카미세→센소지의 일직선 동선을 내려다보세요.',
+    visit:'15–20분 · 2일차 오전 · 8층 무료 전망대 09:00–22:00',
+    videos:[['asakusa','2:54']], official:'https://www.city.taito.lg.jp/bunka_kanko/kankoinfo/info/oyakudachi/kankocenter/a-tic-gaiyo.html'
+  },
+  sensoji: {
+    n:'센소지 본당', j:'浅草寺 本堂', q:'Senso-ji Main Hall Asakusa', img:'img/g/sensoji0.jpg',
+    why:'전통 지붕을 얹은 관광센터를 보고 나면 센소지 본당의 전통적 외형 뒤에 전후 재건 기술이 숨어 있다는 설명이 흥미롭습니다.',
+    see:'나카미세 끝에서 본당 지붕을 먼저 보고, 관광센터에서 봤던 지붕과 크기·겹침을 비교하세요.',
+    visit:'10–15분 · 2일차 센소지 일정 중',
+    videos:[['asakusa','5:19']], official:'https://www.senso-ji.jp/english/'
+  },
+  ueno: {
+    n:'국립서양미술관 본관', j:'国立西洋美術館 本館', q:'The National Museum of Western Art Ueno',
+    a:'르 코르뷔지에 (1959)',
+    why:'풀어봤어X가 마쓰카타 컬렉션에서 출발해 르 코르뷔지에와 일본 근대 건축의 연결을 다루는 장소입니다. 도쿄에서 유네스코 세계유산으로 등재된 그의 건축을 직접 걸어볼 수 있습니다.',
+    see:'앞마당에서 들어가 19세기 홀의 높은 천장을 보고, 경사로가 위층 전시실로 시선을 어떻게 이끄는지 체험하세요.',
+    visit:'45–60분 · 2일차 별도 대안 · 아사쿠사 이후 다른 구간을 줄일 때만',
+    videos:[['ueno','8:22'],['ueno','10:42']], official:'https://www.nmwa.go.jp/en/about/building.html'
+  },
+  hermes: {
+    base:'메종 에르메스',
+    why:'풀어봤어X는 렌조 피아노의 유리 블록 외피를 저녁에 빛나는 등불로 읽었습니다. 긴자에서 시간이 짧을 때 옆 소니 파크의 콘크리트와 두 건물만 비교해도 볼 게 많습니다.',
+    see:'스키야바시 교차로에서 유리 블록이 모서리를 돌아가는 모습과 내부 불빛이 퍼지는 방식을 보세요.',
+    visit:'5–10분 · 외관 · 조명이 켜진 뒤 추천',
+    videos:[['ginza','7:39']], official:'https://www.rpbw.com/project/maison-hermes'
+  },
+  sony: {
+    base:'긴자 소니 파크',
+    why:'2025년 정식 개장한 공공 공간으로, 에르메스와 바로 붙어 있습니다. 같은 교차로에서 은은하게 빛나는 유리 외피와 틈이 많은 콘크리트 건물을 비교할 수 있습니다.',
+    see:'스키야바시에서 열린 지상층을 보고, 개방 시간이라면 계단을 따라 다른 층의 시야도 비교하세요.',
+    visit:'10–15분 · 외관 중심으로도 가능 · 운영·행사는 공식 안내',
+    official:'https://www.ginzasonypark.com/e/about/index.html'
+  },
+  lv: {
+    base:'루이비통 긴자 나미키',
+    why:'풀어봤어X가 설명한 유리 외벽의 물결은 보는 각도에 따라 빛과 색이 달라지는 게 핵심입니다. 쇼핑 없이도 골목 산책에서 볼 만합니다.',
+    see:'나미키도리 건너편에서 정면과 사선으로 각각 몇 걸음 옮겨 보세요.',
+    visit:'5분 · 외관', videos:[['ginza','6:38']]
+  },
+  mikimoto: {
+    base:'미키모토 긴자 2',
+    why:'풀어봤어X가 긴자 편 초반에 다룬 건물입니다. 이토 도요가 오모테산도에서는 나뭇가지 외벽을 만들고, 여기서는 창을 불규칙하게 배치해 다른 구조와 표정을 만들었습니다.',
+    see:'정면에서 크기와 높이가 제각각인 창을 보고, 옛 토즈 빌딩과 떠올려 비교하세요.',
+    visit:'5분 · 외관', videos:[['ginza','0:56']]
+  },
+  gsix: {
+    base:'긴자 식스',
+    why:'풀어봤어X는 두 블록을 합친 대형 시설에서 다니구치 요시오가 처마와 노렌을 참고해 거리 쪽 개별 매장의 정체성을 살린 점을 설명합니다.',
+    see:'주오도리에서 1층 점포마다 다른 출입구와 처마선을 본 뒤, 안쪽 아트리움이나 옥상 정원에 올라가 보세요.',
+    visit:'15–25분 · 옥상 정원 통상 07:00–23:00 · 날씨에 따라 제한 가능',
+    videos:[['ginza','9:35']], official:'https://www.ginza6.tokyo/hours/'
+  }
+};
+
+const walkAreas = [
+  {
+    id:'asakusa', name:'아사쿠사', day:2, slot:'12/11 금 · 오전', time:'25–35분',
+    theme:'전통 지붕을 현대 건축에 옮기는 법',
+    plan:'아침 동선의 관광센터와 센소지만 연결하면 됩니다. 관광센터 8층에서 길을 내려다본 뒤, 같은 길을 걸어 본당까지 가세요.',
+    stops:['asakusa','sensoji'],
+    route:['Asakusa Culture Tourist Information Center','Senso-ji Main Hall Asakusa']
+  },
+  {
+    id:'omotesando', name:'하라주쿠 · 오모테산도 · 아오야마', day:3, slot:'12/12 토 · 낮', time:'핵심 추가 25–40분',
+    theme:'느티나무가 만든 거리와 건물',
+    plan:'오모카도 점심 전후에 하라카도 옥상, 힐즈의 실내 경사로, 옛 토즈 외관을 우선하세요. 네즈 미술관은 기존 16:00 일정으로 두고, 아래 전체 코스는 쇼핑 시간을 줄일 때 선택하세요.',
+    stops:['omokado','harakado','hills','dior','tods','one','prada','nezu'],
+    route:['Tokyu Plaza Harajuku Harakado','Tokyu Plaza Omotesando Omokado','Omotesando Hills','Bottega Veneta Omotesando','Nezu Museum']
+  },
+  {
+    id:'shibuya', name:'시부야', day:3, slot:'12/12 토 · 저녁 식사 전', time:'15–25분',
+    theme:'선로와 상업시설 위로 올라간 공원',
+    plan:'나기 가기 전 여유가 생기면 미야시타 파크 옥상만 짧게 보세요. 후쿠토신선 역 건축은 해당 노선을 이용할 때 곁들이기 좋습니다.',
+    stops:['miyashita','station'], route:['Shibuya Station','Miyashita Park Shibuya']
+  },
+  {
+    id:'minato', name:'롯폰기 · 아자부다이', day:3, slot:'12/12 토 · 저녁', time:'관람 35–50분 + 이동',
+    theme:'거리와 정원을 고층 복합단지 안에 넣는 법',
+    plan:'기존 19:15 게야키자카 → 20:00 아자부다이 흐름을 활용하세요. 두 곳만 보면 저녁이 무리 없이 이어집니다. 미술관 두 곳은 낮 일정을 바꿀 때 후보입니다.',
+    stops:['keyaki','azabu','design','nact'], route:['Roppongi Keyakizaka Street','Azabudai Hills Central Green','Azabudai Hills Garden Plaza']
+  },
+  {
+    id:'ginza', name:'긴자 · 명품 거리', slot:'별도 선택 · 특히 저녁', time:'짧게 15–25분',
+    theme:'유리와 콘크리트로 만드는 거리의 표정',
+    plan:'이번 일정에서 긴자는 여유가 생길 때만 권합니다. 짧게는 스키야바시의 에르메스와 소니 파크를 묶으세요. 출국일 아침에 들른다면 츠키지와 가까운 긴자 식스 외관만 보고 공항 이동 시간을 확보하세요.',
+    stops:['hermes','sony','lv','gsix','mikimoto'],
+    route:['Maison Hermès Ginza','Ginza Sony Park','Louis Vuitton Ginza Namiki','GINZA SIX'],
+    legacy:['샤넬 긴자','긴자노보 (옛 도큐플라자 긴자)','니콜라스 G. 하이에크 센터','가부키자']
+  },
+  {
+    id:'ueno', name:'우에노', slot:'별도 선택 · 아사쿠사 일정과 교체', time:'관람 45–60분 + 이동',
+    theme:'르 코르뷔지에의 건축을 직접 걷는 미술관',
+    plan:'미술관을 더 보고 싶을 때의 대안입니다. 아사쿠사 일정이 길어지면 다음 방문으로 남겨 두세요.',
+    stops:['ueno']
+  }
+];
+
+const walkLink = (label,url) => '<a class="wkg" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
+const walkVideoLink = ([key,time]) => {
+  const video = walkVideos[key];
+  const [minutes,seconds] = time.split(':').map(Number);
+  return walkLink(video.channel+' · '+time+(video.chapter?' (영상 참고)':''), 'https://www.youtube.com/watch?v='+video.id+'&t='+(minutes*60+seconds)+'s')
+    .replace('class="wkg"', 'class="wkg" title="'+esc(video.title)+'"');
+};
+const walkRoute = names => {
+  const params = new URLSearchParams({api:'1',origin:names[0],destination:names.at(-1),travelmode:'walking'});
+  if (names.length > 2) params.set('waypoints', names.slice(1,-1).join('|'));
+  return 'https://www.google.com/maps/dir/?'+params;
+};
+const walkByName = new Map(WALK.map(place=>[place.n,place]));
+function walkCard(spot) {
+  const p = {...walkByName.get(spot.base), ...spot};
+  const query = p.q || p.j;
+  const map = '<a class="wkg" href="'+esc(gq(query,p.q?undefined:p.id))+'" target="_blank" rel="noopener noreferrer">'+PIN+' 구글 지도</a>';
+  return '<article class="wkc">'+
+    (p.img?'<img class="wki" loading="lazy" src="'+esc(imgURL(p.img))+'" alt="'+esc(p.alt||p.n)+'">':'')+
+    '<div class="wkb"><div><h3>'+esc(p.n)+'</h3><p class="wkj" lang="ja">'+esc(p.j)+'</p>'+
+    (p.a?'<p class="wka">'+esc(p.a)+'</p>':'')+
+    '<p>'+esc(p.why||p.w)+'</p><p class="wkt">'+(p.see?'<strong>현장에서</strong> '+esc(p.see):esc(p.tp))+'</p>'+
+    (p.visit?'<p class="walk-visit">'+esc(p.visit)+'</p>':'')+
+    '<div class="walk-links">'+map+(p.official?walkLink('공식 안내',p.official):'')+(p.videos||[]).map(walkVideoLink).join('')+'</div></div></div></article>';
+}
+
+const walkHTML = '<section class="view" id="v-walk"><div class="hero home photo"><img class="ph" src="'+imgURL('img/g/w_hermes.jpg')+'" alt="메종 에르메스 긴자"><div class="hcopy"><p class="en">TOKYO ARCHITECTURE TOUR</p><h1>도쿄 건축 투어</h1><p class="d">셜록현준과 풀어봤어X의 해설을 따라, 이번 여행에서 건물을 볼 이유와 현장에서 볼 디테일을 담았습니다.</p></div></div>'+
+  '<section class="band"><div class="wrap fdl walk-guide"><div class="walk-overview"><h2>이번 여행에서 먼저 볼 곳</h2><p><strong>금요일 오전</strong> 아사쿠사 관광센터 8층에서 센소지까지 내려다보기.</p><p><strong>토요일 낮</strong> 하라카도 옥상과 오모테산도 힐즈 경사로, 네즈 미술관 대나무길과 정원.</p><p><strong>토요일 밤</strong> 게야키자카를 걸은 뒤 아자부다이 가든 플라자의 곡선 격자 보기.</p><p class="walk-source-note">주요 영상 6편은 공개 스크립트를 확인했습니다. ‘영상 참고’ 표시는 공개 영상 소개·챕터를 확인한 자료입니다. 시간은 지도 이동과 관람에 여유를 두기 위한 계획값입니다.</p></div>'+
+  '<nav class="walk-jump" aria-label="건축 투어 지역">'+walkAreas.map(area=>'<button type="button" data-walk-jump="'+area.id+'">'+esc(area.name)+'</button>').join('')+'</nav>'+
+  walkAreas.map(area=>'<section class="walk-area" aria-labelledby="walk-'+area.id+'"><header class="walk-area-head"><h2 class="fcat" id="walk-'+area.id+'" tabindex="-1">'+esc(area.name)+'</h2><p class="walk-visit">'+esc(area.slot)+' · '+esc(area.time)+'</p><h3>'+esc(area.theme)+'</h3><p>'+esc(area.plan)+'</p>'+
+    '<div class="walk-links">'+(area.day?'<a class="wkg" href="#day'+area.day+'">'+area.day+'일차 일정</a>':'')+(area.route?walkLink('구글 지도로 걷는 순서 보기',walkRoute(area.route)):'')+'</div></header>'+
+    '<div class="wk">'+area.stops.map(key=>walkCard(walkPlaces[key])).join('')+'</div>'+
+    (area.legacy?'<details class="walk-extra"><summary>긴자에서 더 볼 건물</summary><div class="wk">'+area.legacy.map(name=>walkCard(walkByName.get(name))).join('')+'</div></details>':'')+'</section>').join('')+
+  '</div></section></section>';
+
+const walkStyle = document.createElement('style');
+walkStyle.textContent = '#v-walk .walk-guide > * + * {margin-top:28px} #v-walk .walk-overview {padding:22px 24px;background:#fff;border:1px solid #e2e7e7;border-radius:12px} #v-walk .walk-overview h2 {margin:0 0 12px} #v-walk .walk-overview p {margin:6px 0;line-height:1.65} #v-walk .walk-source-note {color:#4d5d60;font-size:.85rem} #v-walk .walk-jump,#v-walk .walk-links {display:flex;flex-wrap:wrap;gap:8px} #v-walk .walk-jump button {font:inherit;font-size:.9rem;border:1px solid #cfdcdd;border-radius:999px;background:#fff;color:#234b52;cursor:pointer;padding:8px 14px} #v-walk .walk-area-head {margin:0 0 18px} #v-walk .walk-area-head h2 {margin-bottom:8px;scroll-margin-top:105px} #v-walk .walk-area-head h3 {margin:6px 0} #v-walk .walk-area-head p {margin:5px 0 10px;line-height:1.65} #v-walk .walk-visit {font-size:.84rem;color:#38585f;font-weight:700} #v-walk .walk-extra {margin-top:18px} #v-walk .walk-extra summary {cursor:pointer;margin-bottom:14px;font-weight:700} #v-walk .walk-links .wkg {margin:0;white-space:normal} #v-walk .wkb {display:block} #v-walk .wk {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));align-items:stretch}';
+document.head.append(walkStyle);
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-walk-jump]');
+  if (!button) return;
+  const heading = document.getElementById('walk-'+button.dataset.walkJump);
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:'start'});
+});
+
 const STAYS=[{"name":"먼데이 아파트 프리미엄 긴자 신토미초","sub":"MONday Apart Premium Ginza Shintomicho","area":"긴자 신토미초 · 아파트형 호텔","url":"https://www.booking.com/hotel/jp/monday-apart-premium-shintomicho.ko.html?checkin=2026-12-10&checkout=2026-12-13&group_adults=2&group_children=0&no_rooms=1&selected_currency=KRW#availability","platform":"Booking.com","detail":"주방·세탁건조기 등 생활 편의시설을 갖춘 아파트형 숙소. 신토미초역 및 츠키지·긴자 접근성. JTB 공개 2인 일별 최저 표시가: 12/10 ¥63,220, 12/11 ¥77,836, 12/12 ¥86,420. 합계 ¥227,476 (1엔=8.2원 적용 시 약 186.5만원). 동일 객실 3박 연속 예약가가 아니며 Booking.com 최종 결제가는 미확인.","map":"MONday Apart Premium Ginza Shintomicho","reference":"https://www.jtb.co.jp/kokunai-hotel/htl/4012094/?godate=20261210&backdate=20261213&staynight=3&room=1&roomassign=m2","times":[[15,20],[10,15],[15,25],[30,35],[30,40],[30,40],[25,30],[20,25],[35,45],[45,60],[25,35],[20,30],[30,40],[75,100]],"access":"신토미초역 도보 1분 · 츠키지역 5분 · 하초보리역 6분","accessSource":"https://hotel-monday.com/ko/apartment/shintomicho/access/","features":["아파트형 객실","주방·냉장고","세탁건조기","신토미초역 인접"],"strength":"긴자·츠키지 도보권, 식사와 세탁이 편리","tradeoff":"실제 예약가 및 청소 서비스 확인","imgs":["https://hotel-monday.com/apartment/shintomicho/img/top/room_photo03-10.jpg","https://hotel-monday.com/apartment/shintomicho/img/top/room_photo01-2.jpg"],"photoSource":"https://hotel-monday.com/apartment/shintomicho/","photoCredit":"호텔 공식 홈페이지"},{"name":"에어비앤비 후보 1472131695090609859","sub":"Airbnb · 사용자 지정 매물","area":"시바코엔역 인근 · 미나토구","url":"https://www.airbnb.co.kr/rooms/1472131695090609859?adults=2&check_in=2026-12-10&check_out=2026-12-13","platform":"Airbnb","detail":"사용자가 지정한 시바코엔역 인근 매물. 예약 링크는 기존과 동일. 실제 숙소 주소·객실 정보·3박 총액 미확인. 관광지 예상 이동시간은 시바코엔역에서 출발하는 경우로 산정.","times":[[18,25],[25,35],[20,30],[25,35],[30,40],[30,40],[25,35],[20,30],[30,40],[50,65],[35,45],[30,40],[40,50],[75,100]],"features":["시바코엔역 인근","도에이 미타선","시바공원·도쿄타워 인접"],"strength":"긴자·아자부다이·롯폰기 접근성이 좋은 위치","tradeoff":"정확한 매물 주소와 역까지 도보 시간 미확인","map":"Shibakoen Station Tokyo Japan","access":"시바코엔역(도에이 미타선 I-05) 기준. 숙소부터 역까지 실제 도보 시간은 별도.","accessSource":"https://www.kotsu.metro.tokyo.jp/eng/subway_stations/shibakoen.html","imgs":[],"photoCredit":"원본 매물 사진 접근 제한","photoSource":"https://www.airbnb.co.kr/rooms/1472131695090609859?adults=2&check_in=2026-12-10&check_out=2026-12-13"},{"name":"묵주장 호텔 (Hotel Bokusyusou Tokyo)","sub":"墨舟荘","area":"스미다구 히가시무코지마 · 아파트형 호텔","url":"https://www.booking.com/hotel/jp/bokusyusou.ko.html?checkin=2026-12-10&checkout=2026-12-13&group_adults=2&no_rooms=1&selected_currency=KRW","platform":"Booking.com","detail":"히키후네역과 게이세이 히키후네역 인접. 42㎡ 2베드 스위트 등 주방·세탁기 구비. 서남부 쇼핑 동선은 길어지지만 공항과 아사쿠사 접근성 우수. 예약가 미확인.","map":"Hotel Bokusyusou Tokyo","access":"히키후네역 도보 2분 · 게이세이 히키후네역 도보 3분. 공식 안내: 시부야역 직통 38분, 신바시역 22분, 나리타공항 최단 직통 52분(열차 기준).","accessSource":"https://www.bokusyusou.com/","times":[[30,40],[30,45],[20,30],[35,45],[40,50],[40,45],[40,55],[40,55],[40,55],[60,80],[10,20],[20,30],[5,15],[60,85]],"features":["42㎡ 2베드 스위트 옵션","주방·세탁기","히키후네역 인접","스카이트리 전망 옵션"],"strength":"넓은 객실과 조용한 주거 환경","tradeoff":"롯폰기·긴자 등 서남부 동선 길어짐","imgs":["https://static.wixstatic.com/media/46c0ef_d5d16a64d8754e77a37d0e9ce83b53ae~mv2.jpg/v1/fill/w_980%2Ch_654%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/46c0ef_d5d16a64d8754e77a37d0e9ce83b53ae~mv2.jpg"],"photoSource":"https://www.bokusyusou.com/%E8%A4%87%E8%A3%BD-bldg-a%E6%A3%9F","photoCredit":"호텔 공식 홈페이지 · B동"},{"name":"빌라폰테누 그랜드 도쿄 아리아케","sub":"Hotel Villa Fontaine Grand Tokyo Ariake","area":"아리아케 · 2020년 개장 · 복합시설형 호텔","url":"https://www.agoda.com/ko-kr/hotel-villa-fontaine-grand-tokyo-ariake/hotel/tokyo-jp.html?checkIn=2026-12-10&checkOut=2026-12-13&rooms=1&adults=2&childs=0&currency=KRW&los=3","platform":"Agoda","detail":"아리아케 가든 쇼핑몰과 온천 시설(별도 요금 가능)을 이용할 수 있는 현대적인 호텔. 도심 서부 관광지는 환승이 필요하며, 나리타공항은 공항버스 운행 시간 확인 권장. 실제 3박 가격 미확인.","map":"Hotel Villa Fontaine Grand Tokyo Ariake","access":"고쿠사이텐지조역 도보 6분 · 아리아케역 도보 4분. 도쿄역 방면 무료 셔틀은 공식 시간표 확인.","accessSource":"https://www.hvf.jp/eng/ariake-grand/access.html","times":[[30,45],[25,40],[30,45],[40,55],[40,55],[35,50],[35,50],[35,50],[35,50],[60,80],[45,60],[40,55],[45,60],[80,110]],"features":["2020년 개장","아리아케 가든 인접","온천 스파(별도 요금 가능)","복합시설형 호텔"],"strength":"현대적인 시설과 쇼핑·온천 휴식","tradeoff":"도심 이동 시 환승과 시간 증가","imgs":["https://cdn-domhotel.airtrip.jp/hotel/img2/392/02/39202H1515/39202H1515-8.jpg","https://rlx.jp/img/hotelpictures/RP24694_1085.jpg"],"photoSource":"https://domhotel.airtrip.jp/hotel/detail/39202H1515","photoCredit":"Airtrip / Relux 객실 사진","official":"https://www.hvf.jp/ariake-grand/"},{"name":"에어비앤비 후보 1715243160985746982","sub":"Airbnb · 사용자 지정 매물","area":"시부야역 C1번 출구 도보 7분","url":"https://www.airbnb.co.kr/properties/1715243160985746982?check_in=2026-12-10&check_out=2026-12-13&guests=2&adults=2&anchor_room_id=1182398154646089638","platform":"Airbnb","features":["시부야역 C1번 출구 도보 7분","JR·도쿄메트로·도큐선","시부야 중심 상권"],"strength":"시부야·오모테산도 접근성이 좋고 긴자선·한조몬선 이용 가능","tradeoff":"정확한 주소·객실·가격 미확인, 시부야역 내부 이동시간 유의","detail":"사용자가 확인한 원본 매물 안내: 시부야역 C1번 출구에서 도보 7분. 관광지별 예상시간은 C1 출구까지 도보 7분을 포함한 계획용 범위. 정확한 숙소 주소와 실제 예약가 미확인.","times":[[30,40],[40,50],[35,45],[20,30],[20,30],[12,20],[25,40],[30,40],[20,30],[45,60],[45,60],[35,45],[50,65],[90,120]],"imgs":[],"photoCredit":"원본 매물 사진 접근 제한","photoSource":"https://www.airbnb.co.kr/properties/1715243160985746982?check_in=2026-12-10&check_out=2026-12-13&guests=2&adults=2&anchor_room_id=1182398154646089638","map":"Shibuya Station Exit C1 Tokyo Japan","access":"시부야역 C1번 출구 도보 7분 (사용자 제공 매물 정보). 아래 예상 이동시간에 7분 반영.","accessSource":"https://www.airbnb.co.kr/properties/1715243160985746982?check_in=2026-12-10&check_out=2026-12-13&guests=2&adults=2&anchor_room_id=1182398154646089638"},{"name":"더 블라썸 히비야","sub":"THE BLOSSOM HIBIYA","area":"신바시·히비야 · 2019년 개장","url":"https://www.agoda.com/ko-kr/the-blossom-hibiya/hotel/tokyo-jp.html?checkIn=2026-12-10&checkOut=2026-12-13&adults=2&children=0&rooms=1&los=3&currencyCode=KRW","platform":"Agoda","map":"THE BLOSSOM HIBIYA Tokyo","features":["2019년 개장","고층 객실","피트니스","신바시역 도보 약 5분"],"strength":"긴자 도보권, 신바시 교통과 고층 시티뷰","tradeoff":"객실별 전망·침대 구성·실제 예약가 확인","detail":"신바시역 인근 고층 시티호텔. 실제 2인 3박 가격 및 재고 미확인.","access":"JR 신바시역 도보 약 5분, 우치사이와이초역 인접.","accessSource":"https://www.jrk-hotels.co.jp/Hibiya/en/","times":[[12,18],[18,25],[12,20],[20,30],[25,35],[25,35],[25,35],[20,30],[30,40],[45,60],[25,35],[20,30],[35,45],[70,95]],"imgs":["https://www.jrk-hotels.co.jp/Hibiya/resources/images/index/rooms-photo.jpg","https://images.trvl-media.com/lodging/36000000/35250000/35240600/35240592/32d2bb59.jpg?h=800&impolicy=fcrop&quality=medium&w=1200"],"photoSource":"https://www.jrk-hotels.co.jp/Hibiya/en/","photoCredit":"호텔 공식 홈페이지 / Hotels.com"},{"name":"오크우드 호텔 앤 아파트먼트 아자부 도쿄","sub":"Oakwood Hotel & Apartments Azabu Tokyo","area":"히가시아자부 · 서비스드 아파트","url":"https://www.agoda.com/ko-kr/oakwood-hotel-apartments-azabu-tokyo_3/hotel/all/tokyo-jp.html?checkIn=2026-12-10&checkOut=2026-12-13&adults=2&children=0&rooms=1&los=3&currencyCode=KRW","platform":"Agoda","map":"Oakwood Hotel & Apartments Azabu Tokyo","features":["아파트형 객실","주방·세탁시설(객실별 확인)","발코니 객실","아자부주반역 인근"],"strength":"아자부다이·롯폰기 접근성과 생활 편의시설","tradeoff":"침대 구성·객실 면적·실제 가격 확인","detail":"아자부주반역 인근 서비스드 아파트. 실제 2인 3박 가격 및 재고 미확인.","access":"아자부주반역 인근. 난보쿠선·오에도선 이용.","accessSource":"https://www.discoverasr.com/ja/oakwood/japan/oakwood-hotel-apartments-azabu-tokyo","times":[[25,35],[25,35],[30,40],[20,30],[25,35],[25,35],[15,25],[10,20],[25,35],[45,60],[40,50],[35,45],[45,55],[85,110]],"imgs":["https://www.discoverasr.com/assets/tal/media/images/properties/japan/tokyo/oakwood-hotel-apartments-azabu-tokyo/gallery/virtual-tour/vt-studio-deluxe-twin-thumbnail.jpg","https://cf.bstatic.com/xdata/images/hotel/max1024x768/334964234.jpg?k=f0d9f0062654958939fa3ae70d10f8ee486ff3c7e61ccfcf6699e8808ff1e9d5&o="],"photoSource":"https://www.discoverasr.com/ja/oakwood/japan/oakwood-hotel-apartments-azabu-tokyo","photoCredit":"호텔 공식 홈페이지 / Booking.com"},{"name":"에어비앤비 후보 1755589875916852505","sub":"Airbnb · 사용자 지정 매물","area":"위치 미확인 · 에어비앤비","url":"https://www.airbnb.co.kr/rooms/1755589875916852505?adults=2&check_in=2026-12-10&check_out=2026-12-13&guests=2","platform":"Airbnb","features":["성인 2명 · 3박","사용자 지정 매물"],"strength":"원본 매물에서 객실 및 예약 조건 비교","tradeoff":"원본 페이지 접근 제한으로 위치·객실·가격 미확인","detail":"2026년 12월 10일 체크인, 13일 체크아웃, 성인 2명. 원본 예약 링크 유지. 매물 상세 페이지를 조회했으나 접근 제한으로 사진·주소·면적·침대 구성·총액 미확인.","times":null,"imgs":[],"photoCredit":"원본 매물 사진 접근 제한","photoSource":"https://www.airbnb.co.kr/rooms/1755589875916852505?adults=2&check_in=2026-12-10&check_out=2026-12-13&guests=2"},{"name":"에어비앤비 후보 1463838960759333965","sub":"Airbnb · 사용자 지정 매물","area":"위치 미확인 · 에어비앤비","url":"https://www.airbnb.co.kr/rooms/1463838960759333965?adults=2&check_in=2026-12-10&check_out=2026-12-13&guests=2","platform":"Airbnb","features":["성인 2명 · 3박","사용자 지정 매물"],"strength":"원본 매물에서 객실 및 예약 조건 비교","tradeoff":"위치·객실·가격 미확인","detail":"2026년 12월 10일 체크인, 13일 체크아웃, 성인 2명. 원본 예약 링크 유지. 사진·주소·면적·침대 구성·총액 미확인.","times":null,"imgs":[],"photoCredit":"원본 매물 사진 미확인","photoSource":"https://www.airbnb.co.kr/rooms/1463838960759333965?adults=2&check_in=2026-12-10&check_out=2026-12-13&guests=2"},{"name":"에어비앤비 후보 979332265212377793","sub":"Airbnb · 사용자 지정 매물","area":"위치 미확인 · 에어비앤비","url":"https://www.airbnb.co.kr/rooms/979332265212377793?adults=2&check_in=2026-12-10&check_out=2026-12-13&guests=2","platform":"Airbnb","features":["성인 2명 · 3박","사용자 지정 매물"],"strength":"원본 매물에서 객실 및 예약 조건 비교","tradeoff":"위치·객실·가격 미확인","detail":"2026년 12월 10일 체크인, 13일 체크아웃, 성인 2명. 원본 예약 링크 유지. 사진·주소·면적·침대 구성·총액 미확인.","times":null,"imgs":[],"photoCredit":"원본 매물 사진 미확인","photoSource":"https://www.airbnb.co.kr/rooms/979332265212377793?adults=2&check_in=2026-12-10&check_out=2026-12-13&guests=2"}];
 
 STAYS.forEach(h=>{const r=STAY_RESEARCH.find(x=>h.url.includes(x.match))||HOTEL_RESEARCH.find(x=>h.name.includes(x.match));if(r){const oldURL=h.url;Object.assign(h,r);if(h.url!==oldURL)h.saveKey=oldURL;}});
