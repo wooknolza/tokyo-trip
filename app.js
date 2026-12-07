@@ -226,7 +226,7 @@ function initDay2() {
     const detail=DAY2_DETAILS[stop.t];
     const query=day2MapQuery(stop);
     panelTitle.textContent=stop.n;
-    const reference=detail.photos?.[detail.photos.length-1] || gal(stop).slice(-1).map(path=>[path,stop.n])[0];
+    const reference=detail.photos?.at(detail.panelPhotoIndex ?? -1) || gal(stop).slice(-1).map(path=>[path,stop.n])[0];
     const photo=detail.panelPhoto || (reference && {src:reference[0],alt:reference[1]});
     panelBody.innerHTML='<p class="day2-panel-meta">'+esc(day2Range(stop)+' · '+day2Status(stop))+'</p>'+
       (stop.j?'<p class="jp" lang="ja">'+esc(stop.j)+'</p>':'')+

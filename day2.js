@@ -140,13 +140,18 @@ const DAY2_DETAILS = {
     "site": "https://www.unagi-maekawa.com/shop/",
     "photos": [
       [
-        "https://www.unagi-maekawa.com/wp/wp-content/uploads/2021/05/komagata.jpg",
-        "마에카와 아사쿠사 본점 공식 사진"
+        "https://upload.wikimedia.org/wikipedia/commons/9/95/Unagi_maekawa_komagata_taito_2014.jpg",
+        "마에카와 아사쿠사 본점 입구와 간판 · 낮 외관 (2014년)"
       ],
       [
         "https://www.unagi-maekawa.com/wp/wp-content/uploads/2021/05/ippin_item1.jpg",
         "공식 메뉴 사진 · 우나주 참고"
       ]
+    ],
+    "panelPhotoIndex": 0,
+    "links": [
+      ["본점 낮 외관 · Kentin", "https://commons.wikimedia.org/wiki/File:Unagi_maekawa_komagata_taito_2014.jpg"],
+      ["사진 라이선스 · CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"]
     ],
     "status": "방문 확정 · 예약 미완료",
     "food": true,
