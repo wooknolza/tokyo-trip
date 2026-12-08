@@ -83,7 +83,26 @@ const VIEWS=['home','day1','day2','day3','day4','food','shopping','stay','walk']
 document.getElementById('tabs').innerHTML='<a href="#home" data-v="home">홈</a>'+D.map((d,i)=>'<a href="#day'+(i+1)+'" data-v="day'+(i+1)+'" style="--c:var('+d.c+')"><i></i>'+(i+1)+'일차</a>').join('')+'<a href="#food" data-v="food">식당 후보</a><a href="#shopping" data-v="shopping">쇼핑</a><a href="#stay" data-v="stay">숙소 후보</a><a href="#walk" data-v="walk">건축 투어</a><a href="#guide" id="embedded-guide-link">가이드북</a>';
 const hl=d=>d.s.filter(p=>!p.m&&!p.air).slice(0,4);
 function storyHTML(story){return '<div class="place-story"><p class="story-hook">'+esc(story.hook)+'</p>'+story.sections.map(([title,text])=>'<h5>'+esc(title)+'</h5><p>'+esc(text)+'</p>').join('')+'<h5>현장에서 눈여겨볼 것</h5><p>'+esc(story.watch)+'</p><div class="story-sources">'+story.links.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>').join('')+'</div><small>공식 자료 확인 '+CONTEXT_DATE+' · 관람 제안은 여행 동선에 맞춘 편집입니다.</small></div>';}
-function themeIntro(d,i){const c=DAY_THEMES[i];return '<section class="band editorial-theme"><div class="wrap"><p class="editorial-label">DAY 0'+(i+1)+' · '+c.label+'</p><div class="theme-intent"><h2>이 날을 이렇게 기획한 이유</h2><p>'+esc(c.why)+'</p></div><div class="theme-phases">'+c.phases.map(([time,title,text])=>'<article><small>'+esc(time)+'</small><h3>'+esc(title)+'</h3><p>'+esc(text)+'</p></article>').join('')+'</div><div class="theme-decisions"><p><b>하루의 기준점</b>'+esc(c.anchor)+'</p><p><b>앉아서 쉬기</b>'+esc(c.rest)+'</p><p><b>무리하지 않는 기준</b>'+esc(c.skip)+'</p></div></div></section>';}
+const tripRainForecast = [
+  {date:'12월 10일(목)', tokyo:80, chiba:80, summary:'흐리고 가끔 비. 나리타 도착과 시바코엔 이동 때 우산을 준비하세요.'},
+  {date:'12월 11일(금)', tokyo:50, summary:'비가 온 뒤 흐림. 아사쿠사에서 비가 그치는 시각은 가까운 단기예보에서 확인하세요.'},
+  {date:'12월 12일(토)', tokyo:20, summary:'맑고 가끔 흐림. 여행 중 강수확률이 가장 낮습니다.'},
+  {date:'12월 13일(일)', tokyo:30, chiba:40, summary:'흐리고 가끔 맑음. 도쿄 아침 일정과 나리타 이동은 지역별 예보를 확인하세요.'}
+];
+
+function tripRainHTML(dayIndex) {
+  const forecast = tripRainForecast[dayIndex];
+  const chiba = forecast.chiba === undefined ? '' : ' · 지바현(나리타 포함) ' + forecast.chiba + '%';
+  const chibaLink = forecast.chiba === undefined ? '' : ' · ' + day2External('기상청 지바 최신 예보','https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=120000');
+  return '<section class="wrap day2-phase" aria-label="강수확률">' +
+    '<h2>' + esc(forecast.date) + ' 강수확률</h2>' +
+    '<p><strong>도쿄 ' + forecast.tokyo + '%' + chiba + '</strong> · 일일 예보</p>' +
+    '<p>' + esc(forecast.summary) + '</p>' +
+    '<p>일본 기상청 12월 8일 17:00 발표(일본 현지 시각). 이 발표에서 여행 날짜의 6시간대별 강수확률은 아직 제공되지 않았습니다. 해당 날짜가 단기예보에 들어오면 아래에서 확인할 수 있습니다.</p>' +
+    '<p>' + day2External('기상청 도쿄 최신 예보','https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=130000') + chibaLink + '</p></section>';
+}
+
+function themeIntro(d,i){const c=DAY_THEMES[i];return tripRainHTML(i)+'<section class="band editorial-theme"><div class="wrap"><p class="editorial-label">DAY 0'+(i+1)+' · '+c.label+'</p><div class="theme-intent"><h2>이 날을 이렇게 기획한 이유</h2><p>'+esc(c.why)+'</p></div><div class="theme-phases">'+c.phases.map(([time,title,text])=>'<article><small>'+esc(time)+'</small><h3>'+esc(title)+'</h3><p>'+esc(text)+'</p></article>').join('')+'</div><div class="theme-decisions"><p><b>하루의 기준점</b>'+esc(c.anchor)+'</p><p><b>앉아서 쉬기</b>'+esc(c.rest)+'</p><p><b>무리하지 않는 기준</b>'+esc(c.skip)+'</p></div></div></section>';}
 function tripEditorial(){return '<section class="band trip-editorial"><div class="wrap"><p class="editorial-label">FOUR DAYS, WITH A POINT OF VIEW</p><div class="theme-intent"><h2>장소마다 이야기가 있고,<br>하루마다 이유가 있는 여행.</h2><p>어머니와 함께 시바코엔을 거점으로. 장소의 배경을 알고, 현장에서 볼 것을 고르고, 식사와 휴식을 사이에 넣습니다. 확정된 예약과 앞으로 확인할 계획을 구분했습니다.</p></div><div class="trip-decisions"><span><small>숙소 예약 확정</small><b>시바코엔 에어비앤비</b></span><span><small>귀국편 변경 반영</small><b>12/13 WE0504 · 15:05 → 18:00</b></span><span><small>식당</small><b>더 스카이 제외 · 점심 선택 확인 중</b></span></div><div class="theme-chapters">'+DAY_THEMES.map((c,i)=>'<a href="#day'+(i+1)+'" style="--c:var('+D[i].c+')"><div class="theme-photo"><img loading="lazy" src="'+esc(i===1?DAY2_PHOTO.src:ITINERARY_PHOTOS[['나리타공항 도착','','메이지 신궁','츠키지 장외시장'][i]].src)+'" alt="'+esc(D[i].area)+'"><strong>0'+(i+1)+'</strong></div><div class="theme-chapter-copy"><small>'+c.label+'</small><h3>'+esc(c.title)+'</h3><p>'+esc(c.why)+'</p><span>이 날의 이야기와 동선 →</span></div></a>').join('')+'</div></div></section>';}
 function researchEvidence(f){if(!f.checked)return '';return '<section class="sec food-research"><h4>메뉴·가격 · 공개 메뉴 기준</h4><p>확인 '+esc(f.checked)+' · 세금 포함 · 1엔=8.2원 · 방문일 가격 변동 가능</p><table><thead><tr><th>메뉴</th><th>엔</th><th>원화</th></tr></thead><tbody>'+f.menu.map(([label,yen])=>'<tr><td>'+esc(label)+'</td><td>¥'+yen.toLocaleString('ko-KR')+'</td><td>'+Math.round(yen*8.2).toLocaleString('ko-KR')+'원</td></tr>').join('')+'</tbody></table><h4>방문 후기에서 확인한 점</h4>'+f.reviews.map(r=>'<article class="review-note"><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.label)+' ↗</a><p>'+esc(r.text)+'</p></article>').join('')+'<h4>확인한 자료</h4><div class="story-sources">'+f.sources.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>').join('')+'</div><p class="research-note">사진: <a href="'+esc(f.photoSource)+'" target="_blank" rel="noopener">'+esc(f.photoCredit)+'</a>. 평점은 구글 지도·타베로그의 조회일 누적값이며 이전 매장 후기가 섞일 수 있습니다.</p></section>';}
 
