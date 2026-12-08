@@ -192,6 +192,40 @@ D[0].s.splice(firstDayEvening, 2, ...[
     "t": "19:45–20:15",
     "n": "시바코엔 숙소 복귀 · 저녁",
     "note": "긴자역에서 히비야선을 타고 히비야역에서 도에이 미타선 메구로 방면으로 환승해 시바코엔역 하차. 입실을 미뤘다면 호스트 안내대로 체크인하고 포장한 저녁을 먹습니다."
+  },
+  {
+    "t": "21:00–22:00",
+    "n": "마제스틱 · 도쿄타워 야경 후보",
+    "j": "Bar & Lounge MAJESTIC",
+    "q": "Bar & Lounge MAJESTIC, Shiodome City Center 41F",
+    "optional": true,
+    "note": "숙소에서 저녁을 먹은 뒤 여유가 있으면 방문. 시오도메 시티센터 41층 실내에서 도쿄타워를 볼 수 있어요. 시오도메 진토닉 한 잔과 자릿세를 합쳐 1인 ¥3,025, 두 분 ¥6,050(세금·서비스료 포함).",
+    "d": [
+      "목요일 17:30–23:00. 음료 라스트오더 22:30.",
+      "도쿄타워가 보이는 창가 좌석이 있는지 확인하고 방문하세요."
+    ],
+    "tp": [
+      "시바코엔역 기준 도보 약 25분, 지하철 포함 약 15–20분, 택시 승차 약 7–10분.",
+      "다이몬역에서 아사쿠사선 신바시 방면으로 한 정거장(스이카 ¥178). 신바시역에서 시오도메 방면 지하통로를 따라 건물로 이동하세요."
+    ],
+    "sources": [
+      [
+        "공식 영업시간",
+        "https://majestic-bar.com/en/"
+      ],
+      [
+        "공식 음료 메뉴·자릿세",
+        "https://majestic-bar.com/pdf/drink.pdf"
+      ],
+      [
+        "타베로그 3.44",
+        "https://tabelog.com/tokyo/A1301/A130103/13002538/"
+      ],
+      [
+        "시바코엔역 → 마제스틱 길찾기",
+        "https://www.google.com/maps/dir/?api=1&origin=Shibakoen+Station%2C+Tokyo&destination=Bar+%26+Lounge+MAJESTIC%2C+Tokyo"
+      ]
+    ]
   }
 ]);
 const ginzaStop = D[0].s.findIndex(p => p.n === '무인양품 긴자');
