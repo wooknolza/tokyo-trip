@@ -3,10 +3,10 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external}) {
   const e = escape;
   const plans = {
     1: {hero:'나리타공항 도착', groups:[
-      ['나리타에서 시바코엔으로', p=>!p.optional && p.t<'16:00'],
-      ['키치조지 예약과 저녁', p=>!p.optional],
+      ['나리타에서 시바코엔으로', p=>!p.optional && p.t<'14:40'],
+      ['긴자식스 점심과 키치조지 예약', p=>!p.optional],
       ['여유가 있을 때 들를 곳', ()=>true]
-    ], anchors:['나리타공항 도착','시바코엔 에어비앤비 체크인 · 휴식','클리닉 방문']},
+    ], anchors:['나리타공항 도착','긴자식스 · 점심과 실내 쇼핑','클리닉 방문']},
     3: {hero:'메이지 신궁', groups:[
       ['신궁 숲에서 오모테산도까지', p=>p.t<'14:00'],
       ['아오야마의 매장과 네즈 정원', p=>p.t<'17:00'],
@@ -19,8 +19,8 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external}) {
   };
   const endTimes = {
     1: {
-      '11:20':'12:30', '12:30':'14:00', '14:00':'14:45', '14:45':'15:10',
-      '15:30':'16:00', '16:00':'17:45', '18:00':'진료 종료'
+      '11:20':'12:30', '12:30':'14:00', '14:00':'14:20', '14:20':'14:40', '14:40':'16:45',
+      '16:45':'17:45', '18:00':'진료 종료'
     },
     3: {
       '09:00':'10:00', '11:00':'11:40', '12:00':'12:30', '12:45':'13:45',
@@ -43,7 +43,7 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external}) {
   const modes = [['curation','큐레이션'],['timeline','시간표'],['map','지도']];
   const directions = (from,to,mode='transit')=>'https://www.google.com/maps/dir/?'+new URLSearchParams({api:'1',origin:from,destination:to,travelmode:mode});
   const transfers = {
-    1:[['나리타 → 시바코엔역','Narita International Airport','Shibakoen Station'],['시바코엔역 → 키치조지','Shibakoen Station','Kichijoji Station']],
+    1:[['나리타 → 시바코엔역','Narita International Airport','Shibakoen Station'],['시바코엔역 → 긴자식스','Shibakoen Station','GINZA SIX'],['긴자식스 → 키치조지','GINZA SIX','Kichijoji Station']],
     3:[['메이지 신궁 → 오모테산도','Meiji Jingu','PORTER Omotesando','walking'],['네즈 미술관 → 나기','Nezu Museum','とんかつ梛 渋谷区宇田川町41-26'],['나기 → 게야키자카','とんかつ梛 渋谷区宇田川町41-26','Roppongi Keyakizaka Street'],['야경 산책 → 도쿄타워','Azabudai Hills','Tokyo Tower','walking']],
     4:[['시바코엔역 → 츠키지','Shibakoen Station','Tsukiji Outer Market'],['시바코엔역 → 나리타','Shibakoen Station','Narita International Airport']]
   };
@@ -60,7 +60,7 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external}) {
   const name=p=>p.n==='호텔 복귀'?'시바코엔 숙소 복귀':p.n;
   const status=p=>p.optional||p.n==='츠키지 장외시장'?'선택 방문':p.tags?.includes('예약 완료')?'예약 완료':p.tags?.includes('예약 미완료')?'예약 미완료':p.air||p.n.includes('WE0504')?'항공 일정':'예정';
   const overrides={
-    '키치조지로 이동':'16:00 출발 계획. 17:45 도착을 목표로 실제 환승편을 확인합니다.',
+    '키치조지로 이동':'16:45 긴자식스 출발. 긴자역에서 마루노우치선을 타고 요쓰야역에서 JR 주오선 쾌속으로 환승하세요. 키치조지역 북쪽 출구로 나와 17:45까지 클리닉 도착을 목표로 합니다.',
     '클리닉 방문':'키치조지 마이니치 클리닉 18:00 예약. 접수할 시간을 두고 도착합니다.',
     '호텔 복귀':'야경 산책을 마치고 시바코엔 숙소로 돌아갑니다.',
     '나리타공항으로 이동':'시바코엔에서 12:05 나리타 도착을 목표로 출발합니다. 실제 열차편과 터미널을 확인하고 출발 시각을 조정하세요.'
