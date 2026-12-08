@@ -604,6 +604,81 @@ const walkAreas = [
   }
 ];
 
+const walkAnalysis = {
+  "harakado": [
+    "도큐부동산은 3층에 창작자 플랫폼을 두고 스튜디오·갤러리·방송 기능을 편성했다. 옥상의 계단식 녹지는 교차로의 시야를 여러 높이에서 공유하게 한다. 건물 안에 작업할 자리와 바깥을 볼 자리를 모두 설계한 셈이다.",
+    "이 프로젝트의 실험은 유동인구를 매장 매출뿐 아니라 구경·휴식·제작으로 연결하는 데 있다. 옥상에서는 소비 없이도 풍경을 공유할 수 있지만, 창작에 참여할 수 있는지는 프로그램과 이용 조건에 달려 있다. 저층과 옥상에서 각각 몇 분 머물며 어떤 활동에 자리가 배정됐는지 보면, 두 유튜버의 평가가 갈린 이유도 보인다.",
+    "도큐부동산 사업자료",
+    "https://www.tokyu-fudosan-hd.co.jp/english/ir/library/slide/20241/html/33.html"
+  ],
+  "hills": [
+    "안도 다다오는 도준카이 아파트가 만든 풍경 자체를 주민들의 기억으로 봤다. 운영사에 실린 설계 설명에 따르면 건물 볼륨의 절반 이상을 땅 아래에 배치하고, 거리와 거의 같은 기울기의 경사로를 중앙 보이드 둘레에 감았다. 옛 아파트는 재현된 도준칸으로 흔적을 남겼다.",
+    "이곳이 계승한 것은 옛 주거 기능보다 가로의 높이와 속도다. 실내 경사로는 방문객이 층을 한 번에 뛰어넘기보다 걷는 동안 여러 매장 앞을 지나게 한다. 보행 경험을 이어주는 동선과 매장 노출을 늘리는 상업 전략이 같은 설계에서 성립한다. 밖과 안을 걸으며 어느 쪽에서 자유롭게 멈추고 방향을 바꿀 수 있는지 비교해 보자.",
+    "안도 다다오 설계 설명",
+    "https://www.omotesandohills.com/information/about/architect.html"
+  ],
+  "tods": [
+    "케링의 공식 설명은 느티나무 가지를 닮은 콘크리트 외벽이 건물의 주요 구조라고 명시한다. 이토 도요는 가로수에서 따온 불규칙한 선의 형태와 건물을 지탱하는 일을 한 요소에 맡겼다.",
+    "토즈가 떠나고 보테가 베네타가 들어왔어도 같은 외관이 계속 거리의 표지가 된다. 브랜드는 바뀌어도 건축이 장소의 정체성을 이어갈 수 있다는 사례다. 보행자 입장에서는 가로수 그림자와 콘크리트 가지가 겹치는 각도에서 그 장기적인 관계를 가장 쉽게 읽을 수 있다.",
+    "케링 건물 연혁과 구조",
+    "https://www.kering.com/en/news/kering-opens-new-japan-headquarters-in-omotesando-tokyo/"
+  ],
+  "prada": [
+    "헤르조그 & 드 뫼롱은 미우미우의 설계 기록에서 맞은편 프라다와 달리 건물을 뒤로 물려 전면에 공간을 만들고, 금속 외피를 들어 올린 듯한 틈으로 내부를 열었다고 설명한다. 두 매장의 외피가 길을 대하는 방식부터 다르다.",
+    "프라다는 유리로 지나가는 사람의 시선을 오래 붙잡고, 미우미우는 틈 하나로 시선을 모아 들어가는 순간을 강조한다. 투명한 면이 넓으면 곧바로 더 환대받는다는 뜻일까? 보도에서 걷다가 자연스럽게 속도가 느려지는 지점과 실제로 들어갈 수 있는 지점을 각각 찾아보면 두 전략의 차이가 드러난다.",
+    "헤르조그 & 드 뫼롱 설계 기록",
+    "https://www.herzogdemeuron.com/projects/412-miu-miu-aoyama/"
+  ],
+  "nezu": [
+    "구마 겐고 설계사무소는 큰 지붕과 넓은 유리를 써서 실내와 정원을 연결했다고 설명한다. 대나무 진입로와 깊은 처마는 거리에서 전시장으로 넘어가는 사이에 빛과 시야가 점진적으로 바뀌는 구간을 만든다.",
+    "네즈에서 정원은 전시를 다 본 뒤 남는 시간이 있으면 보는 부속 공간 이상의 역할을 한다. 관람자가 실내외를 오가며 시선을 가까운 예술품에서 먼 풍경으로 바꾸게 한다. 아사쿠사에서 구마는 지붕으로 사람을 위층에 보내고, 여기서는 지붕으로 사람을 느리게 들여보낸다. 같은 건축가의 언어가 프로그램에 따라 달라지는 지점이다.",
+    "구마 겐고 설계사무소",
+    "https://kkaa.co.jp/project/nezu-museum/?language=en"
+  ],
+  "asakusa": [
+    "구마 겐고 설계사무소는 좁은 대지에서 아사쿠사의 동네를 수직으로 확장한다는 설계 의도를 설명한다. 층마다 처마의 방향과 높이가 달라 외부를 보는 방식이 달라지고, 6층에서는 기울어진 지붕 형상을 활용해 객석처럼 단차가 있는 공간을 만들었다.",
+    "지붕은 사진에 찍히는 전통적 상징이면서 층별 활동을 결정하는 단면이다. 관광객에게는 무료 전망대가 관광의 첫 지도를 제공한다. 위에서 본 참배길을 내려와 실제로 걸으면, 안내 시설이 정보를 건네는 동시에 동네를 읽는 순서를 설계했다는 점이 선명해진다.",
+    "구마 겐고 설계사무소",
+    "https://kkaa.co.jp/project/asakusa-culture-tourist-information-center/?language=en"
+  ],
+  "miyashita": [
+    "선로 옆의 길고 좁은 대지에서 옥상 공원과 상업시설을 수직으로 겹쳤다. 기존에도 고가 공원이었던 장소이며, 현재 운영기관은 옥상에 스케이트장과 볼더링 등 이용 방식이 구체적인 시설을 안내한다.",
+    "재개발 덕분에 쇼핑과 운동, 휴식을 짧은 동선에서 오갈 수 있다. 동시에 기존 공원에는 노숙인 공동체가 머물렀고, 도시계획 연구는 재개발 이전부터 시설 관리와 시간 제한이 강화된 과정을 기록한다. 옥상에 올라가면 전망뿐 아니라 표지판과 이용 시간을 보자. 누가 어떻게 머물 수 있는지까지 포함해야 오늘의 공원 역할이 보인다.",
+    "일본건축학회 공원 변화 연구",
+    "https://www.jstage.jst.go.jp/article/aija/86/781/86_1001/_article/-char/ja"
+  ],
+  "azabu": [
+    "모리빌딩은 새 커뮤니티를 위한 도심 마을을 목표로 제시한다. 헤더윅 스튜디오는 그 목표를 저층부에서 구현했다. 낮고 긴 건물 위로 녹지가 오르고, 격자 사이로 식재와 보행로가 이어지며, 중앙광장이 단지의 여러 높이를 연결한다.",
+    "초고층이 멀리서 단지의 위치를 알려준다면 저층부는 사람들이 어디에서 멈추고 마주칠지를 정한다. 여기서 녹지 면적만큼 중요한 것은 매장을 이용하지 않고도 걸을 수 있는 구간과 머물 자리가 얼마나 연속적인가다. 광장과 가든 플라자를 오갈 때 동선이 자연스럽게 이어지는 지점과 건물 안으로 유도되는 지점을 구분해 보면 개발사의 목표를 현장에서 판단할 수 있다.",
+    "모리빌딩 개발 콘셉트",
+    "https://www.mori.co.jp/en/projects/azabudaihills/concept/"
+  ],
+  "design": [
+    "운영기관은 이세이 미야케의 한 장의 천이라는 발상을 안도 다다오가 접은 철판 지붕으로 해석했다고 설명한다. 주요 전시 공간을 지하에 내리고, 지상에서는 낮은 지붕이 정원의 시야를 크게 가리지 않도록 했다.",
+    "옷을 만드는 방식이 공간을 만드는 방식으로 번역된 사례다. 방문객은 지상에서 외관을 짧게 보고 끝내기 쉽지만, 내부로 내려가 정원 높이와 빛이 들어오는 위치를 함께 보면 지붕이 전시 경험을 어떻게 조직하는지 읽힌다. 오모테산도 힐즈가 상업 가로의 경사를 옮겼다면, 이곳은 공원 속에 낮게 앉아 일상의 사물을 보는 시간을 만든다.",
+    "21_21 DESIGN SIGHT 공식 건축 설명",
+    "https://www.2121designsight.jp/en/designsight/architecture.html"
+  ],
+  "hermes": [
+    "렌조 피아노 사무소는 특수 제작한 유리 블록에 엄격한 내화·내진 요구가 적용됐다고 설명한다. 반투명한 블록이 낮에는 빛을 받아들이고 밤에는 실내 조명을 확산해 긴자의 등불이라는 설계 의도를 구현한다.",
+    "매장 안에 들어가지 않아도 거리에서 경험할 수 있는 브랜드 건축이다. 다만 여기서 시민이 공유하는 것은 빛과 경관이다. 옆 소니 파크는 방문객이 실제로 들어가 머무를 면적을 제공한다. 나란히 서서 보면 도시를 향해 열린다는 말이 시각적 개방과 물리적 접근을 각각 가리킬 수 있다는 점이 분명해진다.",
+    "렌조 피아노 설계사무소",
+    "https://www.rpbw.com/project/maison-hermes"
+  ],
+  "sony": [
+    "소니 공식 기록에 따르면 기존 소니 빌딩을 닫은 뒤 부지를 한동안 공원으로 운영했고, 그 실험을 거쳐 새 건물을 2025년 정식 개장했다. 지상에 여유 공간을 확보하고 지하까지 여러 층으로 공간을 나눠 프로그램을 담는다.",
+    "긴자에서 흔히 매장에 배정되는 가로의 일부를 통과·대기·전시에도 쓸 수 있게 한 기업 운영 공간이다. 옆 에르메스와 비교하면 두 기업이 각각 빛과 여유 공간으로 도시에 존재감을 남기는 방식이 보인다. 현장에서 실제로 비워진 면적과 행사가 점유한 면적을 함께 보면 보행자에게 주어지는 여유가 더 구체적으로 읽힌다.",
+    "긴자 소니 파크 공식 프로젝트 기록",
+    "https://www.ginzasonypark.com/e/about/index.html"
+  ],
+  "ueno": [
+    "미술관은 르 코르뷔지에의 본관을 별도로 해설한다. 가운데 높은 19세기 홀에서 출발해 경사로와 상층 전시실로 이어지는 동선은 중심에서 바깥으로 전개되는 미술관 구상을 보여준다.",
+    "좋은 미술관의 기능을 전시 면적만으로 평가하면 경사로와 높이 변화에 쓰이는 공간은 낭비처럼 보일 수 있다. 여기서는 그 이동이 방문객에게 방향감을 되돌려 준다. 중심 홀을 출발할 때와 상층에서 다시 내려다볼 때 자신의 위치가 어떻게 다르게 느껴지는지 확인해 보자.",
+    "국립서양미술관 본관 해설",
+    "https://www.nmwa.go.jp/en/about/building.html"
+  ]
+};
+
 const walkLink = (label,url) => '<a class="wkg" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
 const walkVideoLink = ([key,time]) => {
   const video = walkVideos[key];
@@ -617,7 +692,8 @@ const walkRoute = names => {
   return 'https://www.google.com/maps/dir/?'+params;
 };
 const walkByName = new Map(WALK.map(place=>[place.n,place]));
-function walkCard(spot) {
+function walkCard(spot, key) {
+  const analysis = walkAnalysis[key];
   const p = {...walkByName.get(spot.base), ...spot};
   const query = p.q || p.j;
   const map = '<a class="wkg" href="'+esc(gq(query,p.q?undefined:p.id))+'" target="_blank" rel="noopener noreferrer">'+PIN+' 구글 지도</a>';
@@ -627,20 +703,21 @@ function walkCard(spot) {
     (p.a?'<p class="wka">'+esc(p.a)+'</p>':'')+
     '<p>'+esc(p.why||p.w)+'</p><p class="wkt">'+(p.see?'<strong>현장에서</strong> '+esc(p.see):esc(p.tp))+'</p>'+
     (p.visit?'<p class="walk-visit">'+esc(p.visit)+'</p>':'')+
+    (analysis?'<details class="walk-extra walk-analysis"><summary>설계 의도와 오늘의 역할</summary><p><strong>설계 의도</strong> '+esc(analysis[0])+'</p><p><strong>오늘의 역할과 해석</strong> '+esc(analysis[1])+'</p>'+walkLink(analysis[2],analysis[3])+'</details>':'')+
     '<div class="walk-links">'+map+(p.official?walkLink('공식 안내',p.official):'')+(p.videos||[]).map(walkVideoLink).join('')+'</div></div></div></article>';
 }
 
 const walkHTML = '<section class="view" id="v-walk"><div class="hero home photo"><img class="ph" src="'+imgURL('img/g/w_hermes.jpg')+'" alt="메종 에르메스 긴자"><div class="hcopy"><p class="en">TOKYO ARCHITECTURE TOUR</p><h1>도쿄 건축 투어</h1><p class="d">셜록현준과 풀어봤어X의 해설을 따라, 이번 여행에서 건물을 볼 이유와 현장에서 볼 디테일을 담았습니다.</p></div></div>'+
-  '<section class="band"><div class="wrap fdl walk-guide"><div class="walk-overview"><h2>이번 여행에서 먼저 볼 곳</h2><p><strong>금요일 오전</strong> 아사쿠사 관광센터 8층에서 센소지까지 내려다보기.</p><p><strong>토요일 낮</strong> 하라카도 옥상과 오모테산도 힐즈 경사로, 네즈 미술관 대나무길과 정원.</p><p><strong>토요일 밤</strong> 게야키자카를 걸은 뒤 아자부다이 가든 플라자의 곡선 격자 보기.</p><p class="walk-source-note">주요 영상 6편은 공개 스크립트를 확인했습니다. ‘영상 참고’ 표시는 공개 영상 소개·챕터를 확인한 자료입니다. 시간은 지도 이동과 관람에 여유를 두기 위한 계획값입니다.</p></div>'+
+  '<section class="band"><div class="wrap fdl walk-guide"><div class="walk-overview"><h2>이번 여행에서 먼저 볼 곳</h2><p><strong>금요일 오전</strong> 아사쿠사 관광센터 8층에서 센소지까지 내려다보기.</p><p><strong>토요일 낮</strong> 하라카도 옥상과 오모테산도 힐즈 경사로, 네즈 미술관 대나무길과 정원.</p><p><strong>토요일 밤</strong> 게야키자카를 걸은 뒤 아자부다이 가든 플라자의 곡선 격자 보기.</p><p class="walk-source-note">주요 영상 6편은 공개 스크립트를 확인했습니다. ‘영상 참고’ 표시는 공개 영상 소개·챕터를 확인한 자료입니다. 주요 건물의 ‘설계 의도와 오늘의 역할’을 펼치면 공식 설계·운영 자료와 현장 관찰에 근거한 해석을 볼 수 있습니다.</p></div>'+
   '<nav class="walk-jump" aria-label="건축 투어 지역">'+walkAreas.map(area=>'<button type="button" data-walk-jump="'+area.id+'">'+esc(area.name)+'</button>').join('')+'</nav>'+
   walkAreas.map(area=>'<section class="walk-area" aria-labelledby="walk-'+area.id+'"><header class="walk-area-head"><h2 class="fcat" id="walk-'+area.id+'" tabindex="-1">'+esc(area.name)+'</h2><p class="walk-visit">'+esc(area.slot)+' · '+esc(area.time)+'</p><h3>'+esc(area.theme)+'</h3><p>'+esc(area.plan)+'</p>'+
     '<div class="walk-links">'+(area.day?'<a class="wkg" href="#day'+area.day+'">'+area.day+'일차 일정</a>':'')+(area.route?walkLink('구글 지도로 걷는 순서 보기',walkRoute(area.route)):'')+'</div></header>'+
-    '<div class="wk">'+area.stops.map(key=>walkCard(walkPlaces[key])).join('')+'</div>'+
+    '<div class="wk">'+area.stops.map(key=>walkCard(walkPlaces[key],key)).join('')+'</div>'+
     (area.legacy?'<details class="walk-extra"><summary>긴자에서 더 볼 건물</summary><div class="wk">'+area.legacy.map(name=>walkCard(walkByName.get(name))).join('')+'</div></details>':'')+'</section>').join('')+
   '</div></section></section>';
 
 const walkStyle = document.createElement('style');
-walkStyle.textContent = '#v-walk .walk-guide > * + * {margin-top:28px} #v-walk .walk-overview {padding:22px 24px;background:#fff;border:1px solid #e2e7e7;border-radius:12px} #v-walk .walk-overview h2 {margin:0 0 12px} #v-walk .walk-overview p {margin:6px 0;line-height:1.65} #v-walk .walk-source-note {color:#4d5d60;font-size:.85rem} #v-walk .walk-jump,#v-walk .walk-links {display:flex;flex-wrap:wrap;gap:8px} #v-walk .walk-jump button {font:inherit;font-size:.9rem;border:1px solid #cfdcdd;border-radius:999px;background:#fff;color:#234b52;cursor:pointer;padding:8px 14px} #v-walk .walk-area-head {margin:0 0 18px} #v-walk .walk-area-head h2 {margin-bottom:8px;scroll-margin-top:105px} #v-walk .walk-area-head h3 {margin:6px 0} #v-walk .walk-area-head p {margin:5px 0 10px;line-height:1.65} #v-walk .walk-visit {font-size:.84rem;color:#38585f;font-weight:700} #v-walk .walk-extra {margin-top:18px} #v-walk .walk-extra summary {cursor:pointer;margin-bottom:14px;font-weight:700} #v-walk .walk-links .wkg {margin:0;white-space:normal} #v-walk .wkb {display:block} #v-walk .wk {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));align-items:stretch}';
+walkStyle.textContent = '#v-walk .walk-guide > * + * {margin-top:28px} #v-walk .walk-overview {padding:22px 24px;background:#fff;border:1px solid #e2e7e7;border-radius:12px} #v-walk .walk-overview h2 {margin:0 0 12px} #v-walk .walk-overview p {margin:6px 0;line-height:1.65} #v-walk .walk-source-note {color:#4d5d60;font-size:.85rem} #v-walk .walk-jump,#v-walk .walk-links {display:flex;flex-wrap:wrap;gap:8px} #v-walk .walk-jump button {font:inherit;font-size:.9rem;border:1px solid #cfdcdd;border-radius:999px;background:#fff;color:#234b52;cursor:pointer;padding:8px 14px} #v-walk .walk-area-head {margin:0 0 18px} #v-walk .walk-area-head h2 {margin-bottom:8px;scroll-margin-top:105px} #v-walk .walk-area-head h3 {margin:6px 0} #v-walk .walk-area-head p {margin:5px 0 10px;line-height:1.65} #v-walk .walk-visit {font-size:.84rem;color:#38585f;font-weight:700} #v-walk .walk-extra {margin-top:18px} #v-walk .walk-extra summary {cursor:pointer;margin-bottom:14px;font-weight:700} #v-walk .walk-links .wkg {margin:0;white-space:normal} #v-walk .walk-analysis {padding:12px 14px;margin:12px 0;background:#eef4f3;border-radius:8px} #v-walk .walk-analysis p {line-height:1.7;margin:8px 0} #v-walk .walk-analysis summary {margin:0;color:#244e54} #v-walk .wkb {display:block} #v-walk .wk {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));align-items:stretch}';
 document.head.append(walkStyle);
 document.addEventListener('click', event => {
   const button = event.target.closest('[data-walk-jump]');
