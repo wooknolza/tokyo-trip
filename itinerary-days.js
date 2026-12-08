@@ -17,6 +17,29 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external}) {
       ['나리타로 이동해 인천으로', ()=>true]
     ], anchors:['츠키지 장외시장','나리타공항 도착 · 출국 준비','파라타항공 WE0504 출발']}
   };
+  const endTimes = {
+    1: {
+      '11:20':'12:30', '12:30':'14:00', '14:00':'14:45', '14:45':'15:10',
+      '15:30':'16:00', '16:00':'17:45', '18:00':'진료 종료'
+    },
+    3: {
+      '09:00':'10:00', '11:00':'11:40', '12:00':'12:30', '12:45':'13:45',
+      '14:00':'14:20', '14:30':'14:50', '15:00':'15:20', '15:30':'15:50',
+      '16:00':'16:45', '19:15':'19:45', '20:00':'20:25', '20:40':'21:15',
+      '21:25':'숙소 도착'
+    },
+    4: {'07:30':'08:30', '10:00':'10:30', '10:30':'12:05', '12:05':'15:05', '15:05':'18:00'}
+  };
+
+  function scheduleRange(stop, dayNumber) {
+    const end = endTimes[dayNumber][stop.t];
+    if (end) return stop.t + '–' + end;
+    if (stop.n === '인천국제공항 도착') return stop.t + ' 도착';
+    if (stop.n === '진료 후 시바코엔 숙소 복귀') return '진료 후–숙소 도착';
+    if (stop.n === '컨디션에 맞춰 저녁') return '진료 후–식사 종료';
+    return stop.t === '선택' ? '시간 미정' : stop.t;
+  }
+
   const modes = [['curation','큐레이션'],['timeline','시간표'],['map','지도']];
   const directions = (from,to,mode='transit')=>'https://www.google.com/maps/dir/?'+new URLSearchParams({api:'1',origin:from,destination:to,travelmode:mode});
   const transfers = {
@@ -73,25 +96,25 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external}) {
     return '<div class="day2-photos"><figure><img loading="lazy" src="'+e(photo.src)+'" alt="'+e(photo.caption)+'"><figcaption>'+e(photo.caption)+(photo.credit?' · '+(photo.source?external(photo.credit,photo.source):e(photo.credit)):'')+(photo.license?' · '+external(photo.license[0],photo.license[1]):'')+'</figcaption></figure></div>';
   }
   function card(p,i,n) {
-    return '<article class="dc2 day2-card" id="it-stop-'+n+'-'+i+'">'+figure(picture(p))+'<div class="day2-copy"><div class="day2-card-head"><time>'+e(p.t)+'</time><span class="tag">'+status(p)+'</span></div><h3>'+e(name(p))+'</h3>'+(p.j?'<p class="jp" lang="ja">'+e(p.j)+'</p>':'')+'<p>'+e(description(p))+'</p>'+facts(p)+'<button type="button" class="day2-open-detail" data-it-detail="'+i+'" aria-haspopup="dialog" aria-label="'+e(name(p))+' 상세 보기">상세 보기 →</button><footer class="day2-links">'+mapLink(p)+'</footer></div></article>';
+    return '<article class="dc2 day2-card" id="it-stop-'+n+'-'+i+'">'+figure(picture(p))+'<div class="day2-copy"><div class="day2-card-head"><time>'+e(scheduleRange(p,n))+'</time><span class="tag">'+status(p)+'</span></div><h3>'+e(name(p))+'</h3>'+(p.j?'<p class="jp" lang="ja">'+e(p.j)+'</p>':'')+'<p>'+e(description(p))+'</p>'+facts(p)+'<button type="button" class="day2-open-detail" data-it-detail="'+i+'" aria-haspopup="dialog" aria-label="'+e(name(p))+' 상세 보기">상세 보기 →</button><footer class="day2-links">'+mapLink(p)+'</footer></div></article>';
   }
   function render(day,n) {
     const plan=plans[n], stops=day.s, base='it-'+n+'-', hero=picture({n:plan.hero});
     const buckets=plan.groups.map(()=>[]);
     stops.forEach((p,i)=>buckets[plan.groups.findIndex(([,matches])=>matches(p))].push(card(p,i,n)));
     const prev=n===1?'#home':'#day'+(n-1), next=n===4?'#home':'#day'+(n+1);
-    return '<section class="view itinerary-view" id="v-day'+n+'" data-it-day="'+n+'" style="--c:var('+day.c+')"><div class="hero sub photo"><img class="ph" src="'+e(hero.src)+'" alt="'+e(hero.caption)+'"><div class="hcopy"><div class="wrap"><p class="en">'+e(day.en)+'</p><h1>'+e(day.title)+'</h1><p class="d">'+e(day.sum)+'</p></div></div></div>'+themeIntro(day,n-1)+'<div class="wrap day2-main"><div class="day2-summary">'+plan.anchors.map(k=>stops.find(p=>p.n===k)).filter(Boolean).map(p=>'<div><b>'+e(p.t)+'</b><span>'+e(name(p))+'</span></div>').join('')+'</div><div class="day2-switch" role="group" aria-label="'+n+'일차 보기">'+modes.map(([id,title],i)=>'<button type="button" data-it-mode="'+id+'" aria-controls="'+base+id+'" aria-pressed="'+(i===0)+'">'+title+'</button>').join('')+'</div>'+
+    return '<section class="view itinerary-view" id="v-day'+n+'" data-it-day="'+n+'" style="--c:var('+day.c+')"><div class="hero sub photo"><img class="ph" src="'+e(hero.src)+'" alt="'+e(hero.caption)+'"><div class="hcopy"><div class="wrap"><p class="en">'+e(day.en)+'</p><h1>'+e(day.title)+'</h1><p class="d">'+e(day.sum)+'</p></div></div></div>'+themeIntro(day,n-1)+'<div class="wrap day2-main"><div class="day2-summary">'+plan.anchors.map(k=>stops.find(p=>p.n===k)).filter(Boolean).map(p=>'<div><b>'+e(scheduleRange(p,n))+'</b><span>'+e(name(p))+'</span></div>').join('')+'</div><div class="day2-switch" role="group" aria-label="'+n+'일차 보기">'+modes.map(([id,title],i)=>'<button type="button" data-it-mode="'+id+'" aria-controls="'+base+id+'" aria-pressed="'+(i===0)+'">'+title+'</button>').join('')+'</div>'+
       '<div id="'+base+'curation">'+plan.groups.map(([title],i)=>'<section class="day2-phase"><h2>'+title+'</h2><div class="day2-cards">'+buckets[i].join('')+'</div></section>').join('')+'</div>'+
-      '<section id="'+base+'timeline" hidden><h2>'+n+'일차 시간표</h2><ol class="day2-timeline">'+stops.map((p,i)=>'<li><time>'+e(p.t)+'</time><div><button data-it-detail="'+i+'" aria-haspopup="dialog">'+e(name(p))+'</button><span>'+status(p)+'</span></div></li>').join('')+'</ol></section>'+
+      '<section id="'+base+'timeline" hidden><h2>'+n+'일차 시간표</h2><p>시작–종료 시각은 현지 시각 기준입니다. 방문과 이동 구간은 계획값이며, 진료 종료와 선택 일정은 당일 상황에 맞춥니다.</p><ol class="day2-timeline">'+stops.map((p,i)=>'<li><time>'+e(scheduleRange(p,n))+'</time><div><button data-it-detail="'+i+'" aria-haspopup="dialog">'+e(name(p))+'</button><span>'+status(p)+'</span></div></li>').join('')+'</ol></section>'+
       '<section id="'+base+'map" class="asakusa-map" hidden><h2>'+e(day.area)+' 동선</h2><div class="day2-links">'+transfers[n].map(([label,from,to,mode])=>external(label,directions(from,to,mode))).join('')+'</div><p>번호는 시간표 순서입니다. 아래 장소를 누르면 지도 위치나 길찾기를 볼 수 있습니다.</p><div class="it-map" aria-label="'+n+'일차 방문 장소 지도"></div><ol class="day2-map-stops">'+stops.map((p,i)=>{const loc=locations(p);return loc.ll?'<li><button data-it-pin="'+i+'">'+(i+1)+'. '+e(loc.label||name(p))+'</button></li>':loc.q?'<li>'+external((i+1)+'. '+name(p),'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(loc.q))+'</li>':'';}).join('')+'</ol></section>'+
       '<dialog class="day2-detail-panel" aria-labelledby="'+base+'title"><div class="day2-panel-shell"><header class="day2-panel-header"><h2 id="'+base+'title"></h2><button class="day2-panel-close" aria-label="상세 닫기">×</button></header><div class="day2-panel-content"></div></div></dialog><div class="pn"><a href="'+prev+'">← '+(n===1?'홈':(n-1)+'일차')+'</a><a class="nx" href="'+next+'">'+(n===4?'홈':(n+1)+'일차')+' →</a></div></div></section>';
   }
-  function details(p) {
+  function details(p,n) {
     const list=(label,items)=>items?.length?'<section><h3>'+label+'</h3><ul>'+items.map(t=>'<li>'+e(t)+'</li>').join('')+'</ul></section>':'';
     const body=overrides[p.n]||p.w||p.note;
     const activities=p.n==='나리타공항 도착'?['입국 심사 및 수하물 수령','열차편 확인 후 시바코엔으로 이동']:p.d;
     const tips=p.tp?.filter(t=>!t.includes('긴자까지')&&!t.includes('긴자 숙소'));
-    return '<p class="day2-panel-meta">'+e(p.t)+' · '+status(p)+'</p>'+figure(picture(p))+(body?'<p>'+e(body)+'</p>':'')+(p.story?storyHTML(p.story):'')+
+    return '<p class="day2-panel-meta">'+e(scheduleRange(p,n))+' · '+status(p)+'</p>'+figure(picture(p))+(body?'<p>'+e(body)+'</p>':'')+(p.story?storyHTML(p.story):'')+
       (p.y&&!p.y.includes('숙소에서 걸어서 15분')?'<p>'+e(p.y)+'</p>':'')+facts(p)+list('가서 할 일',activities)+list('방문 전 확인',tips)+
       '<div class="day2-links">'+mapLink(p)+(p.sources||[]).map(([label,url])=>external(label,url)).join('')+(p.n==='클리닉 방문'?external('클리닉 공식 안내','https://kichijojiclinic.com/'):'')+'</div>';
   }
@@ -125,7 +148,7 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external}) {
       if(b.dataset.itMode){const mode=b.dataset.itMode;
         section.querySelectorAll('[data-it-mode]').forEach(btn=>{const active=btn.dataset.itMode===mode;btn.setAttribute('aria-pressed',String(active));document.getElementById(btn.getAttribute('aria-controls')).hidden=!active;});
         if(mode==='map')displayMap();
-      }else if(b.dataset.itDetail!==undefined){const p=stops[Number(b.dataset.itDetail)];dialog.querySelector('h2').textContent=name(p);content.innerHTML=details(p);dialog.showModal();content.scrollTop=0;
+      }else if(b.dataset.itDetail!==undefined){const p=stops[Number(b.dataset.itDetail)];dialog.querySelector('h2').textContent=name(p);content.innerHTML=details(p,n);dialog.showModal();content.scrollTop=0;
       }else if(b.dataset.itPin!==undefined){const pin=pins.get(Number(b.dataset.itPin));if(pin){map.setView(pin.getLatLng(),15);pin.openPopup();}else{window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(locations(stops[Number(b.dataset.itPin)]).q),'_blank','noopener');}}
     });
   }
