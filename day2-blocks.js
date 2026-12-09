@@ -27,6 +27,7 @@
     '#v-day2 .d2b .d2b-tip{margin:6px 0 0;font-size:13px;color:#7a5a12}'+
     '#v-day2 .d2b .d2b-more{margin-top:8px}#v-day2 .d2b .d2b-more>summary{cursor:pointer;color:#a70024;font-weight:700;font-size:14px}'+
     '#v-day2 .d2b .d2b-more[open]>summary{margin-bottom:8px}'+
+    '#v-day2 .d2b .day2-open-detail{display:none}#v-day2 .d2b{cursor:pointer}'+
     '@media(max-width:600px){#v-day2 .day2-card.d2b{grid-template-columns:96px minmax(0,1fr)}#v-day2 .d2b .day2-photos img{width:96px;height:76px}}'+
     '</style>';
   document.head.insertAdjacentHTML('beforeend', css);
