@@ -453,7 +453,7 @@ const walkPlaces = {
     n:'GYRE', j:'ジャイル', q:'GYRE Omotesando', a:'MVRDV · 다케나카공무점 (2007)',
     why:'층을 조금씩 돌려 쌓아 생긴 바깥 공간을 테라스와 계단으로 연결했습니다. 건물에 붙은 보행로가 거리의 경험을 위층까지 이어줍니다.',
     see:'모서리에서 위를 보며 층마다 돌출되는 방향과 테라스의 폭이 어떻게 달라지는지 보세요.',
-    visit:'10:55 무렵 · 디올·루이비통과 함께 외관', official:'https://mvrdv.com/projects/105/gyre'
+    visit:'10:53 무렵 · 디올·루이비통과 함께 외관', official:'https://mvrdv.com/projects/105/gyre'
   },
   vuitton: {
     n:'루이비통 오모테산도', j:'ルイ・ヴィトン表参道', q:'Louis Vuitton Omotesando', a:'아오키 준 (2002)',
@@ -465,7 +465,7 @@ const walkPlaces = {
     base:'오모테산도 힐즈',
     why:'안도 다다오가 느티나무 가로수의 높이에 맞춰 건물 높이를 낮추고 실내 매장을 지하로 확장했습니다. 셜록현준이 설명한 대로, 거리의 경사가 실내 경사로에서 반복됩니다.',
     see:'중앙 아트리움에서 램프 한 구간을 걸어 보고, 바깥 동쪽 끝에서 옛 도준카이 아파트의 모습을 재현한 동도 확인하세요.',
-    visit:'11:12 · 하라주쿠에서 아오야마 쪽으로 이동하며',
+    visit:'11:07–11:42 · 중앙 아트리움과 램프 내부 관람',
     videos:[['sherlock','28:24']], official:'https://www.omotesandohills.com/information/about/architect.html'
   },
   dior: {
@@ -488,7 +488,7 @@ const walkPlaces = {
     n:'오모테산도 케야키 빌딩 · BOSS', j:'表参道けやきビル', q:'BOSS Store Omotesando', a:'단 노리히코 (2013)',
     why:'몸통이 잘록한 유리 입면 덕분에 옆 건물의 측면이 드러납니다. 이토 도요의 가지 구조를 정면과 측면에서 함께 읽기 좋은 위치입니다.',
     see:'옛 토즈 빌딩과 BOSS가 한 화면에 들어오는 건너편 보도에서 두 외벽을 비교해 보세요.',
-    visit:'11:30 옛 토즈 빌딩과 함께 외관', official:'https://asset.japan.travel/image/upload/v1749638073/pdf/2025_TIC/202506/Contemporary_Works_by_Well-known_Architects_In_The_Omotesando_Area.pdf'
+    visit:'11:46 옛 토즈 빌딩과 함께 외관', official:'https://asset.japan.travel/image/upload/v1749638073/pdf/2025_TIC/202506/Contemporary_Works_by_Well-known_Architects_In_The_Omotesando_Area.pdf'
   },
   one: {
     n:'원 오모테산도', j:'ONE表参道', q:'One Omotesando Tokyo', a:'구마 겐고 (2003)',
@@ -501,7 +501,7 @@ const walkPlaces = {
     n:'스파이럴', j:'スパイラル', q:'Spiral Aoyama', a:'마키 후미히코 (1985)',
     why:'전시와 공연, 카페가 들어가는 복합 문화공간을 작은 도형이 모인 외관으로 풀었습니다. 큰 로고 없이 건물 표면의 구성만으로 여러 내부 공간의 스케일을 드러냅니다.',
     see:'아오야마도리에서 원형과 계단형 윤곽, 알루미늄과 유리의 경계를 찾아보세요.',
-    visit:'11:42 원 오모테산도와 함께 외관', official:'https://www.maki-and-associates.co.jp/projects/SAC?lang=en'
+    visit:'11:55 원 오모테산도와 함께 외관', official:'https://www.maki-and-associates.co.jp/projects/SAC?lang=en'
   },
   sunny: {
     n:'써니힐스 미나미아오야마', j:'サニーヒルズ南青山', q:'SunnyHills Minami Aoyama', a:'구마 겐고 (2013)',
@@ -513,21 +513,21 @@ const walkPlaces = {
     base:'프라다 아오야마', n:'프라다 아오야마 · 맞은편 미우미우',
     why:'두 매장 모두 헤르조그 & 드 뫼롱 설계인데, 프라다는 오목·볼록·평면 유리가 섞인 격자이고 미우미우는 살짝 열린 금속 상자처럼 보입니다. 같은 설계자가 브랜드마다 거리에서 보이는 정도를 다르게 조절한 사례입니다.',
     see:'프라다는 모서리에서 유리에 비치는 풍경을 보고, 미우미우는 비스듬히 서서 들어 올린 듯한 금속 외벽 아래의 입구를 보세요.',
-    visit:'11:54 · 프라다와 미우미우 모두 외관 관람',
+    visit:'12:04 · 프라다와 미우미우 모두 외관 관람',
     videos:[['sherlock','19:28'],['sherlock','20:17']]
   },
   nezu: {
     base:'네즈 미술관',
     why:'셜록현준이 좋아한 것은 대나무와 깊은 처마를 따라 도시 밖으로 빠져나가는 듯한 진입 동선과, 건물 뒤로 내려가는 정원입니다. 이날은 외관과 대나무 진입로를 보고 정원 속 카페에 들릅니다.',
     see:'길에서 바로 입구로 자르지 말고 대나무 길을 끝까지 걸은 뒤, 정원으로 내려가며 처마와 지형이 어떻게 연결되는지 보세요.',
-    visit:'12:05–12:45 · 외관과 NEZUCAFÉ · 카페 이용도 입장권 필요 (온라인 ¥1,400 / 현장 ¥1,600)',
+    visit:'12:15–12:40 · 외관과 NEZUCAFÉ · 카페 이용도 입장권 필요 (온라인 ¥1,400 / 현장 ¥1,600)',
     videos:[['sherlock','1:07']], official:'https://www.nezu-muse.or.jp/jp/visit/cafe/'
   },
   miyashita: {
     n:'미야시타 파크', j:'渋谷区立宮下公園', q:'Miyashita Park Shibuya', a:'닛켄설계 · 다케나카공무점 (2020)',
     why:'풀어봤어X는 선로 옆 고가 공원의 성격을 유지하면서 아래에 상업시설을 쌓고 여러 입구로 옥상까지 자연스럽게 보내는 방식을 봤습니다. 캣스트리트에서 걸어 들어와 옥상으로 올라가면 거리와 공원의 높이 차이를 체험할 수 있습니다.',
     see:'길에서 한쪽 입구로 올라간 뒤 옥상 보행로를 따라 아치와 철길을 함께 보세요.',
-    visit:'13:25 · 시부야 점심 전 · 공원 08:00–23:00',
+    visit:'14:15 · 시부야 점심 후 · 공원 08:00–23:00',
     videos:[['shibuya','1:26']], official:'https://www.seibu-la.co.jp/park/miyashita-park/about/'
   },
   hachiko: {
@@ -641,7 +641,7 @@ const walkAreas = [
     route:['Asakusa Culture Tourist Information Center','Senso-ji Main Hall Asakusa']
   },
   {
-    id:'omotesando', name:'하라주쿠 · 오모테산도 · 아오야마', day:3, slot:'12/12 토 · 오전~낮', time:'10:35–12:45',
+    id:'omotesando', name:'하라주쿠 · 오모테산도 · 아오야마', day:3, slot:'12/12 토 · 오전~낮', time:'10:39–12:40',
     theme:'외벽과 가로수가 만드는 거리',
     plan:'메이지 신궁과 다케시타도리를 거친 뒤 하라주쿠 사거리에서 하라카도 외관과 오모카도 옥상을 봅니다. 아오야마 방향으로 올라가며 GYRE·디올·루이비통, 옛 토즈·BOSS, 원 오모테산도·스파이럴, 프라다·미우미우를 차례로 비교합니다. 명품 매장은 외관 관람으로 잡았고, 써니힐스는 시간 여유가 있을 때 골목으로 들르는 선택 코스입니다.',
     stops:['omokado','harakado','gyre','dior','vuitton','hills','tods','boss','one','spiral','prada','nezu','sunny'],
@@ -650,7 +650,7 @@ const walkAreas = [
   {
     id:'shibuya', name:'시부야', day:3, slot:'12/12 토 · 오후', time:'13:05–15:25',
     theme:'옥상 공원에서 스크램블 교차로까지',
-    plan:'네즈 미술관에서 아오야마 골목과 캣스트리트 남쪽 구간을 지나 미야시타 파크에 도착하고, 점심 뒤 하치코 출구와 스크램블 스퀘어 동관 17층에서 교차로를 지상과 위에서 비교해 보세요.',
+    plan:'네즈 미술관에서 아오야마 골목과 캣스트리트 남쪽 구간을 지나 먼저 점심을 먹고, 미야시타 파크와 하치코 출구와 스크램블 스퀘어 동관 17층에서 교차로를 지상과 위에서 비교해 보세요.',
     stops:['miyashita','hachiko','station'], route:['Miyashita Park Shibuya','JR Shibuya Station Hachiko Exit','5 CROSSTIES COFFEE Shibuya Scramble Square']
   },
   {

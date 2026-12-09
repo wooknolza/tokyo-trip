@@ -40,3 +40,13 @@
   #v-day3 .day3-stop:not(.day3-no-photo){grid-template-columns:96px minmax(0,1fr)}
   #v-day3 .day3-stop .day2-photos img{width:96px;height:76px}
 }
+
+#v-day3 .day3-stop.day3-photo-set{grid-template-columns:minmax(0,1fr)}
+#v-day3 .day3-gallery{display:grid;gap:10px}
+#v-day3 .day3-gallery-compact{grid-template-columns:repeat(auto-fit,minmax(min(80px,100%),1fr));gap:8px}
+#v-day3 .day3-gallery figure{margin:0;min-width:0}
+#v-day3 .day3-gallery img{display:block;width:100%;border-radius:8px}
+#v-day3 .day3-gallery-compact img{aspect-ratio:1/1.12;object-fit:contain;background:#f1f4f5}
+#v-day3 .day3-gallery figcaption{display:block;margin:4px 0 0;font-size:12px;line-height:1.4}
+#v-day3 .day2-panel-content .day3-gallery img{max-height:350px;object-fit:contain;background:#f1f4f5}
+#v-day3 .day2-panel-content .day3-gallery{gap:18px}

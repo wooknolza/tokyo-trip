@@ -8,7 +8,7 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external, re
       ['여유가 있을 때 들를 곳', ()=>true]
     ], anchors:['나리타공항 도착','긴자식스 · 점심과 실내 쇼핑','클리닉 방문']},
     3: {hero:'메이지 신궁', groups:[
-      ['오전 · 메이지 신궁과 다케시타도리', p=>p.t<'10:35'],
+      ['오전 · 메이지 신궁과 다케시타도리', p=>p.t<'10:39'],
       ['오모테산도 큰길을 걸어 아오야마로', p=>p.t<'13:00'],
       ['캣스트리트에서 시부야로', p=>p.t<'16:00'],
       ['아자부다이의 오후와 롯폰기의 밤', ()=>true]
@@ -47,8 +47,8 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external, re
       ['하라주쿠 → 오모테산도 힐즈','Tokyu Plaza Omotesando Omokado','Omotesando Hills','walking',['GYRE Omotesando','Dior Omotesando','Louis Vuitton Omotesando']],
       ['오모테산도 힐즈 → 오모테산도역','Omotesando Hills','One Omotesando Tokyo','walking',['Bottega Veneta Omotesando','BOSS Store Omotesando']],
       ['오모테산도역 → 네즈 미술관','One Omotesando Tokyo','Nezu Museum','walking',['Spiral Aoyama','Prada Aoyama']],
-      ['네즈 미술관 → 미야시타 파크','Nezu Museum','Miyashita Park Shibuya','walking',['35.66482,139.70405']],
-      ['나기 → 하치코 출구 → 17층 카페','とんかつ梛 渋谷区宇田川町41-26','5 CROSSTIES COFFEE Shibuya Scramble Square','walking',['JR Shibuya Station Hachiko Exit']],
+      ['네즈 미술관 → 캣스트리트 → 점심','Nezu Museum','とんかつ梛 渋谷区宇田川町41-26','walking',['35.66482,139.70405']],
+      ['점심 → 미야시타 파크 → 하치코 → 17층 카페','とんかつ梛 渋谷区宇田川町41-26','5 CROSSTIES COFFEE Shibuya Scramble Square','walking',['Miyashita Park Shibuya','JR Shibuya Station Hachiko Exit']],
       ['시부야 → 가미야초 5번 출구','Shibuya Station','Kamiyacho Station'],
       ['아자부다이 → 롯폰기 힐즈','Azabudai Hills Central Green','Roppongi Keyakizaka Street','walking',['Roppongi Hills 66 Plaza','Mohri Garden']],
       ['롯폰기 → 시바코엔 숙소','Roppongi Hills','Shibakoen Station']
@@ -90,8 +90,14 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external, re
     return plan?'<dl class="day2-facts"><div><dt>계획상 체류</dt><dd>'+e(plan[0])+'</dd></div><div><dt>다음 이동</dt><dd>'+e(plan[1])+'</dd></div></dl>':'';
   }
   const picture=p=>ITINERARY_PHOTOS[p.n] || (p.photoPath ? {src:p.photoPath,caption:p.n} : null);
-  function figure(photo) {
+  function gallery(photos,compact) {
+    const images=photos.map(p=>'<figure><img loading="lazy" src="'+e(p.src)+'" alt="'+e(p.caption)+' 외관"><figcaption>'+
+      e(p.caption)+(compact?'':' · '+external(p.credit,p.source)+' · '+external(p.license[0],p.license[1]))+'</figcaption></figure>');
+    return '<div class="day3-gallery'+(compact?' day3-gallery-compact':'')+'">'+images.join('')+'</div>';
+  }
+  function figure(photo,compact=false) {
     if(!photo)return '';
+    if(Array.isArray(photo))return gallery(photo,compact);
     return '<div class="day2-photos"><figure><img loading="lazy" src="'+e(photo.src)+'" alt="'+e(photo.caption)+'"><figcaption>'+e(photo.caption)+(photo.credit?' · '+(photo.source?external(photo.credit,photo.source):e(photo.credit)):'')+(photo.license?' · '+external(photo.license[0],photo.license[1]):'')+'</figcaption></figure></div>';
   }
   function timelineFacts(p,n,i) {
@@ -118,7 +124,7 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external, re
       '<h3>구간별 이동 안내</h3><ol class="day2-map-stops">'+rows+'</ol>';
   }
   function card(p,i,n) {
-    if(n===3) return '<article class="dc2 day2-card day3-stop'+(picture(p)?'':' day3-no-photo')+'" id="it-stop-'+n+'-'+i+'" data-it-stop="'+i+'" tabindex="-1">'+figure(picture(p))+'<div class="day2-copy"><div class="day2-card-head"><h3>'+e(name(p))+'</h3></div><p class="day3-sub" lang="ja">'+e(p.j)+'</p><p class="day3-time"><time>'+e(scheduleRange(p,n))+'</time> · '+status(p)+'</p><p>'+e(description(p))+'</p><button type="button" class="day2-open-detail" data-it-detail="'+i+'" aria-haspopup="dialog" aria-label="'+e(name(p))+' 상세 보기">상세 보기 →</button></div></article>';
+    if(n===3) return '<article class="dc2 day2-card day3-stop'+(Array.isArray(picture(p))?' day3-photo-set':(picture(p)?'':' day3-no-photo'))+'" id="it-stop-'+n+'-'+i+'" data-it-stop="'+i+'" tabindex="-1">'+figure(picture(p),true)+'<div class="day2-copy"><div class="day2-card-head"><h3>'+e(name(p))+'</h3></div><p class="day3-sub" lang="ja">'+e(p.j)+'</p><p class="day3-time"><time>'+e(scheduleRange(p,n))+'</time> · '+status(p)+'</p><p>'+e(description(p))+'</p><button type="button" class="day2-open-detail" data-it-detail="'+i+'" aria-haspopup="dialog" aria-label="'+e(name(p))+' 상세 보기">상세 보기 →</button></div></article>';
     return '<article class="dc2 day2-card" id="it-stop-'+n+'-'+i+'" data-it-stop="'+i+'" tabindex="-1">'+figure(picture(p))+'<div class="day2-copy"><div class="day2-card-head"><time>'+e(scheduleRange(p,n))+'</time><span class="tag">'+status(p)+'</span></div><h3>'+e(name(p))+'</h3>'+(p.j?'<p class="jp" lang="ja">'+e(p.j)+'</p>':'')+'<p>'+e(description(p))+'</p>'+'<button type="button" class="day2-open-detail" data-it-detail="'+i+'" aria-haspopup="dialog" aria-label="'+e(name(p))+' 상세 보기">상세 보기 →</button>'+facts(p)+'<footer class="day2-links">'+mapLink(p)+'</footer></div></article>';
   }
   function render(day,n) {

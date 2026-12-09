@@ -1,4 +1,58 @@
 const ITINERARY_PHOTOS = {
+  "GYRE · 디올 · 루이비통 외관": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/GYRE_Omotesando_-_panoramio.jpg/960px-GYRE_Omotesando_-_panoramio.jpg",
+      "caption": "GYRE",
+      "credit": "kcomiida",
+      "source": "https://commons.wikimedia.org/wiki/File:GYRE_Omotesando_-_panoramio.jpg",
+      "license": [
+        "CC BY-SA 3.0",
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ]
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Christian_Dior_Omotesando_Tokyo_2016.jpg/500px-Christian_Dior_Omotesando_Tokyo_2016.jpg",
+      "caption": "디올",
+      "credit": "Kakidai",
+      "source": "https://commons.wikimedia.org/wiki/File:Christian_Dior_Omotesando_Tokyo_2016.jpg",
+      "license": [
+        "CC BY-SA 4.0",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ]
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Louis_Vuitton_Store_in_Omotesando.jpg/960px-Louis_Vuitton_Store_in_Omotesando.jpg",
+      "caption": "루이비통",
+      "credit": "Chris 73 / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Louis_Vuitton_Store_in_Omotesando.jpg",
+      "license": [
+        "CC BY-SA 3.0",
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ]
+    }
+  ],
+  "원 오모테산도 · 스파이럴 외관": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/One_Omotesando.jpg/500px-One_Omotesando.jpg",
+      "caption": "원 오모테산도",
+      "credit": "Wiiii",
+      "source": "https://commons.wikimedia.org/wiki/File:One_Omotesando.jpg",
+      "license": [
+        "CC BY-SA 3.0",
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ]
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Spiral_Building.jpg/500px-Spiral_Building.jpg",
+      "caption": "스파이럴",
+      "credit": "Wiiii",
+      "source": "https://commons.wikimedia.org/wiki/File:Spiral_Building.jpg",
+      "license": [
+        "CC BY-SA 3.0",
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ]
+    }
+  ],
   "하라주쿠 · 오모카도와 하라카도": {
     "src": "img/omokado.jpg",
     "caption": "오모카도 거울 입구",
