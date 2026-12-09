@@ -108,8 +108,7 @@
       const from = i === 0 ? START.n : short(stops[i-1].n);
       const tags = p.tags.map(t => '<span class="gz-tag" style="background:'+(tagColor[t]||'#475569')+'">'+esc(t)+'</span>').join('');
       const sub = p.kind === 'a' && p.a ? '<div class="gz-j">'+esc(p.j)+' · 설계 '+esc(p.a)+'</div>' : '<div class="gz-j">'+esc(p.j)+'</div>';
-      const links = (p.d ? '<button type="button" class="day2-open-detail" data-gz-detail="'+i+'" aria-haspopup="dialog">상세 보기 <span aria-hidden="true">→</span></button>' : '')+
-        (p.url ? '<a href="'+esc(p.url)+'" target="_blank" rel="noopener">공식 안내 ↗</a>' : '')+
+      const links = (p.url ? '<a href="'+esc(p.url)+'" target="_blank" rel="noopener">공식 안내 ↗</a>' : '')+
         (p.id && p.kind === 's' || p.id && p.url ? '<a href="'+esc(gmap(p))+'" target="_blank" rel="noopener">구글 지도 ↗</a>' : '');
       return '<li class="gz-hop">'+esc(from)+' → 도보 약 '+leg.min+'분 (약 '+leg.m+'m)</li>'+
         '<li class="gz-item'+(p.img?' gz-photo':'')+'" data-gz="'+i+'" tabindex="0" style="--gz:'+p.c+'">'+
@@ -128,7 +127,7 @@
     }
 
     box.innerHTML = '<h2>오후 · 긴자 걷는 순서 (건축 + 쇼핑)</h2>'+
-      '<p>아사쿠사에서 긴자선을 타면 약 17분 만에 긴자역입니다. 긴자의 건축물과 쇼핑할 곳을 한 줄로 이어 걷는 순서대로 섞어 두었으니, 당일에 가고 싶은 곳만 고르세요. 시간은 정하지 않았고, 건너뛰어도 길이 이어집니다. 건축물만 보면 "건축" 표시가 있는 곳을 이어 가면 됩니다. 전체 약 '+(Math.round(total/100)/10)+'km이고 도보 시간은 직선거리로 계산한 대략치입니다.</p>'+
+      '<p>아사쿠사에서 긴자선을 타면 약 17분 만에 긴자역입니다. 긴자의 건축물과 쇼핑할 곳을 한 줄로 이어 걷는 순서대로 섞어 두었으니, 당일에 가고 싶은 곳만 고르세요. 시간은 정하지 않았고, 건너뛰어도 길이 이어집니다. 카드를 누르면 상세 설명이 열립니다. 건축물만 보면 "건축" 표시가 있는 곳을 이어 가면 됩니다. 전체 약 '+(Math.round(total/100)/10)+'km이고 도보 시간은 직선거리로 계산한 대략치입니다.</p>'+
       '<p><b>시간 주의:</b> 대부분 19~21시에 닫습니다. 와코·규쿄도는 19시, 나쓰노는 19시 30분에 닫으니 앞쪽 순서에서 들르세요. 돈키호테만 24시간입니다. 영업시간은 구글 지도 기준이라 당일에 한 번 더 확인하세요.</p>'+
       '<div class="gz-legend"><span><i style="background:'+GOLD+'"></i>건축물</span><span><i style="background:'+TEAL+'"></i>쇼핑</span></div>'+
       '<div class="day2-links">'+seg.join('')+'</div>'+
@@ -167,15 +166,21 @@
         '<section><h3>어떤 곳인가요?</h3><p>'+esc(d[0])+'</p></section>'+
         '<section><h3>'+(p.kind==='a'?'건물은 어떤 모양인가요?':'가서 뭘 보면 좋나요?')+'</h3><p>'+esc(d[1])+'</p></section>'+
         '<section><h3>'+(p.kind==='a'?'가서 뭘 보면 좋나요?':'알아두면 좋아요')+'</h3><p>'+esc(d[2])+'</p></section>'+
+        (p.kind==='a'&&window.ARCH_HTML_OR_NOTE?window.ARCH_HTML_OR_NOTE(p.det==='긴자 식스'?'긴자 식스':p.n):'')+
         '<section><h3>방문 정보</h3><dl class="day2-facts">'+(p.a?'<div><dt>설계</dt><dd>'+esc(p.a)+'</dd></div>':'')+(p.h?'<div><dt>금요일 영업</dt><dd>'+esc(p.h)+'</dd></div>':'')+'<div><dt>다음 이동</dt><dd>'+esc(hop)+'</dd></div></dl></section>'+
         '<div class="day2-links">'+(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">공식 안내 ↗</a>':'')+'<a href="'+esc(gmap(p))+'" target="_blank" rel="noopener">구글 지도 ↗</a></div>';
       panel.showModal(); panel.querySelector('.day2-panel-content').scrollTop = 0;
     }
+    // Clicking a card opens its detail panel and moves the map to its pin.
     box.addEventListener('click', e => {
-      const b = e.target.closest('[data-gz-detail]');
-      if (b) { e.stopPropagation(); openPanel(Number(b.dataset.gzDetail)); return; }
       const c = e.target.closest('.gz-item'); if (!c || e.target.closest('a')) return;
-      on(Number(c.dataset.gz), true);
+      e.stopPropagation();
+      const i = Number(c.dataset.gz);
+      on(i, true); openPanel(i);
+    });
+    box.addEventListener('keydown', e => {
+      const c = e.target.closest && e.target.closest('.gz-item');
+      if (c && e.target === c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.click(); }
     });
     window.addEventListener('scroll', () => {
       if (!map || !section.classList.contains('on')) return;
