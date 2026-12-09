@@ -61,7 +61,11 @@
       const head = copy.querySelector('.day2-card-head');
       const rest = [...copy.children].filter(el => el !== h3 && el !== sub && el !== t && el !== desc && el !== why &&
         el !== head && !el.classList.contains('jp'));
-      rest.forEach(el => more.append(el));
+      const openBtn = rest.find(el => el.classList && el.classList.contains('day2-open-detail'));
+      const extras = rest.filter(el => el !== openBtn && !el.matches('dl.day2-facts'));
+      rest.filter(el => el.matches('dl.day2-facts')).forEach(el => el.remove());
+      extras.forEach(el => more.append(el));
+      more.querySelector('summary').textContent = '메뉴·평점·링크';
 
       // The map script prepends the number badge into .day2-card-head later, so the title lives there.
       head.replaceChildren(h3);
@@ -72,7 +76,8 @@
       if (why) (desc || t).after(why);
       if (jp) jp.remove();
       more.addEventListener('click', e => { if (!e.target.closest('a,button')) e.stopPropagation(); });
-      copy.append(more);
+      if (openBtn) copy.append(openBtn);
+      if (more.children.length > 1) copy.append(more);
       card.classList.add('d2b');
     });
   });
