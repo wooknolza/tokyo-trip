@@ -318,8 +318,8 @@ footer{background:var(--card);color:var(--soft);font-size:14px;text-align:center
 .d2c-left details .day2-map-stops{columns:1}
 .d2c-grid summary{cursor:pointer;font-weight:700}
 .d2c-left select{width:100%;margin-bottom:.3rem}
-.d2c-grid .d2c-left .leaflet-container{height:clamp(260px,58vh,690px);min-height:0}
-@media(max-width:900px){.d2c-grid .d2c-left .leaflet-container{height:clamp(155px,28dvh,300px)}.d2c-left details[open]{max-height:14dvh}.d2c-right .day2-card{scroll-margin-top:calc(112px + 35vh)}}
+.d2c-left :is(#day2-route-map, .it-map){height:clamp(260px,58vh,690px);min-height:0}
+@media(max-width:900px){.d2c-left :is(#day2-route-map, .it-map){height:clamp(155px,28dvh,300px)}.d2c-left details[open]{max-height:14dvh}.d2c-right .day2-card{scroll-margin-top:calc(112px + 35vh)}}
 
 .day2-switch[hidden]{display:none!important}
 .d2c-left details[open] .day2-routes{display:flex}
