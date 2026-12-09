@@ -56,6 +56,9 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external}) {
     '인천국제공항 도착':{q:'Incheon International Airport'}
   };
   const locations=p=>extraPlaces[p.n] || p;
+  const pinNumber=new Map();
+  days.forEach(day=>day.s.filter(p=>locations(p).ll).forEach((p,i)=>pinNumber.set(p,i+1)));
+  const mapLabel=p=>(pinNumber.has(p)?pinNumber.get(p)+' · ':'')+(locations(p).label||name(p));
   const mapLink=p=>{const loc=locations(p);return loc.q ? external(loc.label||'구글 지도','https://www.google.com/maps/search/?'+new URLSearchParams({api:'1',query:loc.q,...(p.id?{query_place_id:p.id}:{})})) : '';};
   const name=p=>p.n==='호텔 복귀'?'시바코엔 숙소 복귀':p.n;
   const status=p=>p.optional||p.n==='츠키지 장외시장'?'선택 방문':p.tags?.includes('예약 완료')?'예약 완료':p.tags?.includes('예약 미완료')?'예약 미완료':p.air||p.n.includes('WE0504')?'항공 일정':'예정';
@@ -94,18 +97,41 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external}) {
     if(!photo)return '';
     return '<div class="day2-photos"><figure><img loading="lazy" src="'+e(photo.src)+'" alt="'+e(photo.caption)+'"><figcaption>'+e(photo.caption)+(photo.credit?' · '+(photo.source?external(photo.credit,photo.source):e(photo.credit)):'')+(photo.license?' · '+external(photo.license[0],photo.license[1]):'')+'</figcaption></figure></div>';
   }
+  function timelineFacts(p,n,i) {
+    const range=scheduleRange(p,n).match(/^(\d\d):(\d\d)–(\d\d):(\d\d)$/);
+    const minutes=range && (Number(range[3])-Number(range[1]))*60+Number(range[4])-Number(range[2]);
+    const next=days[n-1].s[i+1];
+    const nextText=visitPlans[p.n]?.[1] || (next?'다음 일정 · '+name(next):'이날 일정 마무리');
+    return '<dl><div><dt>예상 소요</dt><dd>'+e(minutes>0?'약 '+minutes+'분':visitPlans[p.n]?.[0]||'현장에서 조정')+'</dd></div><div><dt>다음 이동</dt><dd>'+e(nextText)+'</dd></div></dl>';
+  }
+  function mapView(day,n) {
+    const stops=day.s;
+    const options=stops.map((p,i)=>locations(p).q||locations(p).ll
+      ? '<option value="'+i+'">'+e(mapLabel(p))+'</option>' : '').join('');
+    const rows=stops.map((p,i)=>{
+      const loc=locations(p);
+      if(!loc.ll&&!loc.q)return '';
+      const title=loc.ll?'<button data-it-pin="'+i+'">'+e(mapLabel(p))+'</button>':mapLink(p);
+      return '<li>'+title+(loc.ll?'':' · '+e(name(p)))+'<p>'+e(scheduleRange(p,n))+(visitPlans[p.n]?' · '+e(visitPlans[p.n][1]):'')+'</p></li>';
+    }).join('');
+    return '<h2>'+e(day.area)+' 동선</h2><div class="day2-links day2-routes">'+
+      transfers[n].map(([label,from,to,mode])=>external(label,directions(from,to,mode))).join('')+
+      '</div><label class="day2-map-label" for="it-location-'+n+'">지도에 표시할 장소</label><select id="it-location-'+n+'" data-it-location><option value="">전체 보기</option>'+options+
+      '</select><div class="it-map" aria-label="'+n+'일차 방문 장소 지도"></div><p class="day2-map-caption">번호를 누르면 해당 장소가 열립니다. 이동 구간의 길찾기는 위 링크에서 확인하세요.</p><p data-it-selection aria-live="polite"></p>'+
+      '<h3>구간별 이동 안내</h3><ol class="day2-map-stops">'+rows+'</ol>';
+  }
   function card(p,i,n) {
-    return '<article class="dc2 day2-card" id="it-stop-'+n+'-'+i+'">'+figure(picture(p))+'<div class="day2-copy"><div class="day2-card-head"><time>'+e(scheduleRange(p,n))+'</time><span class="tag">'+status(p)+'</span></div><h3>'+e(name(p))+'</h3>'+(p.j?'<p class="jp" lang="ja">'+e(p.j)+'</p>':'')+'<p>'+e(description(p))+'</p>'+facts(p)+'<button type="button" class="day2-open-detail" data-it-detail="'+i+'" aria-haspopup="dialog" aria-label="'+e(name(p))+' 상세 보기">상세 보기 →</button><footer class="day2-links">'+mapLink(p)+'</footer></div></article>';
+    return '<article class="dc2 day2-card" id="it-stop-'+n+'-'+i+'" data-it-stop="'+i+'" tabindex="-1">'+figure(picture(p))+'<div class="day2-copy"><div class="day2-card-head"><time>'+e(scheduleRange(p,n))+'</time><span class="tag">'+status(p)+'</span></div><h3>'+e(name(p))+'</h3>'+(p.j?'<p class="jp" lang="ja">'+e(p.j)+'</p>':'')+'<p>'+e(description(p))+'</p>'+'<button type="button" class="day2-open-detail" data-it-detail="'+i+'" aria-haspopup="dialog" aria-label="'+e(name(p))+' 상세 보기">상세 보기 →</button>'+facts(p)+'<footer class="day2-links">'+mapLink(p)+'</footer></div></article>';
   }
   function render(day,n) {
     const plan=plans[n], stops=day.s, base='it-'+n+'-', hero=picture({n:plan.hero});
     const buckets=plan.groups.map(()=>[]);
     stops.forEach((p,i)=>buckets[plan.groups.findIndex(([,matches])=>matches(p))].push(card(p,i,n)));
     const prev=n===1?'#home':'#day'+(n-1), next=n===4?'#home':'#day'+(n+1);
-    return '<section class="view itinerary-view" id="v-day'+n+'" data-it-day="'+n+'" style="--c:var('+day.c+')"><div class="hero sub photo"><img class="ph" src="'+e(hero.src)+'" alt="'+e(hero.caption)+'"><div class="hcopy"><div class="wrap"><p class="en">'+e(day.en)+'</p><h1>'+e(day.title)+'</h1><p class="d">'+e(day.sum)+'</p></div></div></div>'+themeIntro(day,n-1)+'<div class="wrap day2-main"><div class="day2-summary">'+plan.anchors.map(k=>stops.find(p=>p.n===k)).filter(Boolean).map(p=>'<div><b>'+e(scheduleRange(p,n))+'</b><span>'+e(name(p))+'</span></div>').join('')+'</div><div class="day2-switch" role="group" aria-label="'+n+'일차 보기">'+modes.map(([id,title],i)=>'<button type="button" data-it-mode="'+id+'" aria-controls="'+base+id+'" aria-pressed="'+(i===0)+'">'+title+'</button>').join('')+'</div>'+
-      '<div id="'+base+'curation">'+plan.groups.map(([title],i)=>'<section class="day2-phase"><h2>'+title+'</h2><div class="day2-cards">'+buckets[i].join('')+'</div></section>').join('')+'</div>'+
-      '<section id="'+base+'timeline" hidden><h2>'+n+'일차 시간표</h2><p>시작–종료 시각은 현지 시각 기준입니다. 방문과 이동 구간은 계획값이며, 진료 종료와 선택 일정은 당일 상황에 맞춥니다.</p><ol class="day2-timeline">'+stops.map((p,i)=>'<li><time>'+e(scheduleRange(p,n))+'</time><div><button data-it-detail="'+i+'" aria-haspopup="dialog">'+e(name(p))+'</button><span>'+status(p)+'</span></div></li>').join('')+'</ol></section>'+
-      '<section id="'+base+'map" class="asakusa-map" hidden><h2>'+e(day.area)+' 동선</h2><div class="day2-links">'+transfers[n].map(([label,from,to,mode])=>external(label,directions(from,to,mode))).join('')+'</div><p>번호는 시간표 순서입니다. 아래 장소를 누르면 지도 위치나 길찾기를 볼 수 있습니다.</p><div class="it-map" aria-label="'+n+'일차 방문 장소 지도"></div><ol class="day2-map-stops">'+stops.map((p,i)=>{const loc=locations(p);return loc.ll?'<li><button data-it-pin="'+i+'">'+(i+1)+'. '+e(loc.label||name(p))+'</button></li>':loc.q?'<li>'+external((i+1)+'. '+name(p),'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(loc.q))+'</li>':'';}).join('')+'</ol></section>'+
+    return '<section class="view itinerary-view" id="v-day'+n+'" data-it-day="'+n+'" style="--c:var('+day.c+')"><div class="hero sub photo day2-hero"><img class="ph" src="'+e(hero.src)+'" alt="'+e(hero.caption)+'"><div class="hcopy"><div class="wrap"><p class="en">'+e(day.en)+'</p><h1>'+e(day.title)+'</h1><p class="d">'+e(day.sum)+'</p></div></div></div>'+themeIntro(day,n-1)+'<div class="wrap day2-main"><div class="day2-summary">'+plan.anchors.map(k=>stops.find(p=>p.n===k)).filter(Boolean).map(p=>'<div><b>'+e(scheduleRange(p,n))+'</b><span>'+e(name(p))+'</span></div>').join('')+'</div><div class="day2-switch" role="group" aria-label="'+n+'일차 보기">'+modes.map(([id,title],i)=>'<button type="button" data-it-mode="'+id+'" aria-controls="'+base+id+'" aria-pressed="'+(i===0)+'">'+title+'</button>').join('')+'</div>'+
+      '<div id="'+base+'curation">'+plan.groups.map(([title],i)=>!buckets[i].length?'':'<section class="day2-phase"><h2>'+title+'</h2><div class="day2-cards">'+buckets[i].join('')+'</div></section>').join('')+'</div>'+
+      '<section id="'+base+'timeline" class="it-timeline" hidden><h2>'+n+'일차 시간표</h2><p>장소를 누르면 큐레이션의 해당 카드로 이동합니다. 체류와 이동시간은 계획 기준입니다.</p><ol class="day2-timeline">'+stops.map((p,i)=>'<li><time>'+e(scheduleRange(p,n))+'</time><div><button type="button" data-it-card="'+i+'">'+e(name(p))+'</button><span>'+status(p)+'</span></div>'+timelineFacts(p,n,i)+'</li>').join('')+'</ol></section>'+
+      '<section id="'+base+'map" class="asakusa-map" hidden>'+mapView(day,n)+'</section>'+
       '<dialog class="day2-detail-panel" aria-labelledby="'+base+'title"><div class="day2-panel-shell"><header class="day2-panel-header"><h2 id="'+base+'title"></h2><button class="day2-panel-close" aria-label="상세 닫기">×</button></header><div class="day2-panel-content"></div></div></dialog><div class="pn"><a href="'+prev+'">← '+(n===1?'홈':(n-1)+'일차')+'</a><a class="nx" href="'+next+'">'+(n===4?'홈':(n+1)+'일차')+' →</a></div></div></section>';
   }
   function details(p,n) {
@@ -121,20 +147,32 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external}) {
     const n=Number(section.dataset.itDay),stops=days[n-1].s;
     const dialog=section.querySelector('dialog'),content=dialog.querySelector('.day2-panel-content');
     let map;
-    const pins=new Map();
+    const pins=new Map(),bounds=[];
+    const select=section.querySelector('[data-it-location]'),selection=section.querySelector('[data-it-selection]');
+    function choosePlace(value) {
+      select.value=value;
+      selection.innerHTML=value===''?'':mapLink(stops[Number(value)]);
+      if(!map)return;
+      if(value===''){map.closePopup();if(bounds.length)map.fitBounds(bounds,{padding:[24,24],maxZoom:16});return;}
+      const marker=pins.get(Number(value));
+      if(marker){map.setView(marker.getLatLng(),16);marker.openPopup();}else map.closePopup();
+    }
+    select.addEventListener('change',()=>choosePlace(select.value));
     function displayMap() {
       const el=section.querySelector('.it-map');
       if(!window.L){el.textContent='구글 지도 링크에서 이동 경로를 확인하세요.';return;}
       if(map){map.invalidateSize();return;}
-      map=window.L.map(el,{scrollWheelZoom:false});
+      map=window.L.map(el,{scrollWheelZoom:true});
       window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-      const bounds=[];
+
       stops.forEach((p,i)=>{const loc=locations(p);if(!loc.ll)return;
-        const icon=window.L.divIcon({className:'day2-route-pin',html:String(i+1),iconSize:[26,26],iconAnchor:[13,13]});
-        const marker=window.L.marker(loc.ll,{icon,title:loc.label||name(p)}).addTo(map).bindPopup(e(loc.label||name(p))+'<br>'+mapLink(p));
+        const icon=window.L.divIcon({className:'day2-route-pin',html:String(pinNumber.get(p)),iconSize:[26,26],iconAnchor:[13,13]});
+        const marker=window.L.marker(loc.ll,{icon,title:mapLabel(p),alt:mapLabel(p),itineraryIndex:i}).addTo(map).bindPopup('<strong>'+e(mapLabel(p))+'</strong><br>'+e(scheduleRange(p,n))+'<br>'+mapLink(p));
+        marker.on('click',()=>{select.value=String(i);selection.innerHTML=mapLink(p);});
         pins.set(i,marker);bounds.push(loc.ll);
       });
       if(bounds.length)map.fitBounds(bounds,{padding:[24,24],maxZoom:16});
+      section.dispatchEvent(new CustomEvent('itinerary-map-ready',{detail:map}));
     }
     section.addEventListener('click',event=>{
       const b=event.target.closest('button');
@@ -147,8 +185,11 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external}) {
       if(b.dataset.itMode){const mode=b.dataset.itMode;
         section.querySelectorAll('[data-it-mode]').forEach(btn=>{const active=btn.dataset.itMode===mode;btn.setAttribute('aria-pressed',String(active));document.getElementById(btn.getAttribute('aria-controls')).hidden=!active;});
         if(mode==='map')displayMap();
+      }else if(b.dataset.itCard!==undefined){
+        section.querySelector('[data-it-mode="curation"]').click();
+        document.getElementById('it-stop-'+n+'-'+b.dataset.itCard).focus();
       }else if(b.dataset.itDetail!==undefined){const p=stops[Number(b.dataset.itDetail)];dialog.querySelector('h2').textContent=name(p);content.innerHTML=details(p,n);dialog.showModal();content.scrollTop=0;
-      }else if(b.dataset.itPin!==undefined){const pin=pins.get(Number(b.dataset.itPin));if(pin){map.setView(pin.getLatLng(),15);pin.openPopup();}else{window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(locations(stops[Number(b.dataset.itPin)]).q),'_blank','noopener');}}
+      }else if(b.dataset.itPin!==undefined){choosePlace(b.dataset.itPin);select.focus({preventScroll:true});}
     });
   }
   return {render,init};

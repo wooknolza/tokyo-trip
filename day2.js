@@ -245,51 +245,12 @@ const DAY2_DETAILS = {
       ]
     ],
     "end": "13:55",
-    "transfer": "아사히 본사 → 옆 아넥스 · 도보 약 2–3분. 다이너를 생략하면 바로 오후 자유시간입니다.",
+    "transfer": "스카이룸에서 나온 뒤 자유시간. 옆 아넥스의 비어 다이너는 원하면 외관만 보고 지나갑니다.",
     "about": "아사히 본사 22층의 전망 라운지입니다. 창가에서 스미다강과 아사쿠사 쪽을 내려다볼 수 있습니다.",
     "visit": "생맥주 한 잔이나 커피·무알코올 음료를 마시며 앉아서 쉬는 구간입니다.",
     "context": {
       "title": "스카이룸은 어디로 들어가나요?",
       "text": "금빛 아사히 본사 건물에서 엘리베이터를 타고 22층으로 갑니다. 전망을 보면서 잠시 쉬는 라운지여서, 맥주를 마시지 않아도 커피나 무알코올 음료로 쉬어갈 수 있습니다."
-    }
-  },
-  "14:00": {
-    "hours": "11:30–22:00 (음식 21:30 / 음료 21:45 마감 주문)",
-    "fee": "주문 금액 기준",
-    "why": "아사히 아넥스에서 맥주를 한 잔 더 비교할 수 있는 선택 코스입니다.",
-    "site": "https://www.asahibeer.co.jp/news/2026/0225_3.html",
-    "food": true,
-    "tabelog": [
-      3.2,
-      "https://tabelog.com/tokyo/A1311/A131102/13018901/"
-    ],
-    "menu": [
-      [
-        "아사히 슈퍼드라이",
-        680
-      ],
-      [
-        "엑스트라 콜드",
-        750
-      ],
-      [
-        "드라이제로",
-        480
-      ]
-    ],
-    "links": [
-      [
-        "타베로그 음료 메뉴",
-        "https://tabelog.com/tokyo/A1311/A131102/13018901/dtlmenu/drink/"
-      ]
-    ],
-    "end": "14:20",
-    "transfer": "14:20–17:00 자유시간 · 아즈마바시를 건너 아사쿠사 ROX 4층으로 이동",
-    "about": "아사히 본사 옆 별관 1층의 맥주 바입니다. 슈퍼드라이와 버거를 판매하는 STAND & BURGER 매장입니다.",
-    "visit": "음료를 한 잔 마시거나, 이미 충분히 쉬었다면 바로 아사쿠사로 돌아갑니다.",
-    "context": {
-      "title": "스카이룸과 비어 다이너의 차이",
-      "text": "스카이룸은 본사 22층 전망 라운지이고, 비어 다이너는 옆 별관 1층의 버거·맥주 매장입니다. 1층 STAND & BURGER를 찾으면 됩니다."
     }
   },
   "17:00": {
@@ -323,50 +284,12 @@ const DAY2_DETAILS = {
       ]
     ],
     "about": "아사쿠사 ROX 4층에 있는 쿠라스시 글로벌 플래그십입니다. 제등과 일본 축제 분위기의 장식이 있는 회전초밥 매장입니다.",
-    "visit": "17시 방문을 목표로 합니다. 대기가 길면 이토야의 20시 마감을 고려해 식사 후 이동 시간을 조정하세요.",
+    "visit": "17시 방문을 목표로 합니다. 식사 후 긴자에서 쇼핑하므로 대기가 길면 현장에서 체류를 조절하세요.",
     "context": {
       "title": "왜 긴자로 가기 전에 먹나요?",
       "text": "마에카와 점심을 마치고 네 시간쯤 지난 시각입니다. 아사쿠사에서 식사를 마치면 다와라마치역에서 긴자까지 환승 없이 갈 수 있습니다."
     },
-    "transfer": "18:00–18:45 이동 예상 · ROX → 다와라마치역 도보 → 긴자선 시부야 방면 → 긴자역 → 이토야 도보"
-  },
-  "18:45": {
-    "end": "19:15",
-    "hours": "금요일 10:00–20:00",
-    "fee": "입장 무료 · 구매 별도",
-    "why": "유니클로보다 한 시간 먼저 닫아 문구점을 먼저 봅니다.",
-    "site": "https://www.ito-ya.co.jp/store/ginza/ginza/index.html",
-    "about": "1904년 창업한 긴자의 문구점입니다. 본관 G.Itoya와 뒷골목 별관 K.Itoya에 종이와 필기구 매장이 나뉘어 있습니다.",
-    "visit": "30분이면 본관에서 엽서와 편지지를 먼저 보세요. 만년필이 목적이면 별관에 시간을 씁니다.",
-    "transfer": "19:15–19:25 이동 여유 · 이토야에서 마로니에게이트 긴자 2까지 도보",
-    "photos": [
-      [
-        "img/itoya.jpg",
-        "긴자 이토야 · 매장 내부"
-      ]
-    ]
-  },
-  "19:25": {
-    "end": "20:05",
-    "hours": "금요일 11:00–21:00",
-    "fee": "입장 무료 · 구매 별도",
-    "why": "이토야와 가까워 두 매장을 걸어서 이어 볼 수 있습니다.",
-    "site": "https://www.marronniergate.com/shop/index/232",
-    "about": "마로니에게이트 긴자 2의 1–4층을 쓰는 유니클로 플래그십입니다.",
-    "visit": "관심 있는 옷이나 UT를 골라 보세요. 피팅과 결제 시간을 포함해 40분을 잡았습니다.",
-    "transfer": "쇼핑 후 시바코엔 숙소로 복귀 · 출발할 때 열차 시간 확인",
-    "photos": [
-      [
-        "https://www.fastretailing.com/jp/about/photolibrary/images/photolib_uqUNIQLOTOKYO_03l.jpg",
-        "UNIQLO TOKYO 매장 · 패스트리테일링 공식 사진"
-      ]
-    ],
-    "links": [
-      [
-        "매장 사진 출처 · 패스트리테일링",
-        "https://www.fastretailing.com/jp/about/photolibrary/uniqlojapan.html"
-      ]
-    ]
+    "transfer": "식사 후 다와라마치역까지 도보 → 긴자선 시부야 방면으로 긴자역 → 자유 쇼핑"
   }
 };
 const DAY2_PHOTO = {"src":"https://upload.wikimedia.org/wikipedia/commons/b/b1/Skytree_%26_Asahi_Breweries_Building%2C_from_Azumabashi%2C_Asakusa_2012_%E2%85%A2.JPG","credit":"https://commons.wikimedia.org/wiki/File:Skytree_%26_Asahi_Breweries_Building,_from_Azumabashi,_Asakusa_2012_%E2%85%A2.JPG"};
@@ -374,3 +297,52 @@ const DAY2_PHOTO = {"src":"https://upload.wikimedia.org/wikipedia/commons/b/b1/S
 const DAY2_WALK_LINE = [[35.71076,139.79656],[35.71095,139.79657],[35.71097,139.79636],[35.7111,139.79637],[35.71184,139.79645],[35.71434,139.79673],[35.71452,139.79673],[35.71472,139.79648],[35.71471,139.79665],[35.71472,139.79648],[35.71452,139.79673],[35.71434,139.79673],[35.71097,139.79636],[35.71095,139.79657],[35.71076,139.79654],[35.71073,139.7964],[35.70928,139.7962],[35.7092,139.79631],[35.70906,139.79626],[35.70884,139.79652],[35.70853,139.79712],[35.70873,139.79671],[35.70883,139.79678],[35.70876,139.79689],[35.70882,139.79701],[35.71026,139.79824],[35.71037,139.7982],[35.71057,139.79837],[35.71059,139.79851],[35.71097,139.79885],[35.71072,139.79851],[35.71099,139.79881],[35.71064,139.79856],[35.71062,139.79845],[35.710679999999996,139.79839],[35.71059,139.7983],[35.70976,139.79973],[35.70972,139.79986],[35.70988,139.80003]];
 
 Object.assign(D[1].s.find(stop=>stop.t==='08:30'), {"t":"08:30","n":"푸글렌 아사쿠사 · 아침","j":"フグレン ASAKUSA","q":"Fuglen Asakusa","w":"센소지 서쪽 참배길 근처의 노르웨이식 카페에서 커피와 하트 모양 와플로 아침을 시작합니다.","sources":[["푸글렌 아사쿠사 공식 매장·사진","https://fuglencoffee.jp/pages/fuglen-asakusa"],["공식 낮 메뉴","https://fuglencoffee.jp/en/pages/fuglen-asakusa-day-time-menu"],["문화관광센터까지 도보 길찾기","https://www.google.com/maps/dir/?api=1&origin=Fuglen%20Asakusa&destination=Asakusa%20Culture%20Tourist%20Information%20Center&travelmode=walking"]]}, {m:0});
+
+const GINZA_SHOP_GROUPS = [
+  {
+    "title": "가기로 한 곳",
+    "shops": [
+      [
+        "무인양품 긴자",
+        "생활용품·식품과 디자인을 함께 보는 세계 플래그십. 6층 ATELIER MUJI에선 전시도 볼 수 있어요.",
+        "Muji Ginza 3-3-5",
+        "https://shop.muji.com/jp/ginza/en/"
+      ],
+      [
+        "유니클로 도쿄",
+        "마로니에게이트 긴자 2의 1~4층 매장. 층을 관통하는 넓은 내부에서 기본 의류와 UT를 한 번에 보기 좋아요.",
+        "UNIQLO TOKYO Marronnier Gate 2",
+        "https://www.marronniergate.com/shop/index/232"
+      ]
+    ]
+  },
+  {
+    "title": "취향 따라 들를 곳",
+    "shops": [
+      [
+        "긴자 이토야 본점",
+        "문구를 좋아하면 본관에서 일본 종이·편지지·엽서를, 별관에서 만년필을 볼 수 있어요.",
+        "Ginza Itoya 2-7-15",
+        "https://www.ito-ya.co.jp/store/ginza/ginza/index.html"
+      ],
+      [
+        "오니츠카타이거 긴자 옐로 콘셉트 스토어",
+        "노란 외벽 안에서 옐로 컬렉션의 의류와 신발을 함께 보는 패션 매장이에요.",
+        "Onitsuka Tiger Ginza Yellow Concept Store 5-6-2",
+        "https://www.onitsukatiger.com/jp/en-gl/brand/yellow-collection/store"
+      ],
+      [
+        "세이코 하우스",
+        "긴자 4초메 교차로에서 세이코 시계탑을 볼 수 있어요. 저녁 산책 중 외관을 구경하기 좋은 곳이에요.",
+        "Seiko House Ginza 4-5-11",
+        "https://www.seiko.co.jp/seiko_house_ginza/"
+      ],
+      [
+        "시세이도 팔러 긴자 본점 숍",
+        "일본 과자를 선물하고 싶을 때. 1층에서 동백꽃 무늬 비스킷과 치즈케이크를 고를 수 있어요.",
+        "Shiseido Parlour Ginza Main Store Shop 8-8-3",
+        "https://parlour.shiseido.co.jp/shoplist/ginzashop/"
+      ]
+    ]
+  }
+];

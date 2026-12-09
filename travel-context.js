@@ -10,32 +10,28 @@ const ASAHI=[
  menu:[['슈퍼드라이 400ml',800],['슈퍼드라이 600ml',1180],['마루에프 / 흑생 435ml',820],['커피 / 홍차 / 소프트드링크',600],['믹스너츠',600]],
  reviews:[{label:'Google · 원영민 · 조회 시 3개월 전',text:'낮 풍경과 스미다강 전망을 호평. 약 10분 대기 후 입장하고, 창가 자리는 나중에 옮겼다는 방문담입니다.',url:'https://www.google.com/maps/search/?api=1&query=Asahi+Sky+Room+22F'},{label:'Google · 김우현 · 조회 시 1주 전',text:'야경·맥주·분위기를 호평했지만 저녁에 약 40분 기다렸다고 합니다. 짧은 대기만 가정하지 않습니다.',url:'https://www.google.com/maps/search/?api=1&query=Asahi+Sky+Room+22F'}],
  sources:[['운영사 · 층수·영업시간','https://www.colowide.co.jp/gs/store_detail.php?id=83851'],['매장 공개 음료 메뉴 · 2026-06-04','https://www.hotpepper.jp/strJ000635501/drink/'],['타베로그 · 평점·후기','https://tabelog.com/tokyo/A1311/A131102/13022744/'],['방문·이동 안내','https://nightscape.tokyo/sumida/asahi-skyroom/']]},
- {n:'BEER DINER SUPER DRY TOKYO STAND&BURGER',k:'아사히 STAND & BURGER · 아넥스 1층',j:'BEER DINER SUPER DRY TOKYO STAND＆BURGER',area:'아사쿠사·아즈마바시',cat:'햄버거·맥주',tier:'맥주와 함께 즐기는 식사 후보',facility:'아사히 아넥스 1층',price:'버거 ¥1,100~3,500 · 생맥주 ¥680~',tags:['1층 햄버거','11:30 오픈','2층 점심의 대안'],imgs:[ASAHI_PHOTOS.burger],q:'BEER DINER SUPER DRY TOKYO STAND BURGER 1F',pid:'',g:[4.1,'519'],tb:[3.20,'172'],tl:'https://tabelog.com/tokyo/A1311/A131102/13018901/',home:ASAHI_LINKS.operator,rsv:'',checked:ASAHI_DATE,photoCredit:'운영사 공식 사진 · 파일명에 구 매장명이 남아 있음, 현재 제공·구성은 메뉴 확인',photoSource:ASAHI_LINKS.operator,
+ {n:'BEER DINER SUPER DRY TOKYO STAND&BURGER',k:'아사히 STAND & BURGER · 아넥스 1층',j:'BEER DINER SUPER DRY TOKYO STAND＆BURGER',area:'아사쿠사·아즈마바시',cat:'햄버거·맥주',excludedFromTrip:true,tier:'이번 여행 식사 제외',facility:'아사히 아넥스 1층',price:'버거 ¥1,100~3,500 · 생맥주 ¥680~',tags:['외관만 선택','1층 햄버거'],imgs:[ASAHI_PHOTOS.burger],q:'BEER DINER SUPER DRY TOKYO STAND BURGER 1F',pid:'',g:[4.1,'519'],tb:[3.20,'172'],tl:'https://tabelog.com/tokyo/A1311/A131102/13018901/',home:ASAHI_LINKS.operator,rsv:'',checked:ASAHI_DATE,photoCredit:'운영사 공식 사진 · 파일명에 구 매장명이 남아 있음, 현재 제공·구성은 메뉴 확인',photoSource:ASAHI_LINKS.operator,
  w:'아사히 본사 옆 아넥스 1층의 캐주얼 맥주·햄버거 매장. 2026-03-02 슈퍼드라이 브랜드 콘셉트 매장으로 개장했습니다. 2층 식사 매장과 평점을 구분합니다.',
- y:'햄버거가 당기면 선택할 만하지만, 이번 여행의 식사는 2층 다이너를 우선합니다. 버거만을 위해 먼 곳에서 찾아갈 대표 맛집이라고 단정할 근거는 부족합니다.',
+ y:'이번에는 아넥스 건물 외관만 선택해서 봅니다.',
  d:['클래식 버거 ¥1,300 · 체다치즈 버거 ¥1,400','베이컨 체다 ¥1,600 · 아보카도 치즈 ¥1,650','슈퍼드라이 400ml ¥680 · 엑스트라콜드 ¥750','클래식+생맥주 단순 합계 ¥1,980 (16,236원) · 세트 할인 가정 없음'],
  tp:['11:30~22:00 · 음식 L.O.21:30 / 음료21:45. 연말연시·시설 점검일 휴무.','주소: 墨田区吾妻橋1-23-36 아넥스 1층 · 03-5608-3831. 일반 예약 불가로 안내됩니다.','타베로그는 1층 주소·전화번호로 대조했습니다. 구글의 한국어 표제는 아직 아사히 크래프트맨쉽으로 보이며 영문명·1층 주소·전화가 일치합니다.','구글·타베로그 모두 이전 매장 후기를 포함한 누적 평점입니다. 2026 리뉴얼 이후만의 점수는 미확인.','버거 가격은 매장 공개 메뉴(2026-02-25 갱신) 기준. 감자튀김 포함 여부·런치 세트 적용·방문일 가격은 미확인.'],
  menu:[['클래식 버거',1300],['체다치즈 버거',1400],['베이컨 체다치즈 버거',1600],['아보카도 치즈 버거',1650],['피시 버거',1100],['미야자키규 서로인 스테이크 버거',3500],['슈퍼드라이 400ml',680],['엑스트라콜드',750]],
  reviews:[{label:'타베로그 · ムーケンの食レポ · 2026/10',text:'클래식 버거 점심 방문에 개인 평점 3.6. 버거 식사로 만족한 사례입니다. 개별 후기 점수는 매장 종합 점수와 다릅니다.',url:'https://tabelog.com/tokyo/A1311/A131102/13018901/dtlrvwlst/'},{label:'타베로그 · yoshiakinko · 2026/04',text:'개인 평점 3.0. 피시 버거가 기대한 대형 사이즈보다 평범한 크기였다고 기록했습니다. 양과 가성비 기대치는 조절할 필요가 있습니다.',url:'https://tabelog.com/tokyo/A1311/A131102/13018901/dtlrvwlst/'}],
  sources:[['아사히 공식 · 층별 매장',ASAHI_LINKS.official],['매장 공개 버거 메뉴','https://www.hotpepper.jp/strJ000104350/food/'],['매장 공개 음료 메뉴','https://www.hotpepper.jp/strJ000104350/drink/'],['타베로그 · 1층 평점·후기','https://tabelog.com/tokyo/A1311/A131102/13018901/'],['참고 취재 · 2026-03-05',ASAHI_LINKS.report]]},
- {n:'BEER DINER SUPER DRY TOKYO 2F',k:'아사히 BEER DINER · 아넥스 2층',j:'BEER DINER SUPER DRY TOKYO',area:'아사쿠사·아즈마바시',cat:'비어 다이너',tier:'12/11 점심 선택 · 예약 권장',facility:'아사히 아넥스 2층',price:'카레 ¥1,100 · 안주 ¥980~ · 생맥주 ¥680~',tags:['12/11 점심 선택','예약 미완료','2층 식사'],imgs:[ASAHI_PHOTOS.diner],q:'BEER DINER SUPER DRY TOKYO 2F',pid:'',g:[4.3,'724'],tb:[3.52,'395'],tl:'https://tabelog.com/tokyo/A1311/A131102/13034058/',home:ASAHI_LINKS.operator,rsv:'https://www.hotpepper.jp/strJ000104288/',checked:ASAHI_DATE,preferred:true,photoCredit:'운영사 Beer Thirty 공식 매장 사진 · 촬영 시점 미확인',photoSource:ASAHI_LINKS.operator,
+ {n:'BEER DINER SUPER DRY TOKYO 2F',k:'아사히 BEER DINER · 아넥스 2층',j:'BEER DINER SUPER DRY TOKYO',area:'아사쿠사·아즈마바시',cat:'비어 다이너',excludedFromTrip:true,tier:'이번 여행 식사 제외',facility:'아사히 아넥스 2층',price:'카레 ¥1,100 · 안주 ¥980~ · 생맥주 ¥680~',tags:['외관만 선택','2층 레스토랑'],imgs:[ASAHI_PHOTOS.diner],q:'BEER DINER SUPER DRY TOKYO 2F',pid:'',g:[4.3,'724'],tb:[3.52,'395'],tl:'https://tabelog.com/tokyo/A1311/A131102/13034058/',home:ASAHI_LINKS.operator,rsv:'https://www.hotpepper.jp/strJ000104288/',checked:ASAHI_DATE,preferred:true,photoCredit:'운영사 Beer Thirty 공식 매장 사진 · 촬영 시점 미확인',photoSource:ASAHI_LINKS.operator,
  w:'아넥스 2층의 식사형 레스토랑. 소시지·아히요·스테이크·피자·카레 등과 맥주를 즐기는 곳입니다. 전망 라운지는 본사 22층에 별도로 있습니다.',
- y:'사용자가 더 스카이 대신 선택한 점심입니다. 아사쿠사 산책 후 어머니와 앉아서 식사하며 쉬는 역할로 추천합니다. 음식만을 위한 미식 목적지보다 맥주·식사·동선의 조합이 선택 이유입니다.',
+ y:'아사히 본사 옆을 지날 때 건물 외관을 보는 선택지입니다.',
  d:['둘이 나눠 먹기: 소시지 6종 ¥1,980 + 아히요 ¥1,080 + 생맥주 2잔 ¥1,360 = ¥4,420 (36,244원)','식사 중심: 특제 카레 각 ¥1,100. 양이 부족하면 현장 메뉴를 보고 추가.','엑스트라콜드 ¥750. 술을 마시지 않으면 드라이제로 ¥480 또는 소프트드링크 선택.'],
- tp:['12/11(금) 11:30~12:45 점심 계획. 예약은 아직 하지 않았으며 실제 빈자리도 미확인입니다.','예약 필수 안내는 없지만 방문 의사가 확실한 2인 점심이므로 예약을 권합니다. 예약 버튼은 공식 매장 게시 예약 페이지로 연결됩니다.','11:30~22:00 · 음식21:30 / 음료21:45 주문 마감. 연말연시·시설 점검일 휴무.','주소: 墨田区吾妻橋1-23-36 아넥스 2층 · 03-5608-3832. 긴자선 아사쿠사 4·5번 출구 도보 약 3분(매장 안내).','구글 한국어 표제는 도쿄 스미다가와 브루잉. 영문명·2층 주소·전화번호로 대조. 타베로그도 구 BEER&GRILL 후기가 포함된 누적 평점입니다.','가격은 2026-02-25 갱신 매장 공개 메뉴를 12/6 대조한 값. 예산 합계는 단순 계산이며 방문일 가격·추가 요금·당일 메뉴는 재확인. 2층 엘리베이터 동선은 미확인.'],
+ tp:['11:30~22:00 · 음식21:30 / 음료21:45 주문 마감. 연말연시·시설 점검일 휴무.','주소: 墨田区吾妻橋1-23-36 아넥스 2층 · 03-5608-3832. 긴자선 아사쿠사 4·5번 출구 도보 약 3분(매장 안내).','구글 한국어 표제는 도쿄 스미다가와 브루잉. 영문명·2층 주소·전화번호로 대조. 타베로그도 구 BEER&GRILL 후기가 포함된 누적 평점입니다.','가격은 2026-02-25 갱신 매장 공개 메뉴를 12/6 대조한 값. 예산 합계는 단순 계산이며 방문일 가격·추가 요금·당일 메뉴는 재확인. 2층 엘리베이터 동선은 미확인.'],
  menu:[['소시지 6종 모둠',1980],['새우·브로콜리 아히요',1080],['피시 앤 칩스',980],['특제 카레',1100],['슈퍼드라이',680],['엑스트라콜드',750],['드라이제로',480]],
  reviews:[{label:'타베로그 · ぱぱ0605 · 2026/05',text:'14시 방문에서 엑스트라콜드의 차가움과 고운 거품을 긍정적으로 기록했습니다. 방문 당시 한산했다는 관찰은 여행일 좌석 보장을 뜻하지 않습니다.',url:'https://tabelog.com/tokyo/A1311/A131102/13034058/'},{label:'Google · SEUNGYEUN · 조회 시 2주 전',text:'맥주와 소시지·스테이크·피자 등을 호평했습니다. 최근 식사 만족 사례지만 개인 경험이며 전체 음식의 품질을 보증하지 않습니다.',url:'https://www.google.com/maps/search/?api=1&query=BEER+DINER+SUPERDRY+TOKYO+2F'}],
  sources:[['아사히 공식 · 2층·전화번호',ASAHI_LINKS.official],['공식 개장 발표 · 2026-03-02 개장',ASAHI_LINKS.opening],['매장 메뉴·예약','https://www.hotpepper.jp/strJ000104288/'],['매장 공개 음식 메뉴','https://www.hotpepper.jp/strJ000104288/food/'],['매장 공개 음료 메뉴','https://www.hotpepper.jp/strJ000104288/drink/'],['타베로그 · 2층 평점·후기','https://tabelog.com/tokyo/A1311/A131102/13034058/'],['참고 취재 · 개장 당시 안내',ASAHI_LINKS.report]]}
 ];
 
-FOOD.push(...ASAHI.map(f=>({...f,preferred:false,tags:f.tags.filter(t=>!t.includes('12/11'))})));
+FOOD.push(...ASAHI.map(f=>({...f,preferred:false})));
 // 역사적 사실·전승·여행 제안을 구분한 관람 설명. 공식 자료 확인: 2026-12-07.
 const CONTEXT_DATE='2026-12-07';
-ASAHI[2].reservationLabel='일본 예약 사이트 · 한국 번호 완료 미확인';
-ASAHI[2].tp.push('한국에서 온라인 예약을 완료할 수 있는지는 미확인입니다. 전화 +81-3-5608-3832 또는 11:30 오픈 무렵 방문을 대안으로 고려할 수 있습니다. 당일 좌석은 보장되지 않습니다.');
-const listedDiner=FOOD.find(f=>f.n===ASAHI[2].n);if(listedDiner){listedDiner.reservationLabel=ASAHI[2].reservationLabel;listedDiner.tp=ASAHI[2].tp;listedDiner.tier='점심 후보 · 최종 선택 확인 중';listedDiner.tags=['2층 식사','온라인 예약 완료 미확인'];listedDiner.y='이 채팅에서 선택했던 식당입니다. 최신 일정에는 마에카와가 반영돼 있어 점심의 최종 선택을 재확인 중입니다. 아사쿠사 산책 중 앉아서 맥주와 식사를 함께 즐기는 후보로 볼 수 있습니다.';}
 Object.assign(DAY2_DETAILS['13:20'],{google:[4.5,'1,337'],tabelog:[3.46,'https://tabelog.com/tokyo/A1311/A131102/13022744/'],ratingDate:'2026-12-06'});
-Object.assign(DAY2_DETAILS['14:00'],{google:[4.1,'519'],ratingDate:'2026-12-06'});
 const TEMPLE_SOURCES=[['센소지 공식 · 신사와 공유한 역사','https://www.senso-ji.jp/guide/guide05.html'],['아사쿠사 신사 공식 · 창건 전승','https://asakusajinja.jp/asakusajinja/about/'],['일본 국립공문서관 · 1868년 신불분리','https://www.archives.go.jp/ayumi/kobetsu/m01_1868_03.html']];
 Object.assign(DAY2_DETAILS['10:20'],{
  hook:'관음상을 모시는 절과, 그 관음상을 모셔 온 세 사람을 신으로 기리는 신사. 두 곳은 하나의 창건 이야기로 이어집니다.',
@@ -64,14 +60,6 @@ Object.assign(DAY2_DETAILS['13:20'],{
  context:{title:'전망 라운지를 이 구간에 넣은 이유',text:'오전에는 센소지와 참배 거리를 걸었고, 오후에는 강을 건넙니다. 스카이룸에서는 걸어온 동네와 스미다강을 위에서 다시 보며 잠깐 앉아 쉴 수 있습니다. 창가에서 보면 오전에 건넌 다리와 센소지가 한눈에 들어옵니다.'},
  visit:'본사에서 엘리베이터로 21층까지 올라간 뒤 22층으로 이어지는 에스컬레이터를 이용한다는 방문 안내가 있습니다. 계단 없는 대체 경로는 미확인입니다. 창가에서는 센소지와 강의 방향을 찾아보고, 붐비면 창가를 기다리느라 뒤 일정을 무리하게 늦추지 않습니다.',
  links:[...(DAY2_DETAILS['13:20'].links||[]),['층간 이동 방문 안내','https://nightscape.tokyo/sumida/asahi-skyroom/']]
-});
-Object.assign(DAY2_DETAILS['14:00'],{
- hook:'같은 이름이어도 1층은 버거와 맥주, 2층은 앉아서 식사하는 다이너입니다. 목적에 맞는 층을 골라야 합니다.',
- about:'아사히 아넥스에는 1층 STAND & BURGER와 2층 BEER DINER SUPER DRY TOKYO가 있습니다. 본사 22층 스카이룸과는 건물도 이용 목적도 다릅니다.',
- context:{title:'1층·2층·22층을 어떻게 고르면 되나요?',text:'햄버거와 맥주를 가볍게 즐기면 아넥스 1층, 소시지·아히요·카레 같은 식사와 맥주를 즐기면 아넥스 2층, 전망과 휴식이 목적이면 본사 22층입니다. 세 곳을 모두 들러야 하는 일정으로 생각할 필요는 없습니다.'},
- insights:[{title:'2층 예약을 한국에서 진행하기 어렵다면',text:'2층 직통 전화는 +81-3-5608-3832입니다. 일본 예약 사이트는 회원가입·연락처 입력 단계에 제약이 있을 수 있어, 한국 번호로 온라인 예약을 끝낼 수 있는지는 미확인으로 표시합니다. 전화 문의 또는 11:30 오픈 무렵 방문을 대안으로 고려할 수 있지만, 당일 좌석은 보장되지 않습니다. 예약은 아직 완료하지 않았습니다.'}],
- visit:'간판의 STAND & BURGER와 층수를 확인하세요. 2층 예약 시에는 ‘12월 11일 11시 30분, 2명, 좌석만’을 문의하면 됩니다. 점심 최종 선택은 마에카와와 아사히 2층 사이에서 재확인 중입니다.',
- links:[...(DAY2_DETAILS['14:00'].links||[]),['아사히 공식 · 1·2층과 전화번호','https://www.asahibeer.co.jp/customer/post-474.html'],['2층 메뉴·예약 조건','https://www.hotpepper.jp/strJ000104288/']]
 });
 const PLACE_STORIES={
  '메이지 신궁':{hook:'자연림처럼 보이는 이 숲은 1920년 신궁 창건을 위해 사람들이 함께 조성한 숲입니다.',sections:[['도심 한가운데 왜 큰 숲이 있나요?','메이지 신궁은 메이지 천황과 쇼켄 황태후를 모시는 신토 신사입니다. 1920년 창건 때 전국에서 기증받은 약 10만 그루의 나무로 숲을 조성했습니다. 오래 이어질 숲을 구상해 사람들이 만든 공간이 지금은 큰 수림으로 자리 잡았습니다.'],['센소지와 비교해서 볼 것','센소지는 관음보살을 모시는 불교 사찰이고, 메이지 신궁은 천황과 황태후를 모시는 신토 신사입니다. 같은 도쿄의 종교 공간이지만 중심에 놓인 대상과 공간을 만든 시대가 다릅니다. 넓은 참배 길과 숲이 도시의 소리를 바꾸는 순간을 느껴 보세요.']],watch:'도리이를 지나며 길 폭과 나무의 밀도, 주변 소리가 어떻게 달라지는지 봅니다. 오래 걷기 부담스러우면 매장 쇼핑과 둘 다 욕심내지 말고 숲길 시간을 줄입니다.',links:[['메이지 신궁 공식 · 신사와 인공림','https://www.meijijingu.or.jp/about/']]},
@@ -251,11 +239,11 @@ for(const i of [2])patchStop(i,'호텔 복귀',{note:'시바코엔 숙소로 복
 for(const f of FOOD)if(f.n==='VIEW & DINING THE SKY'){f.preferred=false;f.excludedFromTrip=true;f.tier='이번 여행 제외';f.tags=f.tags.filter(t=>!t.includes('12/11'));f.tags.unshift('이번 여행 제외');f.y='사용자 결정으로 이번 여행에서 제외했습니다. 식당 비교 기록만 보존합니다.';}
 const DAY_THEMES=[
  {label:'ARRIVE & SETTLE',title:'첫날은, 편안한 시작.',why:'공항 도착일에는 관광 수보다 입국·짐·휴식과 18시 예약을 기준으로 잡았습니다.',phases:[['도착','시바코엔으로','예약한 숙소에 먼저 들러 짐을 맡깁니다.'],['오후','긴자식스에서 점심과 쇼핑','숙소 1층 짐 보관은 12:00부터. 입실이 가능하면 먼저 체크인하고 긴자식스로 이동합니다.'],['저녁','미츠코시 마감 장보기','18:30 진료 종료를 가정해 19:15쯤 긴자 미츠코시 식품관에 도착합니다. 식품관은 20:00에 닫습니다.']],skip:'입국이 늦어지면 긴자식스 체류를 줄이고 18시 키치조지 진료를 우선합니다.',rest:'긴자식스에서 점심',anchor:'18:00 키치조지 예약'},
- {label:'ASAKUSA & GINZA',title:'아사쿠사에서 긴자의 저녁까지.',why:'오전에는 센소지 참배길을 걷고 오후에는 스미다강 건너에서 쉽니다. 저녁을 먼저 먹으면 긴자에서 문구와 옷을 천천히 고를 수 있습니다.',phases:[['오전','참배 길과 상점가','나카미세에서 센소지와 아사쿠사 신사까지 걸어갑니다.'],['오후','강을 건너 쉬기','아사히 방문 후 17시까지 자유시간입니다. 아즈마바시를 건너 아사쿠사 ROX 쪽으로 돌아옵니다.'],['저녁','쿠라스시에서 긴자로','ROX에서 저녁을 먹고 다와라마치역에서 긴자선을 탑니다. 먼저 닫는 이토야를 본 뒤 유니클로로 걷습니다.']],skip:'쿠라스시 대기가 길어지면 이토야 마감(20시)을 먼저 확인합니다.',rest:'아사히 스카이룸과 오후 자유시간',anchor:'17:00 쿠라스시 · 18:45 긴자 이토야'},
+ {label:'ASAKUSA & GINZA',title:'아사쿠사에서 긴자의 저녁까지.',why:'오전에는 센소지 참배길을 걷고 오후에는 스미다강 건너에서 쉽니다. 저녁을 먼저 먹으면 긴자에서 문구와 옷을 천천히 고를 수 있습니다.',phases:[['오전','참배 길과 상점가','나카미세에서 센소지와 아사쿠사 신사까지 걸어갑니다.'],['오후','강을 건너 쉬기','아사히 방문 후 17시까지 자유시간입니다. 아즈마바시를 건너 아사쿠사 ROX 쪽으로 돌아옵니다.'],['저녁','쿠라스시에서 긴자로','ROX에서 저녁을 먹고 다와라마치역에서 긴자선을 탑니다. 긴자에서는 무인양품과 유니클로에 들르고 나머지는 취향에 따라 고릅니다.']],skip:'긴자 매장 순서는 현장에서 정하고, 피곤하면 가기로 한 두 곳만 둘러봅니다.',rest:'아사히 스카이룸과 오후 자유시간',anchor:'17:00 쿠라스시 · 식사 후 긴자 자유 쇼핑'},
  {label:'DESIGN & CITY LIGHTS',title:'취향과 공간을 골라 보는 날.',why:'숲과 브랜드 매장, 수집가의 미술관을 보고 도시의 야경으로 이어집니다. 매장 전부를 도는 대신 좋아하는 2~3곳을 고릅니다.',phases:[['오전','도시 속 숲','메이지 신궁의 숲이 어떻게 조성됐는지 알고 걷습니다.'],['낮','물건과 공간의 디테일','가방의 봉제, 브랜드 건축, 네즈 미술관의 수집과 정원을 비교합니다.'],['저녁','식사 후 도시의 빛','나기 저녁 계획을 유지하고 롯폰기·아자부다이·도쿄타워로 이어집니다.']],skip:'숲·매장·정원을 모두 길게 보기는 어렵습니다. 피곤하면 추가 브랜드와 마지막 야경을 줄입니다.',rest:'점심·카페·저녁 식사',anchor:'나기 저녁 계획 · 시간 재확인'},
  {label:'LEAVE UNHURRIED',title:'마지막 아침도, 여유 있게.',why:'15:05 귀국편과 공항 도착 여유가 기준입니다. 츠키지는 일요일 영업과 이동을 확인한 경우에 선택합니다.',phases:[['아침','식사의 동네를 읽기','츠키지를 가면 도매시장과 장외시장의 차이를 알고 둘러봅니다.'],['오전','체크아웃과 이동','시바코엔 숙소의 퇴실 절차와 실제 공항 경로를 확인합니다.'],['귀국','WE0504 · 15:05','12:05 나리타 도착 목표. 터미널과 열차는 미확인입니다.']],skip:'츠키지에서 줄이 길거나 이동 여유가 부족하면 숙소 근처 아침으로 바꿉니다.',rest:'가까운 곳에서 아침 식사',anchor:'12:05 공항 도착 목표'}
 ];
 
 // Keep checklist positions stable for saved checkboxes while updating superseded plans.
-CK[1]='2일차 점심 최종 선택 및 예약 조건 확인';
+CK[1]='2일차 마에카와 점심 예약 여부 확인';
 CK[2]='시바코엔 에어비앤비 1층 짐 보관 12:00부터 · 인계 방법과 입실 시각 확인';

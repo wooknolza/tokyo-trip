@@ -1,113 +1,135 @@
-// Day 2 combined view (2026-12-09): map, timetable and curation cards on one screen.
-// Loaded before app.js so it can capture the Day 2 Leaflet map when app.js creates it.
-(()=>{
-  let routeMap=null;
-  if(window.L&&L.map){
-    const makeMap=L.map;
-    L.map=function(el,options){
-      const m=makeMap.call(this,el,options);
-      if(el&&el.id==='day2-route-map')routeMap=m;
-      return m;
-    };
-  }
+// Keep the day's map and timed place cards in view together.
+(function () {
+  function enhance(section, day) {
+    const isDay2 = day === 2;
+    const prefix = isDay2 ? 'day2-' : 'it-' + day + '-';
+    const curation = document.getElementById(prefix + 'curation');
+    const timeline = document.getElementById(prefix + 'timeline');
+    const mapSection = document.getElementById(prefix + 'map');
+    const switcher = section.querySelector('.day2-switch');
+    const mapMode = switcher.querySelector('[aria-controls="' + prefix + 'map"]');
+    const cards = new Map();
+    const pins = new Map();
+    let map, active;
 
-  document.head.insertAdjacentHTML('beforeend','<style>'+
-    '.d2c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:start;margin-top:22px}'+
-    '.d2c-left{position:sticky;top:80px}'+
-    '.d2c-left #day2-route-map{height:calc(100vh - 150px);min-height:420px;margin-top:8px}'+
-    '.d2c-left .day2-routes{margin:0;gap:6px}.d2c-left .day2-routes a{font-size:13px}'+
-    '.d2c-hint{margin:8px 0 0;font-size:13px;color:var(--soft)}'+
-    '.d2c-right .day2-phase{margin:0 0 26px}.d2c-right .day2-phase h2{font-size:24px;position:sticky;top:64px;z-index:2;background:var(--bg,#fff);padding:8px 0;margin:0 0 8px}'+
-    '.d2c-right .day2-cards{grid-template-columns:minmax(0,1fr);gap:0}'+
-    '.d2c-right .day2-card{border-left:4px solid transparent;transition:border-color .2s,box-shadow .2s;scroll-margin-top:130px}'+
-    '.d2c-right .day2-card.d2c-on{border-left-color:#a70024;box-shadow:0 4px 18px #a7002422}'+
-    '.d2c-no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#a70024;color:#fff;font-weight:900;font-size:14px;border:0;cursor:pointer;margin-right:8px;flex:none}'+
-    '.d2c-hop{margin:0 0 0 18px;padding:10px 0 10px 18px;border-left:2px dashed #a7002466;font-size:14px;color:var(--soft);line-height:1.5}'+
-    '.d2c-hop b{color:#82001c}'+
-    '.day2-route-pin.d2c-pin-on{background:#111!important;box-shadow:0 0 0 4px #a7002466,0 2px 6px #0006;width:34px!important;height:34px!important;margin-left:-17px!important;margin-top:-17px!important;font-size:16px}'+
-    '@media(max-width:900px){.d2c-grid{grid-template-columns:minmax(0,1fr);gap:12px}.d2c-left{top:96px;z-index:5;background:var(--bg,#fff);padding-bottom:6px}'+
-    '.d2c-left #day2-route-map{height:34vh;min-height:220px}.d2c-left .day2-routes,.d2c-hint{display:none}.d2c-right .day2-phase h2{position:static}'+
-    '.d2c-right .day2-card{scroll-margin-top:calc(96px + 34vh + 30px)}}'+
-    '</style>');
-
-  function build(){
-    const section=document.getElementById('v-day2');
-    if(!section||section.dataset.d2c)return;
-    section.dataset.d2c='1';
-    const stops=D[1].s;
-    const curation=section.querySelector('#day2-curation');
-    const mapSection=section.querySelector('#day2-map');
-    const timeline=section.querySelector('#day2-timeline');
-    const mapEl=section.querySelector('#day2-route-map');
-    const routes=mapSection.querySelector('.day2-routes');
-    const modeButton=section.querySelector('[data-day2-mode=map]');
-    section.querySelector('.day2-switch').hidden=true;
-
-    const grid=document.createElement('div');grid.className='d2c-grid';
-    const left=document.createElement('div');left.className='d2c-left';
-    const right=document.createElement('div');right.className='d2c-right';
+    const grid = document.createElement('div');
+    grid.className = 'd2c-grid';
+    const left = document.createElement('div');
+    left.className = 'd2c-left';
+    const right = document.createElement('div');
+    right.className = 'd2c-right';
     curation.before(grid);
-    left.append(routes,mapEl);
-    left.insertAdjacentHTML('beforeend','<p class="d2c-hint">오른쪽 목록을 스크롤하면 지금 보고 있는 장소의 번호가 지도에서 강조됩니다. 번호를 누르면 그 장소로 이동해요.</p>');
-    right.append(curation);
-    grid.append(left,right);
+    grid.append(left, right);
+    const mapEl = mapSection.querySelector('.it-map, #day2-route-map');
+    const routeLinks = mapSection.querySelector('.day2-routes');
+    const select = mapSection.querySelector('select');
+    const label = mapSection.querySelector('label');
+    const mapDetails = document.createElement('details');
+    mapDetails.innerHTML = '<summary>지도 장소와 구간별 이동</summary>';
+    left.append(mapEl, mapDetails);
+    mapDetails.append(label, select, routeLinks);
+    const selection = mapSection.querySelector('[aria-live]');
+    if(selection) mapDetails.append(selection);
+    mapDetails.append(mapSection.querySelector('.day2-map-stops'));
+    const timeDetails = document.createElement('details');
+    timeDetails.className = 'd2c-timetable';
+    timeDetails.innerHTML = '<summary>시간표 한눈에 보기</summary>';
+    right.append(timeDetails, curation);
+    timeDetails.append(timeline);
+    const shopping = section.querySelector('.ginza-shops');
+    if(shopping) right.append(shopping);
+    switcher.hidden = true;
+    timeline.hidden = false;
 
-    // Number badge on every card, and the move to the next stop between cards.
-    const cards=[...curation.querySelectorAll('.day2-card')];
-    cards.forEach(card=>{
-      const i=Number(card.dataset.day2Stop),stop=stops[i];
-      const head=card.querySelector('.day2-card-head');
-      head.style.display='flex';head.style.alignItems='center';
-      head.insertAdjacentHTML('afterbegin','<button type="button" class="d2c-no" data-d2c-pin="'+i+'" aria-label="지도에서 '+stop.k+'번 보기">'+stop.k+'</button>');
-      const transfer=DAY2_DETAILS[stop.t].transfer;
-      if(transfer&&i<stops.length-1)card.insertAdjacentHTML('afterend','<div class="d2c-hop"><b>↓ 이동</b> · '+String(transfer).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])+'</div>');
+    curation.querySelectorAll('.day2-card').forEach(card => {
+      const index = Number(card.dataset.day2Stop ?? card.dataset.itStop);
+      cards.set(index,card);
+      const hop = Array.from(card.querySelectorAll('.day2-facts dt')).find(dt=>dt.textContent==='다음 이동');
+      const nextText = hop?.nextElementSibling?.textContent ||
+        timeline.querySelectorAll('li')[index]?.querySelector('dl div:last-child dd')?.textContent;
+      if(nextText && index < D[day-1].s.length-1) {
+        const line = document.createElement('div');
+        line.className = 'd2c-hop';
+        line.textContent = '다음 이동 · ' + nextText;
+        card.after(line);
+      }
     });
 
-    let pins=new Map(),active=-1,ready=false;
-    function setActive(i,pan){
-      if(i===active&&!pan)return;
-      active=i;
-      cards.forEach(c=>c.classList.toggle('d2c-on',Number(c.dataset.day2Stop)===i));
-      pins.forEach((m,k)=>{const el=m.getElement();if(el)el.classList.toggle('d2c-pin-on',k===i);m.setZIndexOffset(k===i?1000:0);});
-      const m=pins.get(i);
-      if(m&&routeMap){
-        if(pan)routeMap.setView(m.getLatLng(),Math.max(routeMap.getZoom(),16));
-        else if(routeMap.getZoom()<15||!routeMap.getBounds().pad(-0.15).contains(m.getLatLng()))routeMap.flyTo(m.getLatLng(),Math.max(routeMap.getZoom(),16),{duration:0.6});
+    function activate(index,pan) {
+      if(index===active && !pan)return;
+      active=index;
+      cards.forEach((card,i)=>card.classList.toggle('d2c-on',i===index));
+      pins.forEach((marker,i)=>{
+        marker.getElement()?.classList.toggle('d2c-pin-on',i===index);
+        marker.setZIndexOffset(i===index?1000:0);
+      });
+      const marker=pins.get(index);
+      if(!marker)return;
+      if(pan) {
+        map.setView(marker.getLatLng(),Math.max(map.getZoom(),15));
+        marker.openPopup();
+      } else if(!map.getBounds().contains(marker.getLatLng())) {
+        map.panTo(marker.getLatLng(),{animate:false});
       }
     }
-    function startMap(){
-      if(ready)return;
-      if(!section.classList.contains('on'))return;
-      modeButton.click();               // app.js creates the map
-      curation.hidden=false;mapSection.hidden=true;timeline.hidden=true;
-      if(!routeMap)return;
-      ready=true;
-      routeMap.eachLayer(layer=>{
-        const icon=layer.options&&layer.options.icon;
-        if(icon&&icon.options.className==='day2-route-pin'){
-          const i=Number(icon.options.html)-1;pins.set(i,layer);
-          layer.on('click',()=>{const c=cards.find(x=>Number(x.dataset.day2Stop)===i);setActive(i,false);if(c)c.scrollIntoView({behavior:'smooth',block:'start'});});
-        }
+    function showCard(index) {
+      const card=cards.get(index);
+      if(!card)return;
+      timeDetails.open=false;
+      activate(index,false);
+      card.focus({preventScroll:true});
+      card.scrollIntoView({block:'start',behavior:'instant'});
+    }
+    section.addEventListener('itinerary-map-ready',event=>{
+      map=event.detail;
+      map.eachLayer(marker=>{
+        const index=marker.options?.itineraryIndex;
+        if(index===undefined)return;
+        const card=cards.get(index);
+        if(!card)return;
+        pins.set(index,marker);
+        const badge=document.createElement('button');
+        badge.type='button';
+        badge.className='d2c-no';
+        badge.textContent=String(marker.options.icon.options.html);
+        badge.setAttribute('aria-label','지도에서 '+badge.textContent+'번 '+D[day-1].s[index].n+' 보기');
+        badge.addEventListener('click',e=>{e.stopPropagation();activate(index,true);});
+        card.querySelector('.day2-card-head').prepend(badge);
+        marker.on('click',()=>showCard(index));
       });
-      routeMap.invalidateSize();
-      setActive(0,false);
-    }
-    // Clicking a number badge shows that stop on the map.
-    section.addEventListener('click',e=>{
-      const b=e.target.closest('[data-d2c-pin]');if(!b)return;
-      e.stopPropagation();startMap();setActive(Number(b.dataset.d2cPin),true);
-      const m=pins.get(Number(b.dataset.d2cPin));if(m)m.openPopup();
-    },true);
-    // Highlight the card nearest the top of the list as you scroll.
+    });
+    timeline.addEventListener('click',event=>{
+      const button=event.target.closest('[data-day2-card],[data-it-card]');
+      if(!button)return;
+      event.stopPropagation();
+      showCard(Number(button.dataset.day2Card ?? button.dataset.itCard));
+    });
+    let frame=0;
     function track(){
-      if(!ready||!section.classList.contains('on'))return;
-      const top=(window.innerWidth<=900?left.getBoundingClientRect().bottom:110)+60;
-      const seen=cards.find(c=>c.getBoundingClientRect().bottom>top);
-      if(seen)setActive(Number(seen.dataset.day2Stop),false);
+      frame=0;
+      if(!map || !section.classList.contains('on'))return;
+      const top=window.innerWidth<=900?left.getBoundingClientRect().bottom+20:125;
+      const visible=Array.from(cards.entries()).find(([,card])=>{
+        const box=card.getBoundingClientRect();
+        return box.bottom>top && box.top<window.innerHeight;
+      });
+      if(visible)activate(visible[0],false);
     }
-    window.addEventListener('scroll',track,{passive:true});
-    window.addEventListener('hashchange',()=>setTimeout(()=>{startMap();if(routeMap)routeMap.invalidateSize();},50));
-    setTimeout(startMap,50);
+    window.addEventListener('scroll',()=>{
+      if(!frame && section.classList.contains('on'))frame=requestAnimationFrame(track);
+    },{passive:true});
+    function sync(){
+      if(!section.classList.contains('on'))return;
+      if(!map)mapMode.click();
+      curation.hidden=false;
+      timeline.hidden=false;
+      mapSection.hidden=true;
+      map?.invalidateSize();
+    }
+    window.addEventListener('hashchange',()=>requestAnimationFrame(sync));
+    requestAnimationFrame(sync);
   }
-  document.addEventListener('DOMContentLoaded',build);
+  document.addEventListener('DOMContentLoaded',()=>{
+    [1,2,3,4].forEach(day=>enhance(document.getElementById('v-day'+day),day));
+  });
 })();
