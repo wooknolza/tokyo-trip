@@ -245,51 +245,13 @@ const DAY2_DETAILS = {
       ]
     ],
     "end": "13:55",
-    "transfer": "스카이룸에서 나온 뒤 자유시간. 옆 아넥스의 비어 다이너는 원하면 외관만 보고 지나갑니다.",
+    "transfer": "스카이룸에서 나와 아즈마바시를 건너 아사쿠사역까지 도보 약 7분 → 긴자선 시부야 방면 약 17분 → 긴자역 → 자유 쇼핑",
     "about": "아사히 본사 22층의 전망 라운지입니다. 창가에서 스미다강과 아사쿠사 쪽을 내려다볼 수 있습니다.",
     "visit": "생맥주 한 잔이나 커피·무알코올 음료를 마시며 앉아서 쉬는 구간입니다.",
     "context": {
       "title": "스카이룸은 어디로 들어가나요?",
       "text": "금빛 아사히 본사 건물에서 엘리베이터를 타고 22층으로 갑니다. 전망을 보면서 잠시 쉬는 라운지여서, 맥주를 마시지 않아도 커피나 무알코올 음료로 쉬어갈 수 있습니다."
     }
-  },
-  "17:00": {
-    "end": "18:00",
-    "hours": "금요일 11:00–23:00 · 마지막 입장 22:30",
-    "fee": "초밥 1접시 ¥145부터",
-    "site": "https://shop.kurasushi.co.jp/detail/530",
-    "status": "방문 예정 · 예약 미완료",
-    "why": "제등과 축제 분위기의 장식이 있는 플래그십 매장입니다.",
-    "food": true,
-    "menu": [
-      [
-        "기본 접시부터",
-        145
-      ]
-    ],
-    "links": [
-      [
-        "타베로그 아사쿠사 ROX",
-        "https://tabelog.com/tokyo/A1311/A131102/13243597/"
-      ],
-      [
-        "다와라마치역 · 도쿄메트로",
-        "https://www.tokyometro.jp/station/tawaramachi/index.html"
-      ]
-    ],
-    "photos": [
-      [
-        "https://canlyhp.s3-ap-northeast-1.amazonaws.com/images/2026022669a02399eb7a8%E6%B5%85%E8%8D%89_%E5%86%85%E8%A6%B3.jpg",
-        "쿠라스시 아사쿠사 ROX 플래그십 · 공식 매장 사진"
-      ]
-    ],
-    "about": "아사쿠사 ROX 4층에 있는 쿠라스시 글로벌 플래그십입니다. 제등과 일본 축제 분위기의 장식이 있는 회전초밥 매장입니다.",
-    "visit": "17시 방문을 목표로 합니다. 식사 후 긴자에서 쇼핑하므로 대기가 길면 현장에서 체류를 조절하세요.",
-    "context": {
-      "title": "왜 긴자로 가기 전에 먹나요?",
-      "text": "마에카와 점심을 마치고 네 시간쯤 지난 시각입니다. 아사쿠사에서 식사를 마치면 다와라마치역에서 긴자까지 환승 없이 갈 수 있습니다."
-    },
-    "transfer": "식사 후 다와라마치역까지 도보 → 긴자선 시부야 방면으로 긴자역 → 자유 쇼핑"
   }
 };
 const DAY2_PHOTO = {"src":"https://upload.wikimedia.org/wikipedia/commons/b/b1/Skytree_%26_Asahi_Breweries_Building%2C_from_Azumabashi%2C_Asakusa_2012_%E2%85%A2.JPG","credit":"https://commons.wikimedia.org/wiki/File:Skytree_%26_Asahi_Breweries_Building,_from_Azumabashi,_Asakusa_2012_%E2%85%A2.JPG"};
