@@ -26,6 +26,13 @@
 <script src="travel-context.js?v=ginza-evening-1209"></script>
 <script src="itinerary-photos.js?v=day-views-1"></script>
 <script src="itinerary-days.js?v=ginza-evening-1209"></script>
+<script>
+// Map fixes (2026-12-09): map pin numbers match the list (timetable order), mouse-wheel zoom on every map
+(()=>{const extra={'08:30':[35.7144526,139.7939807],'11:00':[35.7121273,139.7944908],'14:00':[35.7094829,139.8005408]};
+D[1].s.forEach(p=>{if(!p.ll&&extra[p.t])p.ll=extra[p.t];if(p.optional){const d=DAY2_DETAILS[p.t];if(d&&!d.status)d.status='선택 방문';delete p.optional;}});})();
+if(window.L&&L.map){const makeMap=L.map;L.map=function(el,options){return makeMap.call(this,el,Object.assign({},options,{scrollWheelZoom:true}));};}
+document.head.insertAdjacentHTML('beforeend','<style>.day2-map-stops{list-style:none;padding-left:0}</style>');
+</script>
 <script src="app.js?v=ginza-evening-1209"></script>
 <script src="guide.js"></script></body>
 </html>
