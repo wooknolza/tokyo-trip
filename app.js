@@ -29,7 +29,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 const PLANE='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>';
 const gm=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q)+(p.id?'&query_place_id='+p.id:'');
-const route=d=>{if(d===D[0])return 'https://www.google.com/maps/dir/?api=1&origin=Narita+International+Airport&destination=Kichijoji+Station&waypoints=Shibakoen+Station+Tokyo';if(d.walkingRoute)return walkingURL(d.s.filter(p=>p.q&&p.ll&&!p.optional).filter((p,i,a)=>[0,3,4,6,a.length-1].includes(i)));const pts=d.s.flatMap(p=>p.ll?[p.ll.join(',')]:p.routeQuery?[p.routeQuery]:[]);const w=pts.slice(1,-1).join('|');return 'https://www.google.com/maps/dir/?api=1&origin='+pts[0]+'&destination='+pts[pts.length-1]+(w?'&waypoints='+encodeURIComponent(w):'');};
+const route=d=>{if(d===D[0])return 'https://www.google.com/maps/dir/?api=1&origin=Narita+International+Airport&destination=Kichijoji+Station&waypoints=Shibakoen+Station+Tokyo';if(d.walkingRoute)return 'https://www.google.com/maps/dir/?api=1&origin=Kura+Sushi+Asakusa+ROX&destination=Ginza+Itoya&travelmode=transit';const pts=d.s.flatMap(p=>p.ll?[p.ll.join(',')]:p.routeQuery?[p.routeQuery]:[]);const w=pts.slice(1,-1).join('|');return 'https://www.google.com/maps/dir/?api=1&origin='+pts[0]+'&destination='+pts[pts.length-1]+(w?'&waypoints='+encodeURIComponent(w):'');};
 D.forEach(d=>{let k=0;d.s.forEach(p=>{if(p.ll&&!p.air&&!p.optional)p.k=++k;});});
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 function city(lm){
@@ -109,7 +109,7 @@ function researchEvidence(f){if(!f.checked)return '';return '<section class="sec
 const homeHTML='<section class="view" id="v-home"><div class="hero home'+(has('home')?' photo':'')+'">'+(has('home')?'<img class="ph" src="'+imgURL('img/home.jpg')+'" alt="도쿄역 마루노우치 광장과 빌딩들">':city('tower'))+'<div class="hcopy"><p class="en">FOUR DAYS IN TOKYO</p><h1>도쿄, 3박 4일</h1><p class="d">어머니와 함께 시바코엔에서 시작하는 나흘. 장소의 배경을 알고, 좋아하는 공간을 고르고, 식사와 야경을 여유 있게 즐깁니다.</p><div class="chips"><span>시바코엔 에어비앤비 예약 확정</span><span>12/10 목 → 12/13 일 · 3박 4일</span><span>나리타 도착 OZ102</span><span>지하철 + 택시</span></div></div></div>'
  +tripEditorial()
  +FLIGHT_HTML
- +'<section class="band" style="padding-top:0"><div class="wrap"><h2>구글 지도로 동선 보기</h2><p class="lead">날짜별 이동을 구글 지도에서 봅니다. 1일차는 숙소 정확 주소 미확인으로 시바코엔역 기준의 지역 동선 참고입니다. 실제 대중교통편은 출발 전 확인하세요.</p><div class="gbtns">'+D.map((d,i)=>'<a class="btn" style="--c:var('+d.c+')" href="'+route(d)+'" target="_blank" rel="noopener">'+PIN+' '+(i+1)+'일차 '+esc(d.area)+'</a>').join('')+'</div></div></section>'
+ +'<section class="band" style="padding-top:0"><div class="wrap"><h2>구글 지도로 동선 보기</h2><p class="lead">날짜별 이동을 구글 지도에서 봅니다. 1일차는 숙소 정확 주소 미확인으로 시바코엔역 기준의 지역 동선 참고입니다. 실제 대중교통편은 출발 전 확인하세요.</p><div class="gbtns">'+D.map((d,i)=>'<a class="btn" style="--c:var('+d.c+')" href="'+route(d)+'" target="_blank" rel="noopener">'+PIN+' '+(i+1)+'일차 '+esc(d.area)+(d.walkingRoute?' · 저녁 대중교통':'')+'</a>').join('')+'</div></div></section>'
  +'<section class="band prep"><div class="wrap g2"><div><h2>출발 전 준비</h2><ul class="check" id="check"></ul></div><div class="tips"><h2>여행 팁</h2>'+TIPS.map(t=>'<p><b>'+esc(t[0])+'</b> '+esc(t[1])+'</p>').join('')+'</div></div></section></section>';
 function walkingURL(stops) {
   const names = stops.map(p => p.q);
@@ -121,7 +121,7 @@ function walkingURL(stops) {
 const DAY2_PHASES = [
   [0, 6, '아사쿠사의 아침'],
   [6, 10, '장어 점심과 스미다강'],
-  [10, 16, '스카이트리 일몰과 야경']
+  [10, 13, '아사쿠사에서 이른 저녁, 긴자에서 쇼핑']
 ];
 
 function day2External(label, url) {
@@ -194,17 +194,18 @@ function day2Map(day) {
   const legs=[
     ['오전 산책',['09:20','09:40','09:50','10:20','11:00']],
     ['점심 후 강 건너기',['11:00','11:30','13:00','13:20']],
-    ['스카이트리까지',['13:20','14:30','15:40','17:00']]
+    ['아사히 → 쿠라스시',['13:20','17:00']],
+    ['긴자 쇼핑 도보',['18:45','19:25']]
   ];
-  return '<div class="asakusa-map"><h2>아사쿠사 도보 동선</h2><p>빨간 선 옆에 구간별 예상 도보 시간을 표시했습니다. 번호를 누르면 장소와 방문 시간이 열립니다.</p>'+
+  return '<div class="asakusa-map"><h2>아사쿠사·긴자 동선</h2><p>빨간 선 옆에 구간별 예상 도보 시간을 표시했습니다. 번호를 누르면 장소와 방문 시간이 열립니다.</p>'+
     '<div class="day2-links day2-routes">'+legs.map(([label,times])=>{
       const points=times.map(time=>stops.find(stop=>stop.t===time));
       return day2External(label,walkingURL(points));
-    }).join('')+day2External('하루 주요 경유지',route(day))+'</div>'+
-    '<label class="day2-map-label" for="day2-location">지도에 표시할 장소</label><select id="day2-location"><option value="">아사쿠사–스카이트리 전체 보기</option>'+
+    }).join('')+day2External('쿠라스시 → 긴자 이토야 · 대중교통','https://www.google.com/maps/dir/?api=1&origin=Kura+Sushi+Asakusa+ROX&destination=Ginza+Itoya&travelmode=transit')+'</div>'+
+    '<label class="day2-map-label" for="day2-location">지도에 표시할 장소</label><select id="day2-location"><option value="">아사쿠사·긴자 전체 보기</option>'+
     stops.filter(day2MapQuery).map(stop=>'<option value="'+esc(day2MapQuery(stop))+'">'+esc(day2Range(stop)+' · '+stop.n)+'</option>').join('')+'</select>'+
     '<div id="day2-route-map" aria-label="방문 순서와 도보 경로 지도"></div>'+
-    '<p class="day2-map-caption">주요 경유지 1–9번 기준 약 3.4km · 도보 약 45분입니다. 지도 위 시간은 번호 사이의 도보 경로 계산값입니다. 세부 일정의 예상 시간은 아래 목록에서 확인할 수 있습니다. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">지도 수정</a></p>'+
+    '<p class="day2-map-caption">빨간 선은 아사쿠사 문화관광센터에서 아사히 본사까지의 도보 구간입니다. 저녁에는 쿠라스시에서 걸어서 다와라마치역으로 가서 긴자선을 탑니다. 세부 일정의 예상 시간은 아래 목록에서 확인할 수 있습니다. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">지도 수정</a></p>'+
     '<p id="day2-map-selection" aria-live="polite"></p>'+
     '<h3>구간별 이동수단과 소요시간</h3><ol class="day2-map-stops">'+stops.map(stop=>{
       const query=day2MapQuery(stop);
@@ -217,10 +218,10 @@ function day2Map(day) {
 function day2HTML(day) {
   return '<section class="view" id="v-day2" style="--c:var(--d2)">'+
     '<div class="hero sub photo day2-hero"><img class="ph" src="'+esc(DAY2_PHOTO.src)+'" alt="스미다강 너머 아사히 본사와 도쿄 스카이트리">'+
-    '<div class="hcopy"><div class="wrap"><p class="en">DAY 02 / 2026.12.11 FRI</p><h1>아사쿠사 &amp; 스카이트리</h1>'+
-    '<p class="d">전통 거리에서 시작해 장어덮밥과 맥주를 맛보고, 스카이트리에서 16:27 일몰과 야경을 맞이합니다.</p></div></div></div>'+
+    '<div class="hcopy"><div class="wrap"><p class="en">DAY 02 / 2026.12.11 FRI</p><h1>아사쿠사에서 긴자의 저녁까지</h1>'+
+    '<p class="d">스미다강을 건너 아사히에서 쉬고, 17시 아사쿠사 ROX에서 초밥을 먹습니다. 저녁에는 긴자선으로 이동해 이토야와 유니클로를 둘러봅니다.</p></div></div></div>'+
     themeIntro(day,1)+'<div class="wrap day2-main"><p class="day2-credit">'+day2External('히어로 사진 · Kakidai (CC BY-SA 3.0)',DAY2_PHOTO.credit)+'</p>'+
-    '<div class="day2-summary"><div><b>09:20–10:55</b><span>문화관광센터와 센소지</span></div><div><b>11:30–12:40</b><span>마에카와 장어덮밥</span></div><div><b>13:20–13:55</b><span>아사히 스카이룸</span></div><div><b>15:40–16:50</b><span>스카이트리 전망대 · 일몰 16:27</span></div></div>'+
+    '<div class="day2-summary"><div><b>09:20–10:55</b><span>문화관광센터와 센소지</span></div><div><b>11:30–12:40</b><span>마에카와 장어덮밥</span></div><div><b>13:20–13:55</b><span>아사히 스카이룸</span></div><div><b>17:00–18:00</b><span>쿠라스시 · 식사 후 긴자선</span></div></div>'+
     '<div class="day2-switch" role="group" aria-label="2일차 보기">'+[['curation','큐레이션'],['timeline','시간표'],['map','지도']].map(([id,label],i)=>'<button type="button" data-day2-mode="'+id+'" aria-controls="day2-'+id+'" aria-pressed="'+(i===0)+'">'+label+'</button>').join('')+'</div>'+
     '<div id="day2-curation"><p class="day2-note">종료 시각과 이동시간은 계획 기준입니다. 20:30은 복귀 또는 추가 관광 종료 목표입니다. 원화는 1엔 = 8.2원으로 환산했습니다.</p>'+
     DAY2_PHASES.map(([from,to,name])=>'<section class="day2-phase"><h2>'+name+'</h2><div class="day2-cards">'+day.s.slice(from,to).map((stop,i)=>day2Card(stop,from+i)).join('')+'</div></section>').join('')+'</div>'+
@@ -271,10 +272,10 @@ function initDay2() {
   const stops=D[1].s.filter(day2MapQuery);
   const markers=new Map();
   let map;
-  let routeLine;
+  
   function fitRoute() {
     map.invalidateSize();
-    map.fitBounds(routeLine.getBounds(),{padding:[30,30],maxZoom:16});
+    map.fitBounds(stops.filter(stop=>stop.ll).map(stop=>stop.ll),{padding:[30,30],maxZoom:16});
   }
   function showRoute() {
     const leaflet=window.L;
@@ -291,7 +292,7 @@ function initDay2() {
       maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://routing.openstreetmap.de/about.html">FOSSGIS routing</a>'
     }).addTo(map);
     leaflet.polyline(DAY2_WALK_LINE,{color:'#fff',weight:9,interactive:false}).addTo(map);
-    routeLine=leaflet.polyline(DAY2_WALK_LINE,{color:'#bb102c',weight:5,interactive:false,className:'day2-walk-line'}).addTo(map);
+    leaflet.polyline(DAY2_WALK_LINE,{color:'#bb102c',weight:5,interactive:false,className:'day2-walk-line'}).addTo(map);
     stops.filter(stop=>stop.k).forEach(stop=>{
       const icon=leaflet.divIcon({className:'day2-route-pin',html:String(stop.k),iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-13]});
       const marker=leaflet.marker(stop.ll,{icon,title:stop.k+'. '+stop.n,alt:stop.n}).addTo(map);
@@ -306,9 +307,7 @@ function initDay2() {
       [[35.71319,139.79658],5,[74,9]],
       [[35.71259,139.79652],11,[-8,12]],
       [[35.70987,139.79779],6,[68,-9]],
-      [[35.71025,139.79912],4,[22,27]],
-      [[35.71092,139.80202],8,[23,-13]],
-      [[35.71149,139.80628],10,[23,26]]
+      [[35.71025,139.79912],4,[22,27]]
     ];
     legLabels.forEach(([point,minutes,anchor],index)=>{
       const description=(index+1)+'번 → '+(index+2)+'번 도보 약 '+minutes+'분';
@@ -796,7 +795,7 @@ document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-k]');d
 document.addEventListener('click',e=>{const p=e.target.closest('.pin');if(!p)return;const el=document.getElementById('s'+p.dataset.k);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));hi(p.dataset.k,true);}});
 let saved={};try{saved=JSON.parse(localStorage.getItem('tokyo-check')||'{}')}catch(e){}
 const ck=document.getElementById('check');
-ck.innerHTML=CK.map((t,i)=>'<li><label><input type="checkbox" id="ck'+i+'"'+(saved[i]?' checked':'')+'><span>'+esc(t)+'</span></label></li>').join('');
+ck.innerHTML=CK.map((t,i)=>!t?'':'<li><label><input type="checkbox" id="ck'+i+'"'+(saved[i]?' checked':'')+'><span>'+esc(t)+'</span></label></li>').join('');
 ck.addEventListener('change',e=>{const m=e.target.id.match(/^ck(\d+)$/);if(!m)return;saved[m[1]]=e.target.checked;try{localStorage.setItem('tokyo-check',JSON.stringify(saved))}catch(err){}});
 document.getElementById('cred').textContent='사진 출처 — 위키미디어 공용: '+IMGS.filter(k=>CRED[k]&&!CRED[k].includes('사용자')).map(k=>CRED[k]).join(' · ')+' · 하얏트 리젠시 도쿄: Fotointheworld (CC BY 4.0), Another Believer (CC BY-SA 4.0), Matt @ PEK (CC BY-SA 2.0) · 카이센동 예시: yoppy (CC BY 2.0), Arashiyama (CC BY-SA 3.0), Arnaud 25 (CC BY-SA 4.0), RuinDig/Yuki Uchida (CC BY 4.0), FASTILY (CC BY-SA 4.0), Misei sen (CC BY 4.0), pelican (CC BY-SA 2.0), Savannah Rivka (CC BY-SA 4.0), Osumi Akari (CC BY-SA 4.0), KimonBerlin (CC BY-SA 2.0) · 장어·덴푸라: 663highland (CC BY 2.5), OiMax (CC BY 2.0), Dai@dai-a-log (CC BY 2.0), Unaju box tokyo (CC BY-SA 3.0), 江戸村のとくぞう (CC BY-SA 4.0), pelican (CC BY-SA 2.0), Kentin (CC BY-SA 4.0) · 건축 산책: Jean-Pierre Dalbéra (CC BY 2.0), Basile Morin (CC BY-SA 4.0), Wpcpey (CC BY-SA 4.0), Tak1701d (퍼블릭 도메인), 藤沢ぐぺ (CC0), Retail buildings/LV Ginza 20241021 (CC BY 4.0), Elliot Zach (CC BY 2.0), Kakidai (CC BY-SA 4.0), Angaurits (CC BY-SA 3.0), Wiiii (CC BY-SA 3.0), DXR (CC BY-SA 4.0) / 무인양품·이토야 사진은 직접 받은 사진';
 show();

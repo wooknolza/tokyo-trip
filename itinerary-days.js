@@ -69,7 +69,6 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external}) {
   // These are planning allowances, including flexibility within each shopping block.
   const visitPlans={
     '무인양품 긴자':['20–30분','입실 전 여유가 있을 때만 긴자로 이동'],
-    '키치조지 선로드·하모니카 골목':['20–30분','저녁 식사 또는 키치조지역으로 복귀'],
     '메이지 신궁':['약 1시간','하라주쿠 쪽 출구에서 오모테산도 방향으로 도보'],
     '키디랜드 하라주쿠':['20–40분','도보로 포터 오모테산도 이동'],
     '포터 오모테산도 (요시다 포터)':['20–30분','오모카도 방향으로 도보'],
