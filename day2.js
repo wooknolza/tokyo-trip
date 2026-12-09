@@ -172,7 +172,7 @@ const DAY2_DETAILS = {
         "https://creativecommons.org/licenses/by-sa/4.0/"
       ]
     ],
-    "status": "방문 확정 · 예약 미완료",
+    "status": "예약 완료 · 2인",
     "food": true,
     "tabelog": [
       3.46,

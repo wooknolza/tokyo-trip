@@ -245,5 +245,5 @@ const DAY_THEMES=[
 ];
 
 // Keep checklist positions stable for saved checkboxes while updating superseded plans.
-CK[1]='2일차 마에카와 점심 예약 여부 확인';
+CK[1]='12월 11일 11:30 마에카와 아사쿠사 본점 · 2인 예약 완료';
 CK[2]='시바코엔 에어비앤비 1층 짐 보관 12:00부터 · 인계 방법과 입실 시각 확인';
