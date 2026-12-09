@@ -9,13 +9,13 @@ const JR=[[35.6812,139.7671],[35.6918,139.7709],[35.6984,139.7731],[35.7075,139.
 const HOTEL={n:'시바코엔 숙소 · 역 기준',ll:[35.6549,139.7498]};
 
 
-D.forEach(d=>d.s.forEach(p=>{const x=EX[p.n];if(x&&!d.walkingRoute){Object.assign(p,x);p.more=null;}}));
+D.forEach(d=>d.s.forEach(p=>{const x=EX[p.n];if(x&&!d.walkingRoute&&d!==D[2]){Object.assign(p,x);p.more=null;}}));
 
 
 
 // V1.3: complete missing itinerary detail sections
 
-D.forEach(day=>day.s.forEach(p=>{const extra=DETAIL_FILL[p.n];if(extra&&!day.walkingRoute)Object.assign(p,extra);}));
+D.forEach(day=>day.s.forEach(p=>{const extra=DETAIL_FILL[p.n];if(extra&&!day.walkingRoute&&day!==D[2])Object.assign(p,extra);}));
 const IMGS=["azabudai", "d1", "d2", "d3", "d4", "daikanyama", "home", "itoya", "meiji", "mitsukoshi", "muji", "nakamise", "nezu", "nintendo", "omokado", "otani", "pokemon", "shibuyasky", "sunshine", "tsukiji", "uniqlo"];
 const GAL={"azabudai": ["azabudai0"], "bandai": ["bandai0", "bandai1", "bandai2"], "charst": ["charst1", "charst2"], "daikanyama": ["daikanyama0"], "gashapon": ["gashapon0"], "ginzasix": ["ginzasix1"], "haneda": ["haneda0", "haneda2"], "hyatt": ["hyatt0", "hyatt1", "hyatt2"], "kh": ["kh0", "kh1"], "meiji": ["meiji0", "meiji1", "meiji2"], "mitsukoshi": ["mitsukoshi1"], "muji": ["muji0", "muji2"], "nakamise": ["nakamise0", "nakamise1", "nakamise2"], "nezu": ["nezu0", "nezu1", "nezu2"], "nintendo": ["nintendo1", "nintendo2"], "omokado": ["omokado2"], "otani": ["otani0", "otani2"], "pokemon": ["pokemon0", "pokemon2"], "roppongi": ["roppongi1"], "sensoji": ["sensoji0"], "shibuyasky": ["shibuyasky1", "shibuyasky2"], "tp": ["tp0"], "tsukiji": ["tsukiji0", "tsukiji2"], "un": ["un0", "un1"], "uniqlo": ["uniqlo0", "uniqlo1", "uniqlo2"]};
 const CRED={uniqlo:'ITA-ATU, CC BY-SA 4.0',mitsukoshi:'江戸村のとくぞう, CC BY-SA 4.0',nezu:'Wpcpey, CC BY-SA 4.0',nintendo:'IagoQnsi, CC BY 4.0',pokemon:'Maplestrip, CC BY 3.0',azabudai:'Syced, CC0',shibuyasky:'Syced, CC0',omokado:'Basile Morin, CC BY-SA 4.0',muji:'사용자 제공 사진',itoya:'사용자 제공 사진',home:'Basile Morin, CC BY-SA 4.0',d1:'ITA-ATU, CC BY-SA 4.0',d2:'KimonBerlin, CC BY-SA 2.0',d3:'gog.creator, CC BY 4.0',d4:'Alexandr3126, CC BY-SA 4.0',nakamise:'Maarten Heerlien, CC BY 2.0',meiji:'Zairon, CC BY-SA 4.0',tsukiji:'Aw1805, CC BY-SA 3.0',otani:'Guilhem Vellut, CC BY 2.0',daikanyama:'Syced, CC0',sunshine:'Asanagi, CC0'};
@@ -29,7 +29,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 const PLANE='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>';
 const gm=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q)+(p.id?'&query_place_id='+p.id:'');
-const route=d=>{if(d===D[0])return 'https://www.google.com/maps/dir/?api=1&origin=Narita+International+Airport&destination=Kichijoji+Station&waypoints=Shibakoen+Station+Tokyo';if(d.walkingRoute)return 'https://www.google.com/maps/dir/?api=1&origin=Asahi+Beer+Tower+Tokyo&destination=Ginza+Station+Tokyo&travelmode=transit';const pts=d.s.flatMap(p=>p.ll?[p.ll.join(',')]:p.routeQuery?[p.routeQuery]:[]);const w=pts.slice(1,-1).join('|');return 'https://www.google.com/maps/dir/?api=1&origin='+pts[0]+'&destination='+pts[pts.length-1]+(w?'&waypoints='+encodeURIComponent(w):'');};
+const route=d=>{if(d===D[2])return '#day3';if(d===D[0])return 'https://www.google.com/maps/dir/?api=1&origin=Narita+International+Airport&destination=Kichijoji+Station&waypoints=Shibakoen+Station+Tokyo';if(d.walkingRoute)return 'https://www.google.com/maps/dir/?api=1&origin=Asahi+Beer+Tower+Tokyo&destination=Ginza+Station+Tokyo&travelmode=transit';const pts=d.s.flatMap(p=>p.ll?[p.ll.join(',')]:p.routeQuery?[p.routeQuery]:[]);const w=pts.slice(1,-1).join('|');return 'https://www.google.com/maps/dir/?api=1&origin='+pts[0]+'&destination='+pts[pts.length-1]+(w?'&waypoints='+encodeURIComponent(w):'');};
 D.forEach(d=>{let k=0;d.s.forEach(p=>{if(p.ll&&!p.air&&!p.optional)p.k=++k;});});
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 function city(lm){
@@ -109,7 +109,7 @@ function researchEvidence(f){if(!f.checked)return '';return '<section class="sec
 const homeHTML='<section class="view" id="v-home"><div class="hero home'+(has('home')?' photo':'')+'">'+(has('home')?'<img class="ph" src="'+imgURL('img/home.jpg')+'" alt="도쿄역 마루노우치 광장과 빌딩들">':city('tower'))+'<div class="hcopy"><p class="en">FOUR DAYS IN TOKYO</p><h1>도쿄, 3박 4일</h1><p class="d">어머니와 함께 시바코엔에서 시작하는 나흘. 장소의 배경을 알고, 좋아하는 공간을 고르고, 식사와 야경을 여유 있게 즐깁니다.</p><div class="chips"><span>시바코엔 에어비앤비 예약 확정</span><span>12/10 목 → 12/13 일 · 3박 4일</span><span>나리타 도착 OZ102</span><span>지하철 + 택시</span></div></div></div>'
  +tripEditorial()
  +FLIGHT_HTML
- +'<section class="band" style="padding-top:0"><div class="wrap"><h2>구글 지도로 동선 보기</h2><p class="lead">날짜별 이동을 구글 지도에서 봅니다. 1일차는 숙소 정확 주소 미확인으로 시바코엔역 기준의 지역 동선 참고입니다. 실제 대중교통편은 출발 전 확인하세요.</p><div class="gbtns">'+D.map((d,i)=>'<a class="btn" style="--c:var('+d.c+')" href="'+route(d)+'" target="_blank" rel="noopener">'+PIN+' '+(i+1)+'일차 '+esc(d.area)+(d.walkingRoute?' · 저녁 대중교통':'')+'</a>').join('')+'</div></div></section>'
+ +'<section class="band" style="padding-top:0"><div class="wrap"><h2>구글 지도로 동선 보기</h2><p class="lead">날짜별 이동을 구글 지도에서 봅니다. 1일차는 숙소 정확 주소 미확인으로 시바코엔역 기준의 지역 동선 참고입니다. 실제 대중교통편은 출발 전 확인하세요.</p><div class="gbtns">'+D.map((d,i)=>'<a class="btn" style="--c:var('+d.c+')" href="'+route(d)+'"'+(i===2?'':' target="_blank" rel="noopener"')+'>'+PIN+' '+(i+1)+'일차 '+esc(d.area)+(d.walkingRoute?' · 저녁 대중교통':'')+'</a>').join('')+'</div></div></section>'
  +'<section class="band prep"><div class="wrap g2"><div><h2>출발 전 준비</h2><ul class="check" id="check"></ul></div><div class="tips"><h2>여행 팁</h2>'+TIPS.map(t=>'<p><b>'+esc(t[0])+'</b> '+esc(t[1])+'</p>').join('')+'</div></div></section></section>';
 function walkingURL(stops) {
   const names = stops.map(p => p.q);
@@ -434,7 +434,7 @@ const walkPlaces = {
   omokado: {
     n:'도큐 플라자 오모카도', j:'東急プラザ表参道 オモカド', q:'Tokyu Plaza Omotesando Omokado',
     a:'나카무라 히로시 / NAP (2012)', img:'img/omokado.jpg',
-    why:'기존 점심 동선에서 거울 터널과 옥상 정원을 한 번에 볼 수 있습니다. 풀어봤어X는 거리의 보행자를 3층 공용 진입부로 끌어올리고, 옥상의 나무까지 길의 녹음을 잇는 방식을 짚었습니다.',
+    why:'하라주쿠 사거리에서 거울 터널과 옥상 정원을 한 번에 볼 수 있습니다. 풀어봤어X는 거리의 보행자를 3층 공용 진입부로 끌어올리고, 옥상의 나무까지 길의 녹음을 잇는 방식을 짚었습니다.',
     see:'길에서 거울 입구를 올려다본 뒤 6층 옥상에 올라가 보세요. 정원이 사거리 쪽보다 안쪽을 향해 열리는 점도 하라카도와 비교할 만합니다.',
     visit:'15–20분 · 3일차 오모카도 일정에 붙이기',
     videos:[['omote','1:13'],['sherlock','32:07']],
@@ -444,16 +444,16 @@ const walkPlaces = {
     n:'도큐 플라자 하라카도', j:'東急プラザ原宿 ハラカド', q:'Tokyu Plaza Harajuku Harakado',
     a:'2024년 개장',
     why:'같은 사거리에서 두 리뷰가 엇갈린 곳입니다. 셜록현준은 계단식 옥상 녹지가 교차로의 빈 공간까지 시야에 끌어들이는 점을 높이 봤습니다. 풀어봤어X는 옥상의 개방감은 좋았지만 저층부의 좁은 진입 동선과 촘촘한 배치가 피곤했다고 평가했습니다.',
-    see:'6층 옥상 테라스에서 교차로와 오모카도를 보고, 저층부를 내려오면서 두 채널의 관점을 직접 비교해 보세요.',
-    visit:'15–25분 · 3일차 점심 전후 · 한 곳만 오른다면 거리 전망은 하라카도',
+    see:'이번 일정에서는 맞은편 오모카도 옥상과 사거리에서 하라카도의 계단식 옥상과 입면을 바라보세요.',
+    visit:'12/12 옥상은 행사 정리권 소지자만 입장 · 외관 관람',
     videos:[['omote','3:54'],['omote','4:32'],['sherlock','33:38']],
-    official:'https://www.gotokyo.org/en/spot/1877/index.html'
+    official:'https://www.tokyu-plaza.com/harakado/information/detail/85'
   },
   hills: {
     base:'오모테산도 힐즈',
     why:'안도 다다오가 느티나무 가로수의 높이에 맞춰 건물 높이를 낮추고 실내 매장을 지하로 확장했습니다. 셜록현준이 설명한 대로, 거리의 경사가 실내 경사로에서 반복됩니다.',
     see:'중앙 아트리움에서 램프 한 구간을 걸어 보고, 바깥 동쪽 끝에서 옛 도준카이 아파트의 모습을 재현한 동도 확인하세요.',
-    visit:'15–20분 · 3일차 점심 후 아오야마로 이동하며',
+    visit:'12:12 · 옛 토즈 빌딩에서 하라주쿠 쪽으로 이동하며',
     videos:[['sherlock','28:24']], official:'https://www.omotesandohills.com/information/about/architect.html'
   },
   dior: {
@@ -495,10 +495,17 @@ const walkPlaces = {
   },
   miyashita: {
     n:'미야시타 파크', j:'渋谷区立宮下公園', q:'Miyashita Park Shibuya', a:'닛켄설계 · 다케나카공무점 (2020)',
-    why:'풀어봤어X는 선로 옆 고가 공원의 성격을 유지하면서 아래에 상업시설을 쌓고 여러 입구로 옥상까지 자연스럽게 보내는 방식을 봤습니다. 시부야 저녁 전에 짧게 도시 재개발을 체험할 수 있습니다.',
+    why:'풀어봤어X는 선로 옆 고가 공원의 성격을 유지하면서 아래에 상업시설을 쌓고 여러 입구로 옥상까지 자연스럽게 보내는 방식을 봤습니다. 캣스트리트에서 걸어 들어와 옥상으로 올라가면 거리와 공원의 높이 차이를 체험할 수 있습니다.',
     see:'길에서 한쪽 입구로 올라간 뒤 옥상 보행로를 따라 아치와 철길을 함께 보세요.',
-    visit:'15–25분 · 3일차 시부야 저녁 전, 시간이 남을 때 · 공원 08:00–23:00',
+    visit:'13:25 · 시부야 점심 전 · 공원 08:00–23:00',
     videos:[['shibuya','1:26']], official:'https://www.seibu-la.co.jp/park/miyashita-park/about/'
+  },
+  hachiko: {
+    n:'시부야역 하치코 출구 · 스크램블 교차로', j:'渋谷駅 ハチ公口・ハチ公広場', q:'JR Shibuya Station Hachiko Exit',
+    why:'하치코 광장에서는 역 출구와 상업가로에서 나온 사람들이 신호 한 번에 한 공간을 공유합니다. 교차로 주변은 미야시타 파크의 길게 이어지는 보행 공간과 밀도와 속도가 다릅니다.',
+    see:'14:45에 하치코 광장에서 지상 장면을 보고, 스크램블 스퀘어 동관 17층의 5 CROSSTIES COFFEE에서 교차로를 내려다보세요. 카페는 2층 오피스 입구에서 로비행 엘리베이터로 갑니다.',
+    visit:'14:45 하치코 광장 · 15:10 촬영 · 카페 토요일 10:30–18:00',
+    official:'https://shop.jr-cross.co.jp/eki/spot/detail?code=f1685'
   },
   station: {
     n:'시부야역 후쿠토신선·도요코선 구역', j:'渋谷駅（副都心線・東横線）', q:'Shibuya Station Fukutoshin Line',
@@ -510,7 +517,7 @@ const walkPlaces = {
   },
   keyaki: {
     base:'롯폰기 힐즈 모리 타워', n:'롯폰기 힐즈 · 게야키자카', j:'六本木けやき坂通り', q:'Roppongi Keyakizaka Street',
-    why:'3일차 19:15에 잡힌 동선입니다. 경사진 가로수길과 도쿄타워 축을 통해 단지의 건물 사이로 거리의 원경이 열리는 방식을 보기 좋습니다.',
+    why:'3일차 17시 점등에 맞춘 동선입니다. 경사진 가로수길과 도쿄타워 축을 통해 단지의 건물 사이로 거리의 원경이 열리는 방식을 보기 좋습니다.',
     see:'상단 보도에서 가로수 사이로 타워가 보이는 방향을 보고, 이동하면서 원경이 열리고 닫히는 모습을 비교하세요.',
     visit:'15–20분 · 12/12 저녁 · 기간 및 장소는 모리빌딩 공식 안내',
     official:'https://www.mori.co.jp/press/release/260930_1/'
@@ -518,9 +525,9 @@ const walkPlaces = {
   azabu: {
     base:'아자부다이 힐즈', n:'아자부다이 힐즈 · 가든 플라자와 중앙광장', q:'Azabudai Hills Garden Plaza',
     a:'저층부·공공 공간 헤더윅 스튜디오 / 모리 JP 타워 펠리 클라크 앤 파트너스',
-    why:'풀어봤어X는 초고층 아래 상업시설의 지붕과 외벽을 조경에 연결해 다시 거리처럼 걸을 수 있게 한 점에 주목했습니다. 3일차 야경 동선에서 타워와 낮은 보행 공간의 대비가 가장 뚜렷한 곳입니다.',
-    see:'중앙광장에서 가든 플라자 쪽으로 걷고, 곡선 격자 사이에 식재가 스며드는 모습을 가까이서 보세요. 낮에 갈 수 있다면 가든 플라자 B의 낮은 레벨에서도 격자를 올려다볼 만합니다.',
-    visit:'20–30분 · 3일차 20:00 기준 야외 위주 · 일찍 가면 재료와 식재가 잘 보임',
+    why:'풀어봤어X는 초고층 아래 상업시설의 지붕과 외벽을 조경에 연결해 다시 거리처럼 걸을 수 있게 한 점에 주목했습니다. 해 지기 전에 보면 타워와 낮은 보행 공간의 재료와 높이 차이가 뚜렷합니다.',
+    see:'가미야초 5번 출구에서 가든 플라자 B의 낮은 레벨을 지나 중앙광장으로 걸으며 곡선 격자와 식재를 보세요.',
+    visit:'16:00 · 가든 플라자와 중앙광장 · 16:45 전후 롯폰기로 이동',
     videos:[['azabu','4:55'],['azabu','5:57']],
     official:'https://heatherwick.com/project/azabudai-hills/'
   },
@@ -604,23 +611,23 @@ const walkAreas = [
     route:['Asakusa Culture Tourist Information Center','Senso-ji Main Hall Asakusa']
   },
   {
-    id:'omotesando', name:'하라주쿠 · 오모테산도 · 아오야마', day:3, slot:'12/12 토 · 낮', time:'핵심 추가 25–40분',
+    id:'omotesando', name:'오모테산도 · 아오야마 · 하라주쿠', day:3, slot:'12/12 토 · 오전~낮', time:'11:00–12:55',
     theme:'느티나무가 만든 거리와 건물',
-    plan:'오모카도 점심 전후에 하라카도 옥상, 힐즈의 실내 경사로, 옛 토즈 외관을 우선하세요. 네즈 미술관은 기존 16:00 일정으로 두고, 아래 전체 코스는 쇼핑 시간을 줄일 때 선택하세요.',
-    stops:['omokado','harakado','hills','dior','tods','one','prada','nezu'],
-    route:['Tokyu Plaza Harajuku Harakado','Tokyu Plaza Omotesando Omokado','Omotesando Hills','Bottega Veneta Omotesando','Nezu Museum']
+    plan:'메이지 신궁과 다케시타도리를 거친 뒤, 네즈 미술관에서 건축 관람을 시작해 프라다와 옛 토즈 빌딩을 보고, 오모테산도 힐즈와 디올을 지나 하라주쿠 사거리로 걸어요. 하라카도는 외관을 보고, 맞은편 오모카도에서 6층 옥상으로 오릅니다.',
+    stops:['nezu','prada','tods','hills','dior','omokado','harakado','one'],
+    route:['Nezu Museum','Prada Aoyama','Bottega Veneta Omotesando','Omotesando Hills','Tokyu Plaza Omotesando Omokado']
   },
   {
-    id:'shibuya', name:'시부야', day:3, slot:'12/12 토 · 저녁 식사 전', time:'15–25분',
-    theme:'선로와 상업시설 위로 올라간 공원',
-    plan:'나기 가기 전 여유가 생기면 미야시타 파크 옥상만 짧게 보세요. 후쿠토신선 역 건축은 해당 노선을 이용할 때 곁들이기 좋습니다.',
-    stops:['miyashita','station'], route:['Shibuya Station','Miyashita Park Shibuya']
+    id:'shibuya', name:'시부야', day:3, slot:'12/12 토 · 오후', time:'13:00–15:25',
+    theme:'옥상 공원에서 스크램블 교차로까지',
+    plan:'캣스트리트를 따라 미야시타 파크에 도착하고, 점심 뒤 하치코 출구와 스크램블 스퀘어 동관 17층에서 교차로를 지상과 위에서 비교해 보세요.',
+    stops:['miyashita','hachiko','station'], route:['Miyashita Park Shibuya','JR Shibuya Station Hachiko Exit','5 CROSSTIES COFFEE Shibuya Scramble Square']
   },
   {
-    id:'minato', name:'롯폰기 · 아자부다이', day:3, slot:'12/12 토 · 저녁', time:'관람 35–50분 + 이동',
+    id:'minato', name:'아자부다이 · 롯폰기', day:3, slot:'12/12 토 · 늦은 오후~저녁', time:'16:00–18:05',
     theme:'거리와 정원을 고층 복합단지 안에 넣는 법',
-    plan:'기존 19:15 게야키자카 → 20:00 아자부다이 흐름을 활용하세요. 두 곳만 보면 저녁이 무리 없이 이어집니다. 미술관 두 곳은 낮 일정을 바꿀 때 후보입니다.',
-    stops:['keyaki','azabu','design','nact'], route:['Roppongi Keyakizaka Street','Azabudai Hills Central Green','Azabudai Hills Garden Plaza']
+    plan:'아자부다이의 저층부 격자와 중앙광장을 낮에 보고, 롯폰기 66플라자와 모리 정원을 거쳐 17시 이후 게야키자카를 걸으세요.',
+    stops:['azabu','keyaki','design','nact'], route:['Azabudai Hills Garden Plaza','Azabudai Hills Central Green','Roppongi Hills 66 Plaza','Mohri Garden','Roppongi Keyakizaka Street']
   },
   {
     id:'ginza', name:'긴자 · 명품 거리', slot:'별도 선택 · 특히 저녁', time:'짧게 15–25분',
@@ -742,7 +749,7 @@ function walkCard(spot, key) {
 }
 
 const walkHTML = '<section class="view" id="v-walk"><div class="hero home photo"><img class="ph" src="'+imgURL('img/g/w_hermes.jpg')+'" alt="메종 에르메스 긴자"><div class="hcopy"><p class="en">TOKYO ARCHITECTURE TOUR</p><h1>도쿄 건축 투어</h1><p class="d">셜록현준과 풀어봤어X의 해설을 따라, 이번 여행에서 건물을 볼 이유와 현장에서 볼 디테일을 담았습니다.</p></div></div>'+
-  '<section class="band"><div class="wrap fdl walk-guide"><div class="walk-overview"><h2>이번 여행에서 먼저 볼 곳</h2><p><strong>금요일 오전</strong> 아사쿠사 관광센터 8층에서 센소지까지 내려다보기.</p><p><strong>토요일 낮</strong> 하라카도 옥상과 오모테산도 힐즈 경사로, 네즈 미술관 대나무길과 정원.</p><p><strong>토요일 밤</strong> 게야키자카를 걸은 뒤 아자부다이 가든 플라자의 곡선 격자 보기.</p><p class="walk-source-note">주요 영상 6편은 공개 스크립트를 확인했습니다. ‘영상 참고’ 표시는 공개 영상 소개·챕터를 확인한 자료입니다. 주요 건물의 ‘설계 의도와 오늘의 역할’을 펼치면 공식 설계·운영 자료와 현장 관찰에 근거한 해석을 볼 수 있습니다.</p></div>'+
+  '<section class="band"><div class="wrap fdl walk-guide"><div class="walk-overview"><h2>이번 여행에서 먼저 볼 곳</h2><p><strong>금요일 오전</strong> 아사쿠사 관광센터 8층에서 센소지까지 내려다보기.</p><p><strong>토요일 오전~오후</strong> 메이지 신궁과 다케시타도리에서 출발해 네즈 미술관과 오모테산도 힐즈, 캣스트리트, 미야시타 파크를 거쳐 시부야역 하치코 출구와 17층 촬영지까지.</p><p><strong>토요일 늦은 오후~저녁</strong> 아자부다이 가든 플라자의 곡선 격자를 낮에 보고 17시 이후 롯폰기 게야키자카 조명 보기.</p><p class="walk-source-note">주요 영상 6편은 공개 스크립트를 확인했습니다. ‘영상 참고’ 표시는 공개 영상 소개·챕터를 확인한 자료입니다. 주요 건물의 ‘설계 의도와 오늘의 역할’을 펼치면 공식 설계·운영 자료와 현장 관찰에 근거한 해석을 볼 수 있습니다.</p></div>'+
   '<nav class="walk-jump" aria-label="건축 투어 지역">'+walkAreas.map(area=>'<button type="button" data-walk-jump="'+area.id+'">'+esc(area.name)+'</button>').join('')+'</nav>'+
   walkAreas.map(area=>'<section class="walk-area" aria-labelledby="walk-'+area.id+'"><header class="walk-area-head"><h2 class="fcat" id="walk-'+area.id+'" tabindex="-1">'+esc(area.name)+'</h2><p class="walk-visit">'+esc(area.slot)+' · '+esc(area.time)+'</p><h3>'+esc(area.theme)+'</h3><p>'+esc(area.plan)+'</p>'+
     '<div class="walk-links">'+(area.day?'<a class="wkg" href="#day'+area.day+'">'+area.day+'일차 일정</a>':'')+(area.route?walkLink('구글 지도로 걷는 순서 보기',walkRoute(area.route)):'')+'</div></header>'+

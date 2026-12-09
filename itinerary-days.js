@@ -8,10 +8,11 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external, re
       ['여유가 있을 때 들를 곳', ()=>true]
     ], anchors:['나리타공항 도착','긴자식스 · 점심과 실내 쇼핑','클리닉 방문']},
     3: {hero:'메이지 신궁', groups:[
-      ['신궁 숲에서 오모테산도까지', p=>p.t<'14:00'],
-      ['아오야마의 매장과 네즈 정원', p=>p.t<'17:00'],
-      ['시부야에서 저녁, 롯폰기에서 야경', ()=>true]
-    ], anchors:['메이지 신궁','네즈 미술관 정원','시부야 돈카츠 나기 · 저녁','롯폰기 힐스 · 게야키자카']},
+      ['오전 · 메이지 신궁과 다케시타도리', p=>p.t<'11:00'],
+      ['오모테산도 건축과 캣스트리트', p=>p.t<'13:25'],
+      ['오후 · 시부야와 스크램블 교차로', p=>p.t<'16:00'],
+      ['아자부다이의 오후와 롯폰기의 밤', ()=>true]
+    ], anchors:['메이지 신궁','네즈 미술관 정원','캣스트리트 · 하라주쿠에서 시부야로','시부야역 하치코 출구 · 스크램블 교차로','5 CROSSTIES COFFEE · 스크램블 촬영','아자부다이 힐즈','롯폰기 힐스 · 게야키자카']},
     4: {hero:'츠키지 장외시장', groups:[
       ['츠키지에서 아침, 숙소에서 짐 찾기', p=>p.t<'10:30'],
       ['나리타로 이동해 인천으로', ()=>true]
@@ -22,17 +23,12 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external, re
       '11:20':'12:30', '12:30':'14:00', '14:00':'14:20', '14:20':'14:40', '14:40':'16:45',
       '16:45':'17:45', '18:00':'진료 종료'
     },
-    3: {
-      '09:00':'10:00', '11:00':'11:40', '12:00':'12:30', '12:45':'13:45',
-      '14:00':'14:20', '14:30':'14:50', '15:00':'15:20', '15:30':'15:50',
-      '16:00':'16:45', '19:15':'19:45', '20:00':'20:25', '20:40':'21:15',
-      '21:25':'숙소 도착'
-    },
+    3: {},
     4: {'07:30':'08:30', '10:00':'10:30', '10:30':'12:05', '12:05':'15:05', '15:05':'18:00'}
   };
 
   function scheduleRange(stop, dayNumber) {
-    const end = endTimes[dayNumber][stop.t];
+    const end = stop.end || endTimes[dayNumber][stop.t];
     if (end) return stop.t + '–' + end;
     if (stop.n === '인천국제공항 도착') return stop.t + ' 도착';
     if (stop.n === '진료 후 시바코엔 숙소 복귀') return '진료 후–숙소 도착';
@@ -41,10 +37,20 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external, re
   }
 
   const modes = [['curation','큐레이션'],['timeline','시간표'],['map','지도']];
-  const directions = (from,to,mode='transit')=>'https://www.google.com/maps/dir/?'+new URLSearchParams({api:'1',origin:from,destination:to,travelmode:mode});
+  const directions = (from,to,mode='transit',via=[])=>'https://www.google.com/maps/dir/?'+new URLSearchParams({api:'1',origin:from,destination:to,travelmode:mode,...(via.length?{waypoints:via.join('|')}:{})});
   const transfers = {
     1:[['나리타 → 시바코엔역','Narita International Airport','Shibakoen Station'],['시바코엔역 → 긴자식스','Shibakoen Station','GINZA SIX'],['긴자식스 → 키치조지','GINZA SIX','Kichijoji Station']],
-    3:[['메이지 신궁 → 오모테산도','Meiji Jingu','PORTER Omotesando','walking'],['네즈 미술관 → 나기','Nezu Museum','とんかつ梛 渋谷区宇田川町41-26'],['나기 → 게야키자카','とんかつ梛 渋谷区宇田川町41-26','Roppongi Keyakizaka Street'],['야경 산책 → 도쿄타워','Azabudai Hills','Tokyo Tower','walking']],
+    3:[
+      ['시바코엔 → 메이지 신궁 남참도','Shibakoen Station','Meiji Jingu Harajuku Entrance'],
+      ['메이지 신궁 → 다케시타도리','Meiji Jingu','Takeshita Street Harajuku','walking',['Meiji Jingu Harajuku Entrance']],
+      ['다케시타도리 → 네즈 미술관','Takeshita Street Harajuku','Nezu Museum'],
+      ['아오야마 → 하라주쿠','Nezu Museum','Tokyu Plaza Omotesando Omokado','walking',['Prada Aoyama','Bottega Veneta Omotesando','Omotesando Hills']],
+      ['캣스트리트 → 미야시타 파크','Tokyu Plaza Omotesando Omokado','Miyashita Park Shibuya','walking',['Cat Street Harajuku']],
+      ['나기 → 하치코 출구 → 17층 카페','とんかつ梛 渋谷区宇田川町41-26','5 CROSSTIES COFFEE Shibuya Scramble Square','walking',['JR Shibuya Station Hachiko Exit']],
+      ['시부야 → 가미야초 5번 출구','Shibuya Station','Kamiyacho Station'],
+      ['아자부다이 → 롯폰기 힐즈','Azabudai Hills Central Green','Roppongi Keyakizaka Street','walking',['Roppongi Hills 66 Plaza','Mohri Garden']],
+      ['롯폰기 → 시바코엔 숙소','Roppongi Hills','Shibakoen Station']
+    ],
     4:[['시바코엔역 → 츠키지','Shibakoen Station','Tsukiji Outer Market'],['시바코엔역 → 나리타','Shibakoen Station','Narita International Airport']]
   };
   const station = {ll:[35.6549,139.7498],q:'Shibakoen Station',label:'시바코엔역 · 숙소 인근 기준점'};
@@ -72,27 +78,16 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external, re
   // These are planning allowances, including flexibility within each shopping block.
   const visitPlans={
     '무인양품 긴자':['20–30분','입실 전 여유가 있을 때만 긴자로 이동'],
-    '메이지 신궁':['약 1시간','하라주쿠 쪽 출구에서 오모테산도 방향으로 도보'],
-    '키디랜드 하라주쿠':['20–40분','도보로 포터 오모테산도 이동'],
-    '포터 오모테산도 (요시다 포터)':['20–30분','오모카도 방향으로 도보'],
-    '더현대 오모테산도 (현대백화점) · 점심':['45–60분','점심 후 아오야마 방면 이동'],
-    '꼼데가르송 아오야마':['15–20분','캡틴 선샤인으로 도보'],
-    '캡틴 선샤인 아오야마':['15–20분','크롬하츠 방향으로 도보'],
-    '크롬하츠 아오야마':['15–20분','오라리로 도보 · 대기 시 다음 매장 우선'],
-    '오라리 도쿄':['15–20분','네즈 미술관 방향으로 도보'],
-    '네즈 미술관 정원':['30–45분','시부야 나기로 이동 · 입장 마감 먼저 확인'],
-    '시부야 돈카츠 나기 · 저녁':['70분','식사 후 롯폰기까지 약 25–35분 예상'],
-    '롯폰기 힐스 · 게야키자카':['20–30분','아자부다이 힐즈로 이동'],
-    '아자부다이 힐즈':['15–25분','도쿄타워 쪽으로 도보'],
-    '도쿄타워 야경':['15–25분','시바코엔 숙소로 복귀'],
     '츠키지 장외시장':['30–60분','시바코엔 숙소로 돌아가 짐 찾기 · 대기 길면 생략'],
     '나리타공항 도착 · 출국 준비':['출발 3시간 전 도착 목표','출발 터미널과 탑승구 확인']
   };
+  const minutesAt=time=>Number(time.slice(0,2))*60+Number(time.slice(3,5));
+  const stayMinutes=p=>p.end ? '약 '+(minutesAt(p.end)-minutesAt(p.t))+'분' : '현장에서 조정';
   function facts(p) {
-    const plan=visitPlans[p.n];
+    const plan=p.transfer ? [stayMinutes(p),p.transfer] : visitPlans[p.n];
     return plan?'<dl class="day2-facts"><div><dt>계획상 체류</dt><dd>'+e(plan[0])+'</dd></div><div><dt>다음 이동</dt><dd>'+e(plan[1])+'</dd></div></dl>':'';
   }
-  const picture=p=>ITINERARY_PHOTOS[p.n];
+  const picture=p=>ITINERARY_PHOTOS[p.n] || (p.photoPath ? {src:p.photoPath,caption:p.n} : null);
   function figure(photo) {
     if(!photo)return '';
     return '<div class="day2-photos"><figure><img loading="lazy" src="'+e(photo.src)+'" alt="'+e(photo.caption)+'"><figcaption>'+e(photo.caption)+(photo.credit?' · '+(photo.source?external(photo.credit,photo.source):e(photo.credit)):'')+(photo.license?' · '+external(photo.license[0],photo.license[1]):'')+'</figcaption></figure></div>';
@@ -101,7 +96,7 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external, re
     const range=scheduleRange(p,n).match(/^(\d\d):(\d\d)–(\d\d):(\d\d)$/);
     const minutes=range && (Number(range[3])-Number(range[1]))*60+Number(range[4])-Number(range[2]);
     const next=days[n-1].s[i+1];
-    const nextText=visitPlans[p.n]?.[1] || (next?'다음 일정 · '+name(next):'이날 일정 마무리');
+    const nextText=p.transfer || visitPlans[p.n]?.[1] || (next?'다음 일정 · '+name(next):'이날 일정 마무리');
     return {time:scheduleRange(p,n), duration:minutes>0?'약 '+minutes+'분':visitPlans[p.n]?.[0]||'현장에서 조정', place:name(p), status:status(p), transfer:nextText};
   }
   function mapView(day,n) {
@@ -112,15 +107,16 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external, re
       const loc=locations(p);
       if(!loc.ll&&!loc.q)return '';
       const title=loc.ll?'<button data-it-pin="'+i+'">'+e(mapLabel(p))+'</button>':mapLink(p);
-      return '<li>'+title+(loc.ll?'':' · '+e(name(p)))+'<p>'+e(scheduleRange(p,n))+(visitPlans[p.n]?' · '+e(visitPlans[p.n][1]):'')+'</p></li>';
+      return '<li>'+title+(loc.ll?'':' · '+e(name(p)))+'<p>'+e(scheduleRange(p,n))+(p.transfer||visitPlans[p.n]?' · '+e(p.transfer||visitPlans[p.n][1]):'')+'</p></li>';
     }).join('');
     return '<h2>'+e(day.area)+' 동선</h2><div class="day2-links day2-routes">'+
-      transfers[n].map(([label,from,to,mode])=>external(label,directions(from,to,mode))).join('')+
+      transfers[n].map(([label,from,to,mode,via])=>external(label,directions(from,to,mode,via))).join('')+
       '</div><label class="day2-map-label" for="it-location-'+n+'">지도에 표시할 장소</label><select id="it-location-'+n+'" data-it-location><option value="">전체 보기</option>'+options+
       '</select><div class="it-map" aria-label="'+n+'일차 방문 장소 지도"></div><p class="day2-map-caption">번호를 누르면 해당 장소가 열립니다. 이동 구간의 길찾기는 위 링크에서 확인하세요.</p><p data-it-selection aria-live="polite"></p>'+
       '<h3>구간별 이동 안내</h3><ol class="day2-map-stops">'+rows+'</ol>';
   }
   function card(p,i,n) {
+    if(n===3) return '<article class="dc2 day2-card day3-stop'+(picture(p)?'':' day3-no-photo')+'" id="it-stop-'+n+'-'+i+'" data-it-stop="'+i+'" tabindex="-1">'+figure(picture(p))+'<div class="day2-copy"><div class="day2-card-head"><h3>'+e(name(p))+'</h3></div><p class="day3-sub" lang="ja">'+e(p.j)+'</p><p class="day3-time"><time>'+e(scheduleRange(p,n))+'</time> · '+status(p)+'</p><p>'+e(description(p))+'</p><button type="button" class="day2-open-detail" data-it-detail="'+i+'" aria-haspopup="dialog" aria-label="'+e(name(p))+' 상세 보기">상세 보기 →</button></div></article>';
     return '<article class="dc2 day2-card" id="it-stop-'+n+'-'+i+'" data-it-stop="'+i+'" tabindex="-1">'+figure(picture(p))+'<div class="day2-copy"><div class="day2-card-head"><time>'+e(scheduleRange(p,n))+'</time><span class="tag">'+status(p)+'</span></div><h3>'+e(name(p))+'</h3>'+(p.j?'<p class="jp" lang="ja">'+e(p.j)+'</p>':'')+'<p>'+e(description(p))+'</p>'+'<button type="button" class="day2-open-detail" data-it-detail="'+i+'" aria-haspopup="dialog" aria-label="'+e(name(p))+' 상세 보기">상세 보기 →</button>'+facts(p)+'<footer class="day2-links">'+mapLink(p)+'</footer></div></article>';
   }
   function render(day,n) {

@@ -23,3 +23,20 @@
 .itinerary-view .day2-panel-content .day2-photos img{height:auto;max-height:340px;object-fit:contain}
 .itinerary-view .day2-copy footer:empty{display:none}
 .itinerary-view .day2-summary{margin-top:24px}
+
+#v-day3 .day3-stop{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:start;padding:14px;border-radius:14px;box-shadow:none}
+#v-day3 .day3-no-photo{grid-template-columns:minmax(0,1fr)}
+#v-day3 .day3-stop .day2-photos,#v-day3 .day3-stop figure{display:block;margin:0}
+#v-day3 .day3-stop .day2-photos img{width:132px;height:100px;object-fit:cover;border-radius:8px;display:block;aspect-ratio:auto}
+#v-day3 .day3-stop figcaption{display:none}
+#v-day3 .day3-stop .day2-copy{padding:0;min-width:0}
+#v-day3 .day3-stop .day2-card-head{display:flex;align-items:center;justify-content:flex-start;margin:0;padding:0;border:0}
+#v-day3 .day3-stop h3{margin:0;font-size:18px}
+#v-day3 .day3-stop p{margin:0;font-size:14px;line-height:1.55}
+#v-day3 .day3-stop .day3-sub{margin:2px 0 4px;font-size:13px;color:var(--soft)}
+#v-day3 .day3-stop .day3-time{margin:0 0 6px;font-size:13px;font-weight:700;color:#a70024}
+#v-day3 .day3-stop .day2-open-detail{display:inline-block;margin-top:6px;padding:3px 8px;font-size:13px}
+@media(max-width:600px){
+  #v-day3 .day3-stop:not(.day3-no-photo){grid-template-columns:96px minmax(0,1fr)}
+  #v-day3 .day3-stop .day2-photos img{width:96px;height:76px}
+}

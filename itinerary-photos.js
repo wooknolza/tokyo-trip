@@ -1,4 +1,44 @@
 const ITINERARY_PHOTOS = {
+  "하라주쿠 · 오모카도와 하라카도": {
+    "src": "img/omokado.jpg",
+    "caption": "오모카도 거울 입구",
+    "credit": "Basile Morin",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ]
+  },
+  "미야시타 파크": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/%E5%AE%AE%E4%B8%8B%E5%85%AC%E5%9C%92%20Miyashita%20Park%20%E6%B8%8B%E8%B0%B7%20Shibuya%20(55524031234).jpg?width=600",
+    "caption": "시부야 미야시타 파크",
+    "credit": "nagi usano",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%AE%AE%E4%B8%8B%E5%85%AC%E5%9C%92_Miyashita_Park_%E6%B8%8B%E8%B0%B7_Shibuya_(55524031234).jpg",
+    "license": [
+      "CC BY 4.0",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ]
+  },
+  "시부야역 하치코 출구 · 스크램블 교차로": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Hachiko%20statue%20at%20Shibuya%2C%20Tokyo%2C%20Japan.jpg?width=600",
+    "caption": "시부야역 하치코 광장의 동상",
+    "credit": "Joli Rumi",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Hachiko_statue_at_Shibuya%2C_Tokyo%2C_Japan.jpg",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ]
+  },
+  "시부야 돈카츠 나기 · 점심": {
+    "src": "https://tblg.k-img.com/restaurant/images/Rvw/359933/320x320_square_19ff2505f4219203cae72fbf81f39ef1.jpg",
+    "caption": "돈카츠 나기 메뉴 사진",
+    "credit": "타베로그",
+    "source": "https://tabelog.com/tokyo/A1303/A130301/13319750/"
+  },
+  "5 CROSSTIES COFFEE · 스크램블 촬영": {
+    "src": "img/shibuyasky.jpg",
+    "caption": "시부야 스크램블 스퀘어 건물 참고 사진",
+    "credit": "Syced · CC0"
+  },
   "나리타공항 도착": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Narita_Airport_Terminal_2_exterior.jpg/500px-Narita_Airport_Terminal_2_exterior.jpg",
     "caption": "낮의 나리타공항 제2터미널 외관 · 공항 참고 사진",
