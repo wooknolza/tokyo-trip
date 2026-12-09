@@ -7,12 +7,12 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external, re
       ['긴자식스 점심과 키치조지 예약', p=>!p.optional],
       ['여유가 있을 때 들를 곳', ()=>true]
     ], anchors:['나리타공항 도착','긴자식스 · 점심과 실내 쇼핑','클리닉 방문']},
-    3: {hero:'메이지 신궁', groups:[
-      ['오전 · 메이지 신궁과 다케시타도리', p=>p.t<'10:39'],
-      ['오모테산도 큰길을 걸어 아오야마로', p=>p.t<'13:00'],
-      ['캣스트리트에서 시부야로', p=>p.t<'16:00'],
-      ['아자부다이의 오후와 롯폰기의 밤', ()=>true]
-    ], anchors:['메이지 신궁','네즈 미술관 · 외관과 카페','캣스트리트 · 하라주쿠에서 시부야로','시부야역 하치코 출구 · 스크램블 교차로','5 CROSSTIES COFFEE · 스크램블 촬영','아자부다이 힐즈','롯폰기 힐스 · 게야키자카']},
+    3: {hero:'네즈 미술관 · 외관과 카페', groups:[
+      ['오전 · 네즈 정원 카페와 아오야마', p=>p.t<'11:05'],
+      ['오모테산도 돈카츠 점심과 큰길 쇼핑', p=>p.t<'13:41'],
+      ['다케시타도리·메이지 신궁에서 시부야로', p=>p.t<'17:00'],
+      ['아자부다이와 롯폰기의 밤', ()=>true]
+    ], anchors:['네즈 미술관 · 외관과 카페','tonkatsu.jp · 점심','다케시타도리','메이지 신궁','5 CROSSTIES COFFEE · 스크램블 촬영','아자부다이 힐즈','롯폰기 힐즈 · 게야키자카']},
     4: {hero:'츠키지 장외시장', groups:[
       ['츠키지에서 아침, 숙소에서 짐 찾기', p=>p.t<'10:30'],
       ['나리타로 이동해 인천으로', ()=>true]
@@ -41,17 +41,18 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external, re
   const transfers = {
     1:[['나리타 → 시바코엔역','Narita International Airport','Shibakoen Station'],['시바코엔역 → 긴자식스','Shibakoen Station','GINZA SIX'],['긴자식스 → 키치조지','GINZA SIX','Kichijoji Station']],
     3:[
-      ['시바코엔 → 메이지 신궁 남참도','Shibakoen Station','Meiji Jingu Harajuku Entrance'],
-      ['메이지 신궁 → 다케시타도리','Meiji Jingu','Takeshita Street Harajuku','walking',['Meiji Jingu Harajuku Entrance']],
-      ['다케시타도리 → 하라주쿠 사거리','Takeshita Street Harajuku','Tokyu Plaza Omotesando Omokado','walking'],
-      ['하라주쿠 → 오모테산도 힐즈','Tokyu Plaza Omotesando Omokado','Omotesando Hills','walking',['GYRE Omotesando','Dior Omotesando','Louis Vuitton Omotesando']],
-      ['오모테산도 힐즈 → 오모테산도역','Omotesando Hills','One Omotesando Tokyo','walking',['Bottega Veneta Omotesando','BOSS Store Omotesando']],
-      ['오모테산도역 → 네즈 미술관','One Omotesando Tokyo','Nezu Museum','walking',['Spiral Aoyama','Prada Aoyama']],
-      ['네즈 미술관 → 캣스트리트 → 점심','Nezu Museum','とんかつ梛 渋谷区宇田川町41-26','walking',['35.66482,139.70405']],
-      ['점심 → 미야시타 파크 → 하치코 → 17층 카페','とんかつ梛 渋谷区宇田川町41-26','5 CROSSTIES COFFEE Shibuya Scramble Square','walking',['Miyashita Park Shibuya','JR Shibuya Station Hachiko Exit']],
-      ['시부야 → 가미야초 5번 출구','Shibuya Station','Kamiyacho Station'],
-      ['아자부다이 → 롯폰기 힐즈','Azabudai Hills Central Green','Roppongi Keyakizaka Street','walking',['Roppongi Hills 66 Plaza','Mohri Garden']],
-      ['롯폰기 → 시바코엔 숙소','Roppongi Hills','Shibakoen Station']
+      ['시바코엔 → 네즈 미술관','Shibakoen Station','Nezu Museum'],
+      ['네즈 미술관 → 프라다 → 원 오모테산도','Nezu Museum','One Omotesando Tokyo','walking',['Prada Aoyama']],
+      ['원 오모테산도 → tonkatsu.jp','One Omotesando Tokyo','tonkatsu.jp 表参道 北青山3-9-9','walking'],
+      ['예비 · tonkatsu.jp → 멘 긴자 오노데라','tonkatsu.jp 表参道 北青山3-9-9','麺 銀座おのでら 本店 北青山3-5-40','walking'],
+      ['tonkatsu.jp → 오모테산도 힐즈','tonkatsu.jp 表参道 北青山3-9-9','Omotesando Hills','walking',['BOSS Store Omotesando']],
+      ['오모테산도 힐즈 → 하라주쿠 사거리','Omotesando Hills','Tokyu Plaza Omotesando Omokado','walking',['Louis Vuitton Omotesando','Dior Omotesando','GYRE Omotesando']],
+      ['오모카도 → 다케시타도리 → 메이지 신궁','Tokyu Plaza Omotesando Omokado','Meiji Jingu','walking',['Takeshita Street Harajuku','Meiji Jingu Harajuku Entrance']],
+      ['메이지 신궁 → 캣스트리트 → 미야시타 파크','Meiji Jingu Harajuku Entrance','Miyashita Park Shibuya','walking',['Cat Street Harajuku']],
+      ['미야시타 파크 → 하치코 → 17층 카페','Miyashita Park Shibuya','5 CROSSTIES COFFEE Shibuya Scramble Square','walking',['JR Shibuya Station Hachiko Exit']],
+      ['시부야 → 아자부다이 힐즈 (택시)','Shibuya Scramble Square','Azabudai Hills','driving'],
+      ['아자부다이 → 롯폰기 힐즈 (택시)','Azabudai Hills Central Green','Roppongi Hills 66 Plaza','driving'],
+      ['롯폰기 → 시바코엔 숙소 (택시)','Roppongi Hills','Shibakoen Station','driving']
     ],
     4:[['시바코엔역 → 츠키지','Shibakoen Station','Tsukiji Outer Market'],['시바코엔역 → 나리타','Shibakoen Station','Narita International Airport']]
   };
