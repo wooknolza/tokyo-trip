@@ -453,7 +453,7 @@ const walkPlaces = {
     base:'오모테산도 힐즈',
     why:'안도 다다오가 느티나무 가로수의 높이에 맞춰 건물 높이를 낮추고 실내 매장을 지하로 확장했습니다. 셜록현준이 설명한 대로, 거리의 경사가 실내 경사로에서 반복됩니다.',
     see:'중앙 아트리움에서 램프 한 구간을 걸어 보고, 바깥 동쪽 끝에서 옛 도준카이 아파트의 모습을 재현한 동도 확인하세요.',
-    visit:'12:12 · 옛 토즈 빌딩에서 하라주쿠 쪽으로 이동하며',
+    visit:'11:05 · 하라주쿠에서 아오야마 쪽으로 이동하며',
     videos:[['sherlock','28:24']], official:'https://www.omotesandohills.com/information/about/architect.html'
   },
   dior: {
@@ -611,16 +611,16 @@ const walkAreas = [
     route:['Asakusa Culture Tourist Information Center','Senso-ji Main Hall Asakusa']
   },
   {
-    id:'omotesando', name:'오모테산도 · 아오야마 · 하라주쿠', day:3, slot:'12/12 토 · 오전~낮', time:'11:00–12:55',
+    id:'omotesando', name:'하라주쿠 · 오모테산도 · 아오야마', day:3, slot:'12/12 토 · 오전~낮', time:'10:35–12:40',
     theme:'느티나무가 만든 거리와 건물',
-    plan:'메이지 신궁과 다케시타도리를 거친 뒤, 네즈 미술관에서 건축 관람을 시작해 프라다와 옛 토즈 빌딩을 보고, 오모테산도 힐즈와 디올을 지나 하라주쿠 사거리로 걸어요. 하라카도는 외관을 보고, 맞은편 오모카도에서 6층 옥상으로 오릅니다.',
-    stops:['nezu','prada','tods','hills','dior','omokado','harakado','one'],
-    route:['Nezu Museum','Prada Aoyama','Bottega Veneta Omotesando','Omotesando Hills','Tokyu Plaza Omotesando Omokado']
+    plan:'메이지 신궁과 다케시타도리를 거친 뒤 하라주쿠 사거리에서 하라카도 외관과 오모카도 옥상을 봅니다. 오모테산도 큰길을 아오야마 방향으로 올라가며 디올, 오모테산도 힐즈, 옛 토즈와 프라다를 보고 네즈 미술관에 도착합니다.',
+    stops:['omokado','harakado','dior','hills','tods','one','prada','nezu'],
+    route:['Tokyu Plaza Omotesando Omokado','Omotesando Hills','Bottega Veneta Omotesando','Prada Aoyama','Nezu Museum']
   },
   {
     id:'shibuya', name:'시부야', day:3, slot:'12/12 토 · 오후', time:'13:00–15:25',
     theme:'옥상 공원에서 스크램블 교차로까지',
-    plan:'캣스트리트를 따라 미야시타 파크에 도착하고, 점심 뒤 하치코 출구와 스크램블 스퀘어 동관 17층에서 교차로를 지상과 위에서 비교해 보세요.',
+    plan:'네즈 미술관에서 아오야마 골목과 캣스트리트 남쪽 구간을 지나 미야시타 파크에 도착하고, 점심 뒤 하치코 출구와 스크램블 스퀘어 동관 17층에서 교차로를 지상과 위에서 비교해 보세요.',
     stops:['miyashita','hachiko','station'], route:['Miyashita Park Shibuya','JR Shibuya Station Hachiko Exit','5 CROSSTIES COFFEE Shibuya Scramble Square']
   },
   {
@@ -749,7 +749,7 @@ function walkCard(spot, key) {
 }
 
 const walkHTML = '<section class="view" id="v-walk"><div class="hero home photo"><img class="ph" src="'+imgURL('img/g/w_hermes.jpg')+'" alt="메종 에르메스 긴자"><div class="hcopy"><p class="en">TOKYO ARCHITECTURE TOUR</p><h1>도쿄 건축 투어</h1><p class="d">셜록현준과 풀어봤어X의 해설을 따라, 이번 여행에서 건물을 볼 이유와 현장에서 볼 디테일을 담았습니다.</p></div></div>'+
-  '<section class="band"><div class="wrap fdl walk-guide"><div class="walk-overview"><h2>이번 여행에서 먼저 볼 곳</h2><p><strong>금요일 오전</strong> 아사쿠사 관광센터 8층에서 센소지까지 내려다보기.</p><p><strong>토요일 오전~오후</strong> 메이지 신궁과 다케시타도리에서 출발해 네즈 미술관과 오모테산도 힐즈, 캣스트리트, 미야시타 파크를 거쳐 시부야역 하치코 출구와 17층 촬영지까지.</p><p><strong>토요일 늦은 오후~저녁</strong> 아자부다이 가든 플라자의 곡선 격자를 낮에 보고 17시 이후 롯폰기 게야키자카 조명 보기.</p><p class="walk-source-note">주요 영상 6편은 공개 스크립트를 확인했습니다. ‘영상 참고’ 표시는 공개 영상 소개·챕터를 확인한 자료입니다. 주요 건물의 ‘설계 의도와 오늘의 역할’을 펼치면 공식 설계·운영 자료와 현장 관찰에 근거한 해석을 볼 수 있습니다.</p></div>'+
+  '<section class="band"><div class="wrap fdl walk-guide"><div class="walk-overview"><h2>이번 여행에서 먼저 볼 곳</h2><p><strong>금요일 오전</strong> 아사쿠사 관광센터 8층에서 센소지까지 내려다보기.</p><p><strong>토요일 오전~오후</strong> 메이지 신궁과 다케시타도리에서 출발해 오모테산도 힐즈와 네즈 미술관, 캣스트리트, 미야시타 파크를 거쳐 시부야역 하치코 출구와 17층 촬영지까지.</p><p><strong>토요일 늦은 오후~저녁</strong> 아자부다이 가든 플라자의 곡선 격자를 낮에 보고 17시 이후 롯폰기 게야키자카 조명 보기.</p><p class="walk-source-note">주요 영상 6편은 공개 스크립트를 확인했습니다. ‘영상 참고’ 표시는 공개 영상 소개·챕터를 확인한 자료입니다. 주요 건물의 ‘설계 의도와 오늘의 역할’을 펼치면 공식 설계·운영 자료와 현장 관찰에 근거한 해석을 볼 수 있습니다.</p></div>'+
   '<nav class="walk-jump" aria-label="건축 투어 지역">'+walkAreas.map(area=>'<button type="button" data-walk-jump="'+area.id+'">'+esc(area.name)+'</button>').join('')+'</nav>'+
   walkAreas.map(area=>'<section class="walk-area" aria-labelledby="walk-'+area.id+'"><header class="walk-area-head"><h2 class="fcat" id="walk-'+area.id+'" tabindex="-1">'+esc(area.name)+'</h2><p class="walk-visit">'+esc(area.slot)+' · '+esc(area.time)+'</p><h3>'+esc(area.theme)+'</h3><p>'+esc(area.plan)+'</p>'+
     '<div class="walk-links">'+(area.day?'<a class="wkg" href="#day'+area.day+'">'+area.day+'일차 일정</a>':'')+(area.route?walkLink('구글 지도로 걷는 순서 보기',walkRoute(area.route)):'')+'</div></header>'+

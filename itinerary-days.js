@@ -8,9 +8,9 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external, re
       ['여유가 있을 때 들를 곳', ()=>true]
     ], anchors:['나리타공항 도착','긴자식스 · 점심과 실내 쇼핑','클리닉 방문']},
     3: {hero:'메이지 신궁', groups:[
-      ['오전 · 메이지 신궁과 다케시타도리', p=>p.t<'11:00'],
-      ['오모테산도 건축과 캣스트리트', p=>p.t<'13:25'],
-      ['오후 · 시부야와 스크램블 교차로', p=>p.t<'16:00'],
+      ['오전 · 메이지 신궁과 다케시타도리', p=>p.t<'10:35'],
+      ['오모테산도 큰길을 걸어 아오야마로', p=>p.t<'13:00'],
+      ['캣스트리트에서 시부야로', p=>p.t<'16:00'],
       ['아자부다이의 오후와 롯폰기의 밤', ()=>true]
     ], anchors:['메이지 신궁','네즈 미술관 정원','캣스트리트 · 하라주쿠에서 시부야로','시부야역 하치코 출구 · 스크램블 교차로','5 CROSSTIES COFFEE · 스크램블 촬영','아자부다이 힐즈','롯폰기 힐스 · 게야키자카']},
     4: {hero:'츠키지 장외시장', groups:[
@@ -43,9 +43,9 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external, re
     3:[
       ['시바코엔 → 메이지 신궁 남참도','Shibakoen Station','Meiji Jingu Harajuku Entrance'],
       ['메이지 신궁 → 다케시타도리','Meiji Jingu','Takeshita Street Harajuku','walking',['Meiji Jingu Harajuku Entrance']],
-      ['다케시타도리 → 네즈 미술관','Takeshita Street Harajuku','Nezu Museum'],
-      ['아오야마 → 하라주쿠','Nezu Museum','Tokyu Plaza Omotesando Omokado','walking',['Prada Aoyama','Bottega Veneta Omotesando','Omotesando Hills']],
-      ['캣스트리트 → 미야시타 파크','Tokyu Plaza Omotesando Omokado','Miyashita Park Shibuya','walking',['Cat Street Harajuku']],
+      ['다케시타도리 → 하라주쿠 사거리','Takeshita Street Harajuku','Tokyu Plaza Omotesando Omokado','walking'],
+      ['오모테산도 큰길 → 아오야마','Tokyu Plaza Omotesando Omokado','Nezu Museum','walking',['Omotesando Hills','Bottega Veneta Omotesando','Prada Aoyama']],
+      ['네즈 미술관 → 미야시타 파크','Nezu Museum','Miyashita Park Shibuya','walking',['35.66482,139.70405']],
       ['나기 → 하치코 출구 → 17층 카페','とんかつ梛 渋谷区宇田川町41-26','5 CROSSTIES COFFEE Shibuya Scramble Square','walking',['JR Shibuya Station Hachiko Exit']],
       ['시부야 → 가미야초 5번 출구','Shibuya Station','Kamiyacho Station'],
       ['아자부다이 → 롯폰기 힐즈','Azabudai Hills Central Green','Roppongi Keyakizaka Street','walking',['Roppongi Hills 66 Plaza','Mohri Garden']],
