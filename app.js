@@ -449,11 +449,23 @@ const walkPlaces = {
     videos:[['omote','3:54'],['omote','4:32'],['sherlock','33:38']],
     official:'https://www.tokyu-plaza.com/harakado/information/detail/85'
   },
+  gyre: {
+    n:'GYRE', j:'ジャイル', q:'GYRE Omotesando', a:'MVRDV · 다케나카공무점 (2007)',
+    why:'층을 조금씩 돌려 쌓아 생긴 바깥 공간을 테라스와 계단으로 연결했습니다. 건물에 붙은 보행로가 거리의 경험을 위층까지 이어줍니다.',
+    see:'모서리에서 위를 보며 층마다 돌출되는 방향과 테라스의 폭이 어떻게 달라지는지 보세요.',
+    visit:'10:55 무렵 · 디올·루이비통과 함께 외관', official:'https://mvrdv.com/projects/105/gyre'
+  },
+  vuitton: {
+    n:'루이비통 오모테산도', j:'ルイ・ヴィトン表参道', q:'Louis Vuitton Omotesando', a:'아오키 준 (2002)',
+    why:'직육면체 사이의 틈에 구조를 넣어 상자를 불규칙하게 쌓았습니다. 금속망과 유리 같은 서로 다른 재료가 브랜드의 여러 진열 공간을 거리에서 읽히게 합니다.',
+    see:'보도에서 한두 걸음씩 옮기며 금속망과 유리에 비친 빛의 차이를 보세요.',
+    visit:'GYRE·디올과 함께 외관', official:'https://www.aokijun.com/en/works/louis-vuitton-omotesando/'
+  },
   hills: {
     base:'오모테산도 힐즈',
     why:'안도 다다오가 느티나무 가로수의 높이에 맞춰 건물 높이를 낮추고 실내 매장을 지하로 확장했습니다. 셜록현준이 설명한 대로, 거리의 경사가 실내 경사로에서 반복됩니다.',
     see:'중앙 아트리움에서 램프 한 구간을 걸어 보고, 바깥 동쪽 끝에서 옛 도준카이 아파트의 모습을 재현한 동도 확인하세요.',
-    visit:'11:05 · 하라주쿠에서 아오야마 쪽으로 이동하며',
+    visit:'11:12 · 하라주쿠에서 아오야마 쪽으로 이동하며',
     videos:[['sherlock','28:24']], official:'https://www.omotesandohills.com/information/about/architect.html'
   },
   dior: {
@@ -472,6 +484,12 @@ const walkPlaces = {
     videos:[['sherlock','25:34'],['omote','6:40']],
     official:'https://www.kering.com/en/news/kering-opens-new-japan-headquarters-in-omotesando-tokyo/'
   },
+  boss: {
+    n:'오모테산도 케야키 빌딩 · BOSS', j:'表参道けやきビル', q:'BOSS Store Omotesando', a:'단 노리히코 (2013)',
+    why:'몸통이 잘록한 유리 입면 덕분에 옆 건물의 측면이 드러납니다. 이토 도요의 가지 구조를 정면과 측면에서 함께 읽기 좋은 위치입니다.',
+    see:'옛 토즈 빌딩과 BOSS가 한 화면에 들어오는 건너편 보도에서 두 외벽을 비교해 보세요.',
+    visit:'11:30 옛 토즈 빌딩과 함께 외관', official:'https://asset.japan.travel/image/upload/v1749638073/pdf/2025_TIC/202506/Contemporary_Works_by_Well-known_Architects_In_The_Omotesando_Area.pdf'
+  },
   one: {
     n:'원 오모테산도', j:'ONE表参道', q:'One Omotesando Tokyo', a:'구마 겐고 (2003)',
     why:'풀어봤어X가 소개한 건물은 가로수의 재료를 입면으로 가져옵니다. 옛 토즈의 콘크리트 가지를 보고 나면 세로 목재 루버와의 대비가 뚜렷합니다.',
@@ -479,11 +497,23 @@ const walkPlaces = {
     visit:'5분 · 외관',
     videos:[['omote','8:19']], official:'https://kkaa.co.jp/en/project/one-omotesando/'
   },
+  spiral: {
+    n:'스파이럴', j:'スパイラル', q:'Spiral Aoyama', a:'마키 후미히코 (1985)',
+    why:'전시와 공연, 카페가 들어가는 복합 문화공간을 작은 도형이 모인 외관으로 풀었습니다. 큰 로고 없이 건물 표면의 구성만으로 여러 내부 공간의 스케일을 드러냅니다.',
+    see:'아오야마도리에서 원형과 계단형 윤곽, 알루미늄과 유리의 경계를 찾아보세요.',
+    visit:'11:42 원 오모테산도와 함께 외관', official:'https://www.maki-and-associates.co.jp/projects/SAC?lang=en'
+  },
+  sunny: {
+    n:'써니힐스 미나미아오야마', j:'サニーヒルズ南青山', q:'SunnyHills Minami Aoyama', a:'구마 겐고 (2013)',
+    why:'전통 목재 접합법 지고쿠구미를 3차원 구조로 확장해 가느다란 목재가 촘촘히 얽힌 외피를 만들었습니다.',
+    see:'골목 모서리에서 목재가 교차하는 각도와 격자 사이로 거리와 건물 내부가 번갈아 비치는 모습을 봅니다.',
+    visit:'선택 도보 우회 · 프라다와 네즈 사이 약 15–20분 추가', official:'https://kkaa.co.jp/en/project/sunnyhills-at-minami-aoyama/'
+  },
   prada: {
     base:'프라다 아오야마', n:'프라다 아오야마 · 맞은편 미우미우',
     why:'두 매장 모두 헤르조그 & 드 뫼롱 설계인데, 프라다는 오목·볼록·평면 유리가 섞인 격자이고 미우미우는 살짝 열린 금속 상자처럼 보입니다. 같은 설계자가 브랜드마다 거리에서 보이는 정도를 다르게 조절한 사례입니다.',
     see:'프라다는 모서리에서 유리에 비치는 풍경을 보고, 미우미우는 비스듬히 서서 들어 올린 듯한 금속 외벽 아래의 입구를 보세요.',
-    visit:'10–15분 · 두 곳 모두 외관 관람 가능',
+    visit:'11:54 · 프라다와 미우미우 모두 외관 관람',
     videos:[['sherlock','19:28'],['sherlock','20:17']]
   },
   nezu: {
@@ -612,9 +642,9 @@ const walkAreas = [
   },
   {
     id:'omotesando', name:'하라주쿠 · 오모테산도 · 아오야마', day:3, slot:'12/12 토 · 오전~낮', time:'10:35–12:45',
-    theme:'느티나무가 만든 거리와 건물',
-    plan:'메이지 신궁과 다케시타도리를 거친 뒤 하라주쿠 사거리에서 하라카도 외관과 오모카도 옥상을 봅니다. 오모테산도 큰길을 아오야마 방향으로 올라가며 디올, 오모테산도 힐즈, 옛 토즈와 프라다를 보고 네즈 미술관에 도착합니다.',
-    stops:['omokado','harakado','dior','hills','tods','one','prada','nezu'],
+    theme:'외벽과 가로수가 만드는 거리',
+    plan:'메이지 신궁과 다케시타도리를 거친 뒤 하라주쿠 사거리에서 하라카도 외관과 오모카도 옥상을 봅니다. 아오야마 방향으로 올라가며 GYRE·디올·루이비통, 옛 토즈·BOSS, 원 오모테산도·스파이럴, 프라다·미우미우를 차례로 비교합니다. 명품 매장은 외관 관람으로 잡았고, 써니힐스는 시간 여유가 있을 때 골목으로 들르는 선택 코스입니다.',
+    stops:['omokado','harakado','gyre','dior','vuitton','hills','tods','boss','one','spiral','prada','nezu','sunny'],
     route:['Tokyu Plaza Omotesando Omokado','Omotesando Hills','Bottega Veneta Omotesando','Prada Aoyama','Nezu Museum']
   },
   {
