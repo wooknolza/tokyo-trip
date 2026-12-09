@@ -93,6 +93,19 @@
       const c = e.target.closest('.oa-card'); if (!c) return;
       e.stopPropagation();
       on(c.dataset.oa, true);
+      const it = items.find(x => x.letter === c.dataset.oa), panel = section.querySelector('.day2-detail-panel');
+      if (!it || !panel) return;
+      const p = it.p;
+      panel.querySelector('h2').textContent = it.letter+'. '+p.n;
+      panel.querySelector('.day2-panel-content').innerHTML =
+        '<p class="day2-panel-meta">오모테산도 건축 산책 · 시간 미정</p>'+
+        '<p class="jp" lang="en">'+esc(p.j)+'</p>'+
+        (p.img?'<figure class="day2-panel-photo"><img src="'+esc(p.img)+'" alt="'+esc(p.n)+'"><figcaption>'+esc(p.n)+'</figcaption></figure>':'')+
+        '<section><h3>어떤 건물인가요?</h3><p>'+esc(p.w)+'</p></section>'+
+        (window.ARCH_HTML_OR_NOTE ? window.ARCH_HTML_OR_NOTE(p.n) : '')+
+        '<section><h3>방문 정보</h3><dl class="day2-facts"><div><dt>설계</dt><dd>'+esc(p.a)+'</dd></div>'+(p.tp?'<div><dt>알아두면 좋아요</dt><dd>'+esc(p.tp)+'</dd></div>':'')+'</dl></section>'+
+        '<div class="day2-links"><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.j)+(p.id?'&query_place_id='+esc(p.id):'')+'" target="_blank" rel="noopener">구글 지도 ↗</a></div>';
+      panel.showModal(); panel.querySelector('.day2-panel-content').scrollTop = 0;
     }, true);
   });
 })();
