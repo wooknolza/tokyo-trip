@@ -1,5 +1,5 @@
 // Shared itinerary views for the arrival, city walk and departure days.
-function createItineraryViews({days, escape, themeIntro, storyHTML, external}) {
+function createItineraryViews({days, escape, themeIntro, storyHTML, external, renderTimetable}) {
   const e = escape;
   const plans = {
     1: {hero:'나리타공항 도착', groups:[
@@ -102,7 +102,7 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external}) {
     const minutes=range && (Number(range[3])-Number(range[1]))*60+Number(range[4])-Number(range[2]);
     const next=days[n-1].s[i+1];
     const nextText=visitPlans[p.n]?.[1] || (next?'다음 일정 · '+name(next):'이날 일정 마무리');
-    return '<dl><div><dt>예상 소요</dt><dd>'+e(minutes>0?'약 '+minutes+'분':visitPlans[p.n]?.[0]||'현장에서 조정')+'</dd></div><div><dt>다음 이동</dt><dd>'+e(nextText)+'</dd></div></dl>';
+    return {time:scheduleRange(p,n), duration:minutes>0?'약 '+minutes+'분':visitPlans[p.n]?.[0]||'현장에서 조정', place:name(p), status:status(p), transfer:nextText};
   }
   function mapView(day,n) {
     const stops=day.s;
@@ -130,7 +130,7 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external}) {
     const prev=n===1?'#home':'#day'+(n-1), next=n===4?'#home':'#day'+(n+1);
     return '<section class="view itinerary-view" id="v-day'+n+'" data-it-day="'+n+'" style="--c:var('+day.c+')"><div class="hero sub photo day2-hero"><img class="ph" src="'+e(hero.src)+'" alt="'+e(hero.caption)+'"><div class="hcopy"><div class="wrap"><p class="en">'+e(day.en)+'</p><h1>'+e(day.title)+'</h1><p class="d">'+e(day.sum)+'</p></div></div></div>'+themeIntro(day,n-1)+'<div class="wrap day2-main"><div class="day2-summary">'+plan.anchors.map(k=>stops.find(p=>p.n===k)).filter(Boolean).map(p=>'<div><b>'+e(scheduleRange(p,n))+'</b><span>'+e(name(p))+'</span></div>').join('')+'</div><div class="day2-switch" role="group" aria-label="'+n+'일차 보기">'+modes.map(([id,title],i)=>'<button type="button" data-it-mode="'+id+'" aria-controls="'+base+id+'" aria-pressed="'+(i===0)+'">'+title+'</button>').join('')+'</div>'+
       '<div id="'+base+'curation">'+plan.groups.map(([title],i)=>!buckets[i].length?'':'<section class="day2-phase"><h2>'+title+'</h2><div class="day2-cards">'+buckets[i].join('')+'</div></section>').join('')+'</div>'+
-      '<section id="'+base+'timeline" class="it-timeline" hidden><h2>'+n+'일차 시간표</h2><p>장소를 누르면 큐레이션의 해당 카드로 이동합니다. 체류와 이동시간은 계획 기준입니다.</p><ol class="day2-timeline">'+stops.map((p,i)=>'<li><time>'+e(scheduleRange(p,n))+'</time><div><button type="button" data-it-card="'+i+'">'+e(name(p))+'</button><span>'+status(p)+'</span></div>'+timelineFacts(p,n,i)+'</li>').join('')+'</ol></section>'+
+      renderTimetable(n,stops.map((p,i)=>timelineFacts(p,n,i)))+
       '<section id="'+base+'map" class="asakusa-map" hidden>'+mapView(day,n)+'</section>'+
       '<dialog class="day2-detail-panel" aria-labelledby="'+base+'title"><div class="day2-panel-shell"><header class="day2-panel-header"><h2 id="'+base+'title"></h2><button class="day2-panel-close" aria-label="상세 닫기">×</button></header><div class="day2-panel-content"></div></div></dialog><div class="pn"><a href="'+prev+'">← '+(n===1?'홈':(n-1)+'일차')+'</a><a class="nx" href="'+next+'">'+(n===4?'홈':(n+1)+'일차')+' →</a></div></div></section>';
   }
@@ -194,3 +194,4 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external}) {
   }
   return {render,init};
 }
+

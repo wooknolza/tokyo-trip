@@ -313,13 +313,32 @@ footer{background:var(--card);color:var(--soft);font-size:14px;text-align:center
 .d2c-left .leaflet-container{height:34vh;min-height:220px}.d2c-left .day2-routes,.d2c-hint{display:none}.d2c-right .day2-phase h2{position:static}
 .d2c-right .day2-card{scroll-margin-top:calc(96px + 34vh + 30px)}}
 .d2c-left .day2-map-label,.d2c-left [aria-live]:empty{display:none}
-.d2c-left details,.d2c-right details.d2c-timetable{margin:.65rem 0}
+.d2c-left details{margin:.65rem 0}
 .d2c-left details[open]{max-height:28vh;overflow:auto}
 .d2c-left details .day2-map-stops{columns:1}
 .d2c-grid summary{cursor:pointer;font-weight:700}
 .d2c-left select{width:100%;margin-bottom:.3rem}
-.d2c-left :is(#day2-route-map, .it-map){height:clamp(260px,58vh,690px);min-height:0}
+.d2c-left :is(#day2-route-map, .it-map){height:clamp(180px,41dvh,510px);min-height:0}
 @media(max-width:900px){.d2c-left :is(#day2-route-map, .it-map){height:clamp(155px,28dvh,300px)}.d2c-left details[open]{max-height:14dvh}.d2c-right .day2-card{scroll-margin-top:calc(112px + 35vh)}}
 
 .day2-switch[hidden]{display:none!important}
 .d2c-left details[open] .day2-routes{display:flex}
+.trip-timetable h2{margin:.8rem 0 .45rem;font-size:1.15rem;letter-spacing:-.03em}
+.timetable-scroll{max-height:34dvh;overflow:auto;border:1px solid var(--rule);border-radius:8px;background:white}
+.trip-timetable table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:14px;line-height:1.45}
+.trip-timetable .time-col{width:27%}.trip-timetable .place-col{width:32%}
+.trip-timetable th,.trip-timetable td{padding:.45rem .55rem;text-align:left;vertical-align:top;overflow-wrap:anywhere;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.trip-timetable th{position:sticky;top:0;background:#f2efeb;color:var(--ink);z-index:1}
+.trip-timetable tr>:last-child{border-right:0}.trip-timetable tbody tr:last-child td{border-bottom:0}
+.trip-timetable tbody tr:nth-child(even){background:#faf9f7}
+.trip-timetable td b{font-variant-numeric:tabular-nums;color:#92203b}
+.trip-timetable td small{display:block;color:var(--soft);margin-top:.15rem}
+.trip-timetable button{font:inherit;font-weight:700;color:var(--ink);border:0;padding:0;background:transparent;text-align:left;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+@media(max-width:900px){
+  .d2c-left{display:contents}
+  .d2c-left :is(#day2-route-map, .it-map){position:sticky;top:96px;z-index:5;margin:0}
+  .timetable-scroll{max-height:none}
+  .trip-timetable h2{margin-top:0}
+  .trip-timetable th,.trip-timetable td{padding:.4rem}
+}
+

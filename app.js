@@ -182,11 +182,13 @@ function day2Card(stop, index) {
     '</footer></div></article>';
 }
 
-function day2Timeline(stops) {
-  return '<ol class="day2-timeline">'+stops.map((stop,i)=>{
-    const {transfer}=DAY2_DETAILS[stop.t];
-    return '<li><time>'+esc(day2Range(stop))+'</time><div><button type="button" data-day2-card="'+i+'">'+esc(stop.n)+'</button><span>'+esc(day2Status(stop))+'</span></div><dl><div><dt>체류</dt><dd>'+esc(day2Duration(stop))+'</dd></div><div><dt>다음 이동</dt><dd>'+esc(transfer)+'</dd></div></dl></li>';
-  }).join('')+'</ol>';
+function renderTimetable(day, rows) {
+  return '<section id="'+(day===2?'day2':'it-'+day)+'-timeline" class="trip-timetable" hidden>'+
+    '<h2 id="timetable-title-'+day+'">'+day+'일차 시간표</h2><div class="timetable-scroll" role="region" tabindex="0" aria-labelledby="timetable-title-'+day+'">'+
+    '<table aria-labelledby="timetable-title-'+day+'"><colgroup><col class="time-col"><col class="place-col"><col></colgroup><thead><tr><th scope="col">시간</th><th scope="col">장소·일정</th><th scope="col">다음 이동</th></tr></thead><tbody>'+
+    rows.map(({time, duration, place, status, transfer},i)=>'<tr><td><b>'+esc(time)+'</b><small>'+esc(duration)+'</small></td>'+
+      '<td><button type="button" '+(day===2?'data-day2-card':'data-it-card')+'="'+i+'">'+esc(place)+'</button><small>'+esc(status)+'</small></td>'+
+      '<td>'+esc(transfer)+'</td></tr>').join('')+'</tbody></table></div></section>';
 }
 
 function day2Map(day) {
@@ -237,7 +239,7 @@ function day2HTML(day) {
     '<div class="day2-switch" role="group" aria-label="2일차 보기">'+[['curation','큐레이션'],['timeline','시간표'],['map','지도']].map(([id,label],i)=>'<button type="button" data-day2-mode="'+id+'" aria-controls="day2-'+id+'" aria-pressed="'+(i===0)+'">'+label+'</button>').join('')+'</div>'+
     '<div id="day2-curation"><p class="day2-note">종료 시각과 이동시간은 계획 기준입니다. 원화는 1엔 = 8.2원으로 환산했습니다.</p>'+
     DAY2_PHASES.map(([from,to,name])=>'<section class="day2-phase"><h2>'+name+'</h2><div class="day2-cards">'+day.s.slice(from,to).map((stop,i)=>day2Card(stop,from+i)).join('')+'</div></section>').join('')+'</div>'+
-    '<section id="day2-timeline" hidden><h2>12월 11일 시간표</h2><p>장소를 누르면 상세 카드로 이동합니다. 체류와 이동시간은 계획 기준입니다.</p>'+day2Timeline(day.s)+'</section>'+
+    renderTimetable(2,day.s.map(stop=>({time:day2Range(stop),duration:day2Duration(stop),place:stop.n,status:day2Status(stop),transfer:DAY2_DETAILS[stop.t].transfer})))+
     '<section id="day2-map" hidden>'+day2Map(day)+'</section>'+
     ginzaShoppingHTML()+
     '<dialog class="day2-detail-panel" aria-labelledby="day2-panel-title"><div class="day2-panel-shell">'+
@@ -389,7 +391,7 @@ function initDay2() {
   });
 }
 
-const itineraries = createItineraryViews({days:D, escape:esc, themeIntro, storyHTML, external:day2External});
+const itineraries = createItineraryViews({days:D, escape:esc, themeIntro, storyHTML, external:day2External, renderTimetable});
 const dayHTML = (day,index) => index === 1 ? day2HTML(day) : itineraries.render(day,index+1);
 const moreHTML=p=>p.more?'<ul class="more">'+p.more.map(m=>'<li>'+esc(m).replace(/&lt;b&gt;(.*?)&lt;\/b&gt;/,'<b>$1</b>')+'</li>').join('')+'</ul>':'';
 const gal=p=>{const a=[];if(has(p.img))a.push('img/'+p.img+'.jpg');if(p.photo)a.push(p.photo);(GAL[p.g]||[]).forEach(f=>{if(a.length<4)a.push('img/g/'+f+'.jpg');});return a;};
@@ -816,3 +818,4 @@ ck.addEventListener('change',e=>{const m=e.target.id.match(/^ck(\d+)$/);if(!m)re
 document.getElementById('cred').textContent='사진 출처 — 위키미디어 공용: '+IMGS.filter(k=>CRED[k]&&!CRED[k].includes('사용자')).map(k=>CRED[k]).join(' · ')+' · 하얏트 리젠시 도쿄: Fotointheworld (CC BY 4.0), Another Believer (CC BY-SA 4.0), Matt @ PEK (CC BY-SA 2.0) · 카이센동 예시: yoppy (CC BY 2.0), Arashiyama (CC BY-SA 3.0), Arnaud 25 (CC BY-SA 4.0), RuinDig/Yuki Uchida (CC BY 4.0), FASTILY (CC BY-SA 4.0), Misei sen (CC BY 4.0), pelican (CC BY-SA 2.0), Savannah Rivka (CC BY-SA 4.0), Osumi Akari (CC BY-SA 4.0), KimonBerlin (CC BY-SA 2.0) · 장어·덴푸라: 663highland (CC BY 2.5), OiMax (CC BY 2.0), Dai@dai-a-log (CC BY 2.0), Unaju box tokyo (CC BY-SA 3.0), 江戸村のとくぞう (CC BY-SA 4.0), pelican (CC BY-SA 2.0), Kentin (CC BY-SA 4.0) · 건축 산책: Jean-Pierre Dalbéra (CC BY 2.0), Basile Morin (CC BY-SA 4.0), Wpcpey (CC BY-SA 4.0), Tak1701d (퍼블릭 도메인), 藤沢ぐぺ (CC0), Retail buildings/LV Ginza 20241021 (CC BY 4.0), Elliot Zach (CC BY 2.0), Kakidai (CC BY-SA 4.0), Angaurits (CC BY-SA 3.0), Wiiii (CC BY-SA 3.0), DXR (CC BY-SA 4.0) / 무인양품·이토야 사진은 직접 받은 사진';
 show();
 }
+

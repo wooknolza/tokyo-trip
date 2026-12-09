@@ -26,16 +26,12 @@
     const label = mapSection.querySelector('label');
     const mapDetails = document.createElement('details');
     mapDetails.innerHTML = '<summary>지도 장소와 구간별 이동</summary>';
-    left.append(mapEl, mapDetails);
+    left.append(mapEl, timeline, mapDetails);
     mapDetails.append(label, select, routeLinks);
     const selection = mapSection.querySelector('[aria-live]');
     if(selection) mapDetails.append(selection);
     mapDetails.append(mapSection.querySelector('.day2-map-stops'));
-    const timeDetails = document.createElement('details');
-    timeDetails.className = 'd2c-timetable';
-    timeDetails.innerHTML = '<summary>시간표 한눈에 보기</summary>';
-    right.append(timeDetails, curation);
-    timeDetails.append(timeline);
+    right.append(curation);
     const shopping = section.querySelector('.ginza-shops');
     if(shopping) right.append(shopping);
     switcher.hidden = true;
@@ -46,7 +42,7 @@
       cards.set(index,card);
       const hop = Array.from(card.querySelectorAll('.day2-facts dt')).find(dt=>dt.textContent==='다음 이동');
       const nextText = hop?.nextElementSibling?.textContent ||
-        timeline.querySelectorAll('li')[index]?.querySelector('dl div:last-child dd')?.textContent;
+        timeline.querySelector('tbody').rows[index]?.cells[2].textContent;
       if(nextText && index < D[day-1].s.length-1) {
         const line = document.createElement('div');
         line.className = 'd2c-hop';
@@ -75,7 +71,6 @@
     function showCard(index) {
       const card=cards.get(index);
       if(!card)return;
-      timeDetails.open=false;
       activate(index,false);
       card.focus({preventScroll:true});
       card.scrollIntoView({block:'start',behavior:'instant'});
@@ -108,7 +103,7 @@
     function track(){
       frame=0;
       if(!map || !section.classList.contains('on'))return;
-      const top=window.innerWidth<=900?left.getBoundingClientRect().bottom+20:125;
+      const top=window.innerWidth<=900?mapEl.getBoundingClientRect().bottom+20:125;
       const visible=Array.from(cards.entries()).find(([,card])=>{
         const box=card.getBoundingClientRect();
         return box.bottom>top && box.top<window.innerHeight;
@@ -133,3 +128,4 @@
     [1,2,3,4].forEach(day=>enhance(document.getElementById('v-day'+day),day));
   });
 })();
+
