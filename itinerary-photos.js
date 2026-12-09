@@ -125,7 +125,7 @@ const ITINERARY_PHOTOS = {
     "src": "img/meiji.jpg",
     "caption": "메이지 신궁의 도리이와 숲길 · 주간"
   },
-  "네즈 미술관 정원": {
+  "네즈 미술관 · 외관과 카페": {
     "src": "img/nezu.jpg",
     "caption": "네즈 미술관의 연못과 정원 · 주간 관람 참고"
   },

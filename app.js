@@ -488,10 +488,10 @@ const walkPlaces = {
   },
   nezu: {
     base:'네즈 미술관',
-    why:'셜록현준이 좋아한 것은 대나무와 깊은 처마를 따라 도시 밖으로 빠져나가는 듯한 진입 동선과, 건물 뒤로 내려가는 정원입니다. 매장 외관 위주인 이날 코스에서 내부 공간까지 경험할 수 있는 곳입니다.',
+    why:'셜록현준이 좋아한 것은 대나무와 깊은 처마를 따라 도시 밖으로 빠져나가는 듯한 진입 동선과, 건물 뒤로 내려가는 정원입니다. 이날은 외관과 대나무 진입로를 보고 정원 속 카페에 들릅니다.',
     see:'길에서 바로 입구로 자르지 말고 대나무 길을 끝까지 걸은 뒤, 정원으로 내려가며 처마와 지형이 어떻게 연결되는지 보세요.',
-    visit:'35–50분 · 12/12 10:00–17:00, 입장 16:30까지 · 성인 온라인 ¥1,400 / 당일 ¥1,600',
-    videos:[['sherlock','1:07']], official:'https://www.nezu-muse.or.jp/en/exhibitions/current/'
+    visit:'12:05–12:45 · 외관과 NEZUCAFÉ · 카페 이용도 입장권 필요 (온라인 ¥1,400 / 현장 ¥1,600)',
+    videos:[['sherlock','1:07']], official:'https://www.nezu-muse.or.jp/jp/visit/cafe/'
   },
   miyashita: {
     n:'미야시타 파크', j:'渋谷区立宮下公園', q:'Miyashita Park Shibuya', a:'닛켄설계 · 다케나카공무점 (2020)',
@@ -611,14 +611,14 @@ const walkAreas = [
     route:['Asakusa Culture Tourist Information Center','Senso-ji Main Hall Asakusa']
   },
   {
-    id:'omotesando', name:'하라주쿠 · 오모테산도 · 아오야마', day:3, slot:'12/12 토 · 오전~낮', time:'10:35–12:40',
+    id:'omotesando', name:'하라주쿠 · 오모테산도 · 아오야마', day:3, slot:'12/12 토 · 오전~낮', time:'10:35–12:45',
     theme:'느티나무가 만든 거리와 건물',
     plan:'메이지 신궁과 다케시타도리를 거친 뒤 하라주쿠 사거리에서 하라카도 외관과 오모카도 옥상을 봅니다. 오모테산도 큰길을 아오야마 방향으로 올라가며 디올, 오모테산도 힐즈, 옛 토즈와 프라다를 보고 네즈 미술관에 도착합니다.',
     stops:['omokado','harakado','dior','hills','tods','one','prada','nezu'],
     route:['Tokyu Plaza Omotesando Omokado','Omotesando Hills','Bottega Veneta Omotesando','Prada Aoyama','Nezu Museum']
   },
   {
-    id:'shibuya', name:'시부야', day:3, slot:'12/12 토 · 오후', time:'13:00–15:25',
+    id:'shibuya', name:'시부야', day:3, slot:'12/12 토 · 오후', time:'13:05–15:25',
     theme:'옥상 공원에서 스크램블 교차로까지',
     plan:'네즈 미술관에서 아오야마 골목과 캣스트리트 남쪽 구간을 지나 미야시타 파크에 도착하고, 점심 뒤 하치코 출구와 스크램블 스퀘어 동관 17층에서 교차로를 지상과 위에서 비교해 보세요.',
     stops:['miyashita','hachiko','station'], route:['Miyashita Park Shibuya','JR Shibuya Station Hachiko Exit','5 CROSSTIES COFFEE Shibuya Scramble Square']
