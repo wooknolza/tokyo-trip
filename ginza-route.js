@@ -47,6 +47,22 @@
     {n:'돈키호테 긴자 본관', j:'Don Quijote Ginza Honkan', k:'24시간', ll:[35.667122,139.7618936], id:'ChIJE1wGD-iLGGARyisyYKXJcV8', h:'24시간',
      w:'과자·화장품·잡화·가방까지 파는 잡화 할인점입니다. 24시간 열려 있어서 다른 매장이 닫은 뒤에도 선물을 채우기 좋습니다.', tp:'순서를 뒤로 미뤄도 되는 곳이에요'}
   ];
+  // Photos for shops: local files, or Wikimedia Commons (credit shown under the photo in the panel).
+  const CM = f => 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=800';
+  const PHOTO = {
+    '무인양품 긴자':{img:'img/g/muji0.jpg'},
+    '마로니에게이트 긴자 2 (유니클로 도쿄·GU·다이소)':{img:'img/g/uniqlo0.jpg'},
+    '긴자 로프트':{img:CM('Loft in Ginza 201912.jpg'), cap:'사진: Wpcpey · CC BY 4.0 · Wikimedia Commons'},
+    '긴자 이토야':{img:'img/itoya.jpg'},
+    '마쓰야 긴자':{img:CM('Matsuya Ginza 20170311.jpg'), cap:'사진: ITA-ATU · CC BY-SA 4.0 · Wikimedia Commons'},
+    '긴자 미쓰코시':{img:'img/g/mitsukoshi1.jpg'},
+    '와코 · 기무라야 총본점':{img:CM('Ginza Wako 20241021.jpg'), cap:'사진: Supanut Arunoprayote · CC BY 4.0 · Wikimedia Commons'},
+    '규쿄도':{img:CM('Tokyo Kyukyodo, Ginza - Nov 1, 2017.jpg'), cap:'사진: gonzo honma · CC BY 2.0 · Wikimedia Commons'},
+    '유니클로 긴자 플래그십':{img:CM('Uniqlo Ginza 2018.jpg'), cap:'사진: Wpcpey · CC BY-SA 4.0 · Wikimedia Commons'},
+    '시세이도 파라 긴자 (살롱 드 카페)':{img:CM('Shiseido Parlour 2019.jpg'), cap:'사진: 毒島みるく · CC0 · Wikimedia Commons'},
+    '하쿠힌칸 토이파크':{img:CM('Ginza hakuhinkan 2014.jpg'), cap:'사진: Kentin · CC BY-SA 4.0 · Wikimedia Commons'},
+    '돈키호테 긴자 본관':{img:CM('Don Quijote Ginza -01.jpg'), cap:'사진: Aimaimyi · CC BY-SA 3.0 · Wikimedia Commons'}
+  };
   const ORDER = [['s',0],['s',1],['a','미키모토 긴자 2'],['s',2],['s',3],['a','샤넬 긴자'],['s',4],['s',5],['s',6],['s',7],['s',8],
     ['a','메종 에르메스'],['a','긴자 소니 파크'],['a','긴자노보 (옛 도큐플라자 긴자)'],['s',11],['s',10],['s',9],['a','루이비통 긴자 나미키'],
     ['s',14],['s',15],['s',13],['a','니콜라스 G. 하이에크 센터'],['s',12],['a','가부키자']];
@@ -78,6 +94,7 @@
     '.gz-links{margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:13px}'+
     '.gz-links .day2-open-detail{margin:0}'+
     '.gz-hop{margin:0 0 0 18px;padding:7px 0 7px 18px;border-left:2px dashed #94a3b8;font-size:13px;color:var(--soft)}'+
+    '.gz-pp img{max-height:380px;object-fit:cover}'+
     '.gz-legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 0;font-size:13px}.gz-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}'+
     '.gz-pin{display:grid;place-items:center;border:2px solid #fff;border-radius:50%;color:#fff;font-weight:800;font-size:11px;box-shadow:0 1px 4px #0005}'+
     '.gz-pin.gz-pin-on{background:#111!important;box-shadow:0 0 0 4px #7a5a1266,0 2px 6px #0006}'+
@@ -98,7 +115,7 @@
         const w = WALK.find(x => x.n === '긴자 식스') || {};
         return Object.assign({}, w, sh, {kind:'a', tags:['건축', sh.k], det:'긴자 식스'});
       }
-      return Object.assign({}, sh, {kind:'s', tags:[sh.k]});
+      return Object.assign({}, sh, PHOTO[sh.n] || {}, {kind:'s', tags:[sh.k]});
     }).filter(Boolean);
     stops.forEach(s => { s.det = s.det || s.n; s.d = DET[s.det] || SDET[s.n]; s.c = s.kind === 'a' ? GOLD : TEAL; });
 
@@ -162,7 +179,7 @@
       panel.querySelector('.day2-panel-content').innerHTML =
         '<p class="day2-panel-meta">긴자 걷는 순서 · '+(p.kind==='a'?'건축':'쇼핑')+' · 시간 미정</p>'+
         '<p class="jp" lang="en">'+esc(p.j)+'</p>'+
-        (p.img?'<figure class="day2-panel-photo"><img src="'+esc(p.img)+'" alt="'+esc(p.n)+'"><figcaption>'+esc(p.n)+'</figcaption></figure>':'')+
+        (p.img?'<figure class="day2-panel-photo gz-pp"><img src="'+esc(p.img)+'" alt="'+esc(p.n)+'" referrerpolicy="no-referrer"><figcaption>'+esc(p.cap||p.n)+'</figcaption></figure>':'')+
         '<section><h3>어떤 곳인가요?</h3><p>'+esc(d[0])+'</p></section>'+
         '<section><h3>'+(p.kind==='a'?'건물은 어떤 모양인가요?':'가서 뭘 보면 좋나요?')+'</h3><p>'+esc(d[1])+'</p></section>'+
         '<section><h3>'+(p.kind==='a'?'가서 뭘 보면 좋나요?':'알아두면 좋아요')+'</h3><p>'+esc(d[2])+'</p></section>'+
