@@ -29,7 +29,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 const PLANE='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>';
 const gm=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q)+(p.id?'&query_place_id='+p.id:'');
-const route=d=>{if(d===D[0])return 'https://www.google.com/maps/dir/?api=1&origin=Narita+International+Airport&destination=Kichijoji+Station&waypoints=Shibakoen+Station+Tokyo';if(d.walkingRoute)return 'https://www.google.com/maps/dir/?api=1&origin=Kura+Sushi+Asakusa+ROX&destination=Ginza+Station+Tokyo&travelmode=transit';const pts=d.s.flatMap(p=>p.ll?[p.ll.join(',')]:p.routeQuery?[p.routeQuery]:[]);const w=pts.slice(1,-1).join('|');return 'https://www.google.com/maps/dir/?api=1&origin='+pts[0]+'&destination='+pts[pts.length-1]+(w?'&waypoints='+encodeURIComponent(w):'');};
+const route=d=>{if(d===D[0])return 'https://www.google.com/maps/dir/?api=1&origin=Narita+International+Airport&destination=Kichijoji+Station&waypoints=Shibakoen+Station+Tokyo';if(d.walkingRoute)return 'https://www.google.com/maps/dir/?api=1&origin=Asahi+Beer+Tower+Tokyo&destination=Ginza+Station+Tokyo&travelmode=transit';const pts=d.s.flatMap(p=>p.ll?[p.ll.join(',')]:p.routeQuery?[p.routeQuery]:[]);const w=pts.slice(1,-1).join('|');return 'https://www.google.com/maps/dir/?api=1&origin='+pts[0]+'&destination='+pts[pts.length-1]+(w?'&waypoints='+encodeURIComponent(w):'');};
 D.forEach(d=>{let k=0;d.s.forEach(p=>{if(p.ll&&!p.air&&!p.optional)p.k=++k;});});
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 function city(lm){
@@ -103,7 +103,7 @@ function tripRainHTML(dayIndex) {
 }
 
 function themeIntro(d,i){const c=DAY_THEMES[i];return tripRainHTML(i)+'<section class="band editorial-theme"><div class="wrap"><p class="editorial-label">DAY 0'+(i+1)+' · '+c.label+'</p><div class="theme-intent"><h2>이 날을 이렇게 기획한 이유</h2><p>'+esc(c.why)+'</p></div><div class="theme-phases">'+c.phases.map(([time,title,text])=>'<article><small>'+esc(time)+'</small><h3>'+esc(title)+'</h3><p>'+esc(text)+'</p></article>').join('')+'</div><div class="theme-decisions"><p><b>하루의 기준점</b>'+esc(c.anchor)+'</p><p><b>앉아서 쉬기</b>'+esc(c.rest)+'</p><p><b>무리하지 않는 기준</b>'+esc(c.skip)+'</p></div></div></section>';}
-function tripEditorial(){return '<section class="band trip-editorial"><div class="wrap"><p class="editorial-label">FOUR DAYS, WITH A POINT OF VIEW</p><div class="theme-intent"><h2>장소마다 이야기가 있고,<br>하루마다 이유가 있는 여행.</h2><p>어머니와 함께 시바코엔을 거점으로. 장소의 배경을 알고, 현장에서 볼 것을 고르고, 식사와 휴식을 사이에 넣습니다. 확정된 예약과 앞으로 확인할 계획을 구분했습니다.</p></div><div class="trip-decisions"><span><small>숙소 예약 확정</small><b>시바코엔 에어비앤비</b></span><span><small>귀국편 변경 반영</small><b>12/13 WE0504 · 15:05 → 18:00</b></span><span><small>식당</small><b>마에카와 점심 · 쿠라스시 이른 저녁</b></span></div><div class="theme-chapters">'+DAY_THEMES.map((c,i)=>'<a href="#day'+(i+1)+'" style="--c:var('+D[i].c+')"><div class="theme-photo"><img loading="lazy" src="'+esc(i===1?DAY2_PHOTO.src:ITINERARY_PHOTOS[['나리타공항 도착','','메이지 신궁','츠키지 장외시장'][i]].src)+'" alt="'+esc(D[i].area)+'"><strong>0'+(i+1)+'</strong></div><div class="theme-chapter-copy"><small>'+c.label+'</small><h3>'+esc(c.title)+'</h3><p>'+esc(c.why)+'</p><span>이 날의 이야기와 동선 →</span></div></a>').join('')+'</div></div></section>';}
+function tripEditorial(){return '<section class="band trip-editorial"><div class="wrap"><p class="editorial-label">FOUR DAYS, WITH A POINT OF VIEW</p><div class="theme-intent"><h2>장소마다 이야기가 있고,<br>하루마다 이유가 있는 여행.</h2><p>어머니와 함께 시바코엔을 거점으로. 장소의 배경을 알고, 현장에서 볼 것을 고르고, 식사와 휴식을 사이에 넣습니다. 확정된 예약과 앞으로 확인할 계획을 구분했습니다.</p></div><div class="trip-decisions"><span><small>숙소 예약 확정</small><b>시바코엔 에어비앤비</b></span><span><small>귀국편 변경 반영</small><b>12/13 WE0504 · 15:05 → 18:00</b></span><span><small>식당</small><b>마에카와 점심 · 저녁은 긴자에서 자유</b></span></div><div class="theme-chapters">'+DAY_THEMES.map((c,i)=>'<a href="#day'+(i+1)+'" style="--c:var('+D[i].c+')"><div class="theme-photo"><img loading="lazy" src="'+esc(i===1?DAY2_PHOTO.src:ITINERARY_PHOTOS[['나리타공항 도착','','메이지 신궁','츠키지 장외시장'][i]].src)+'" alt="'+esc(D[i].area)+'"><strong>0'+(i+1)+'</strong></div><div class="theme-chapter-copy"><small>'+c.label+'</small><h3>'+esc(c.title)+'</h3><p>'+esc(c.why)+'</p><span>이 날의 이야기와 동선 →</span></div></a>').join('')+'</div></div></section>';}
 function researchEvidence(f){if(!f.checked)return '';return '<section class="sec food-research"><h4>메뉴·가격 · 공개 메뉴 기준</h4><p>확인 '+esc(f.checked)+' · 세금 포함 · 1엔=8.2원 · 방문일 가격 변동 가능</p><table><thead><tr><th>메뉴</th><th>엔</th><th>원화</th></tr></thead><tbody>'+f.menu.map(([label,yen])=>'<tr><td>'+esc(label)+'</td><td>¥'+yen.toLocaleString('ko-KR')+'</td><td>'+Math.round(yen*8.2).toLocaleString('ko-KR')+'원</td></tr>').join('')+'</tbody></table><h4>방문 후기에서 확인한 점</h4>'+f.reviews.map(r=>'<article class="review-note"><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.label)+' ↗</a><p>'+esc(r.text)+'</p></article>').join('')+'<h4>확인한 자료</h4><div class="story-sources">'+f.sources.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>').join('')+'</div><p class="research-note">사진: <a href="'+esc(f.photoSource)+'" target="_blank" rel="noopener">'+esc(f.photoCredit)+'</a>. 평점은 구글 지도·타베로그의 조회일 누적값이며 이전 매장 후기가 섞일 수 있습니다.</p></section>';}
 
 const homeHTML='<section class="view" id="v-home"><div class="hero home'+(has('home')?' photo':'')+'">'+(has('home')?'<img class="ph" src="'+imgURL('img/home.jpg')+'" alt="도쿄역 마루노우치 광장과 빌딩들">':city('tower'))+'<div class="hcopy"><p class="en">FOUR DAYS IN TOKYO</p><h1>도쿄, 3박 4일</h1><p class="d">어머니와 함께 시바코엔에서 시작하는 나흘. 장소의 배경을 알고, 좋아하는 공간을 고르고, 식사와 야경을 여유 있게 즐깁니다.</p><div class="chips"><span>시바코엔 에어비앤비 예약 확정</span><span>12/10 목 → 12/13 일 · 3박 4일</span><span>나리타 도착 OZ102</span><span>지하철 + 택시</span></div></div></div>'
@@ -120,8 +120,7 @@ function walkingURL(stops) {
 
 const DAY2_PHASES = [
   [0, 6, '아사쿠사의 아침'],
-  [6, 9, '장어 점심과 스미다강'],
-  [9, 10, '아사쿠사에서 이른 저녁']
+  [6, 9, '장어 점심과 스미다강']
 ];
 
 function day2External(label, url) {
@@ -195,18 +194,17 @@ function day2Map(day) {
   const stops=day.s;
   const legs=[
     ['오전 산책',['09:20','09:40','09:50','10:20','11:00']],
-    ['점심 후 강 건너기',['11:00','11:30','13:00','13:20']],
-    ['아사히 → 쿠라스시',['13:20','17:00']]
+    ['점심 후 강 건너기',['11:00','11:30','13:00','13:20']]
   ];
   return '<div class="asakusa-map"><h2>아사쿠사·긴자 동선</h2><p>빨간 선 옆에 구간별 예상 도보 시간을 표시했습니다. 번호를 누르면 장소와 방문 시간이 열립니다.</p>'+
     '<div class="day2-links day2-routes">'+legs.map(([label,times])=>{
       const points=times.map(time=>stops.find(stop=>stop.t===time));
       return day2External(label,walkingURL(points));
-    }).join('')+day2External('쿠라스시 → 긴자역 · 대중교통','https://www.google.com/maps/dir/?api=1&origin=Kura+Sushi+Asakusa+ROX&destination=Ginza+Station+Tokyo&travelmode=transit')+'</div>'+
+    }).join('')+day2External('아사히 → 긴자역 · 대중교통','https://www.google.com/maps/dir/?api=1&origin=Asahi+Beer+Tower+Tokyo&destination=Ginza+Station+Tokyo&travelmode=transit')+'</div>'+
     '<label class="day2-map-label" for="day2-location">지도에 표시할 장소</label><select id="day2-location"><option value="">아사쿠사·긴자 전체 보기</option>'+
     stops.filter(day2MapQuery).map(stop=>'<option value="'+esc(day2MapQuery(stop))+'">'+esc(stop.k+' · '+day2Range(stop)+' '+stop.n)+'</option>').join('')+'</select>'+
     '<div id="day2-route-map" aria-label="방문 순서와 도보 경로 지도"></div>'+
-    '<p class="day2-map-caption">빨간 선은 아사쿠사 문화관광센터에서 아사히 본사까지의 도보 구간입니다. 저녁에는 쿠라스시에서 걸어서 다와라마치역으로 가서 긴자선을 탑니다. 세부 일정의 예상 시간은 아래 목록에서 확인할 수 있습니다. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">지도 수정</a></p>'+
+    '<p class="day2-map-caption">빨간 선은 아사쿠사 문화관광센터에서 아사히 본사까지의 도보 구간입니다. 스카이룸을 나오면 아즈마바시를 건너 아사쿠사역에서 긴자선을 타고 긴자로 갑니다. 세부 일정의 예상 시간은 아래 목록에서 확인할 수 있습니다. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">지도 수정</a></p>'+
     '<p id="day2-map-selection" aria-live="polite"></p>'+
     '<h3>구간별 이동수단과 소요시간</h3><ol class="day2-map-stops">'+stops.map(stop=>{
       const query=day2MapQuery(stop);
@@ -224,8 +222,8 @@ function ginzaShoppingHTML() {
     ).join('');
     return '<div><h3>'+esc(title)+'</h3><ul>'+rows+'</ul></div>';
   }).join('');
-  return '<section class="day2-phase ginza-shops"><h2>저녁 식사 후 · 긴자 자유 쇼핑</h2>'+
-    '<p>다와라마치역에서 긴자선으로 긴자역까지 이동합니다. 두 매장은 가까우니 걷다가 마음 가는 곳부터 들르세요.</p>'+
+  return '<section class="day2-phase ginza-shops"><h2>오후 · 긴자 자유 쇼핑</h2>'+
+    '<p>아사쿠사역에서 긴자선을 타면 약 17분 만에 긴자역에 도착합니다. 저녁은 쇼핑하다가 긴자에서 편한 곳을 고르세요. 두 매장은 가까우니 걷다가 마음 가는 곳부터 들르세요.</p>'+
     '<div class="ginza-shop-groups">'+groups+'</div></section>';
 }
 
@@ -233,9 +231,9 @@ function day2HTML(day) {
   return '<section class="view" id="v-day2" style="--c:var(--d2)">'+
     '<div class="hero sub photo day2-hero"><img class="ph" src="'+esc(DAY2_PHOTO.src)+'" alt="스미다강 너머 아사히 본사와 도쿄 스카이트리">'+
     '<div class="hcopy"><div class="wrap"><p class="en">DAY 02 / 2026.12.11 FRI</p><h1>아사쿠사에서 긴자의 저녁까지</h1>'+
-    '<p class="d">스미다강을 건너 아사히에서 쉬고, 17시 아사쿠사 ROX에서 초밥을 먹습니다. 저녁에는 긴자선으로 이동해 무인양품과 유니클로를 중심으로 자유롭게 쇼핑합니다.</p></div></div></div>'+
+    '<p class="d">스미다강을 건너 아사히 스카이룸에서 쉰 뒤, 오후에 긴자선으로 이동해 무인양품과 유니클로를 중심으로 자유롭게 쇼핑합니다.</p></div></div></div>'+
     themeIntro(day,1)+'<div class="wrap day2-main"><p class="day2-credit">'+day2External('히어로 사진 · Kakidai (CC BY-SA 3.0)',DAY2_PHOTO.credit)+'</p>'+
-    '<div class="day2-summary"><div><b>09:20–10:55</b><span>문화관광센터와 센소지</span></div><div><b>11:30–12:40</b><span>마에카와 장어덮밥</span></div><div><b>13:20–13:55</b><span>아사히 스카이룸</span></div><div><b>17:00–18:00</b><span>쿠라스시 · 식사 후 긴자선</span></div></div>'+
+    '<div class="day2-summary"><div><b>09:20–10:55</b><span>문화관광센터와 센소지</span></div><div><b>11:30–12:40</b><span>마에카와 장어덮밥</span></div><div><b>13:20–13:55</b><span>아사히 스카이룸</span></div><div><b>14:00–</b><span>긴자선으로 이동 · 긴자 자유 쇼핑</span></div></div>'+
     '<div class="day2-switch" role="group" aria-label="2일차 보기">'+[['curation','큐레이션'],['timeline','시간표'],['map','지도']].map(([id,label],i)=>'<button type="button" data-day2-mode="'+id+'" aria-controls="day2-'+id+'" aria-pressed="'+(i===0)+'">'+label+'</button>').join('')+'</div>'+
     '<div id="day2-curation"><p class="day2-note">종료 시각과 이동시간은 계획 기준입니다. 원화는 1엔 = 8.2원으로 환산했습니다.</p>'+
     DAY2_PHASES.map(([from,to,name])=>'<section class="day2-phase"><h2>'+name+'</h2><div class="day2-cards">'+day.s.slice(from,to).map((stop,i)=>day2Card(stop,from+i)).join('')+'</div></section>').join('')+'</div>'+
