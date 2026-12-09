@@ -49,7 +49,7 @@ function createItineraryViews({days, escape, themeIntro, storyHTML, external, re
       ['오모테산도 힐즈 → 하라주쿠 사거리','Omotesando Hills','Tokyu Plaza Omotesando Omokado','walking',['Louis Vuitton Omotesando','Dior Omotesando','GYRE Omotesando']],
       ['오모카도 → 다케시타도리 → 메이지 신궁','Tokyu Plaza Omotesando Omokado','Meiji Jingu','walking',['Takeshita Street Harajuku','Meiji Jingu Harajuku Entrance']],
       ['메이지 신궁 → 캣스트리트 → 미야시타 파크','Meiji Jingu Harajuku Entrance','Miyashita Park Shibuya','walking',['Cat Street Harajuku']],
-      ['미야시타 파크 → 하치코 → 17층 카페','Miyashita Park Shibuya','5 CROSSTIES COFFEE Shibuya Scramble Square','walking',['JR Shibuya Station Hachiko Exit']],
+      ['미야시타 파크 → 하치코 → 이치방쿠지 숍 → 17층 카페','Miyashita Park Shibuya','5 CROSSTIES COFFEE Shibuya Scramble Square','walking',['JR Shibuya Station Hachiko Exit','MAGNET by SHIBUYA109']],
       ['시부야 → 아자부다이 힐즈 (택시)','Shibuya Scramble Square','Azabudai Hills','driving'],
       ['아자부다이 → 롯폰기 힐즈 (택시)','Azabudai Hills Central Green','Roppongi Hills 66 Plaza','driving'],
       ['롯폰기 → 시바코엔 숙소 (택시)','Roppongi Hills','Shibakoen Station','driving']
